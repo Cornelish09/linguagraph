@@ -1,0 +1,151 @@
+{
+  "system": "win32 10.0.26300",
+  "cpu": "Intel(R) Core(TM) Ultra 7 155U",
+  "chrome": "159.0.8154.59",
+  "base": "/LinguaGraph/",
+  "measures": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "quality": "Balanced",
+      "dpr": 1,
+      "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D45) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "lcpMs": 1364,
+      "cls": 0,
+      "draws": 186,
+      "ms": 3101.099999964237,
+      "drawsPerSecond": 59.97871723006192,
+      "bytes": 1218418
+    }
+  ],
+  "visits": [
+    {
+      "route": "discover/1",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 11553097
+    },
+    {
+      "route": "discover/3",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Seberapa mirip\ndua kata?",
+      "pending": 1,
+      "heap": 18062119
+    },
+    {
+      "route": "discover/5",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Belajar dari\ntetangga.",
+      "pending": 1,
+      "heap": 24134162
+    },
+    {
+      "route": "discover/6",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Pola di balik\nkosakata.",
+      "pending": 1,
+      "heap": 27651884
+    },
+    {
+      "route": "gnn",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Cara komputer belajar dari tetangga",
+      "pending": 1,
+      "heap": 20304039
+    },
+    {
+      "route": "graph",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan kemiripan bahasa",
+      "pending": 0,
+      "heap": 33447925
+    },
+    {
+      "route": "overview",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta kemiripan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 15262456
+    },
+    {
+      "route": "discover/1",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 22285655
+    },
+    {
+      "route": "discover/3",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Seberapa mirip\ndua kata?",
+      "pending": 1,
+      "heap": 18545409
+    },
+    {
+      "route": "gnn",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Cara komputer belajar dari tetangga",
+      "pending": 1,
+      "heap": 28045440
+    },
+    {
+      "route": "lexical",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Bandingkan kosakata dua bahasa",
+      "pending": 0,
+      "heap": 16517990
+    },
+    {
+      "route": "benchmark",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metode mana yang bekerja lebih baik?",
+      "pending": 0,
+      "heap": 17126703
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "flows": [],
+  "screens": [
+    "smoke-discover-3",
+    "smoke-discover-5",
+    "smoke-discover-6",
+    "smoke-gnn",
+    "smoke-graph",
+    "smoke-overview",
+    "smoke-compact-discover-1",
+    "smoke-compact-discover-3",
+    "smoke-compact-gnn",
+    "smoke-compact-lexical",
+    "smoke-compact-benchmark"
+  ],
+  "graphPixels": [],
+  "complete": true
+}

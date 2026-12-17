@@ -1,0 +1,35 @@
+{
+  "historical_id": "devika-legacy-38-concepts",
+  "experiment_id": "linguagraph-v1-001/legacy",
+  "input_status": "candidate Glottolog 5.4, historical environment unknown",
+  "nodes": 453,
+  "edges": 5115,
+  "concepts": 38,
+  "node_order_match": true,
+  "edge_symmetric_difference": 0,
+  "invalid_negatives": 1,
+  "candidates": 44,
+  "seed0_cluster_id_matches": {
+    "Node2Vec": 242,
+    "GraRep": 453,
+    "SDNE": 305
+  },
+  "max_abs_deltas": {
+    "K_silhouette": 8.0,
+    "silhouette": 0.005821470085983271,
+    "NMI_d3": 0.007820108441069173,
+    "ARI_d3": 0.04996440349734382,
+    "NMI_d4": 0.014333617005534371,
+    "ARI_d4": 0.046857922555714415,
+    "NMI_d5": 0.009495940701037986,
+    "ARI_d5": 0.05300995247268725,
+    "K_oracle": 0.0,
+    "NMI_oracleK": 0.03220272869701102,
+    "ARI_oracleK": 0.057789725201905506,
+    "kNN_agreement": 0.002690714469005706,
+    "Spearman_pohon": 0.005104110804997064,
+    "AUC": 0.001296981585581114,
+    "AP": 0.001632471560597426,
+    "waktu_detik": 5.798815011978149
+  }
+}

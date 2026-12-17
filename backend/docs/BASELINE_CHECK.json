@@ -1,0 +1,17 @@
+{
+  "preserved_files": 22,
+  "nodes": 453,
+  "edges": 5115,
+  "connected": true,
+  "models": [
+    "Node2Vec",
+    "GraRep",
+    "SDNE"
+  ],
+  "embedding_dimensions": 64,
+  "reference_based_candidates": 43,
+  "notebook_cells": 73,
+  "training_reproduced": false,
+  "spatial_gnn_trained": false,
+  "missing_glottolog_newick": true
+}

@@ -1,0 +1,18 @@
+{
+  "variant": "omit",
+  "model": "GraphSAGE",
+  "seed": 0,
+  "phase": "train",
+  "seconds": 0.2098378000082448,
+  "rss_bytes": 181596160,
+  "selected": 19,
+  "variance": 0.9878287986560191,
+  "mean_cosine": 0.009946361707368338,
+  "neighbor_cosine": 0.6625133996630188,
+  "degree_local_rho": -0.04872571770629169,
+  "effective_rank": 64,
+  "auc": 0.919473657470914,
+  "ap": 0.926366443546359,
+  "n_positive": 243,
+  "n_negative": 243
+}

@@ -1,0 +1,36 @@
+[runner] exec: tests/browser.mjs --record
+{
+  viewport: [ 1440, 900 ],
+  quality: 'Balanced',
+  dpr: 1,
+  renderer: 'ANGLE (Intel, Intel(R) Graphics (0x00007D45) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  lcpMs: 1384,
+  cls: 0,
+  draws: 186,
+  ms: 3101,
+  drawsPerSecond: 59.9806514027733,
+  bytes: 1218486
+}
+8 chapter links, lexical controls, kNN, cluster reveal, entry and neural playback
+opaque edge and point pixels, composited network and neighbors, 2D and WebGL return
+exact, ambiguous, keyboard, cancel, tab, click, seed preservation, local focus and filter reset
+hover and pick, orbit, zoom/reset, fullscreen/Escape, search, edge comparison, alignment, glossary popover, Guided/Research switch, word index
+kNN recalculation, baseline restore, actual history, counterfactual indicator, exact reconstruction at defaults, simulation steps
+embedding, seed switching, cluster self-compare guard, anomaly top-23 filter & evidence, benchmark SD whiskers & parity, atlas non-whiteout chroma, language search reset, method expand/collapse, download
+subpath reload, native forward/backward wheel and browser history, pause, quality levels, reduced motion, context loss and repeated routes
+corrupted manifest rejected and retry recovers
+{
+  viewport: [ 375, 812 ],
+  quality: 'Balanced',
+  dpr: 1,
+  renderer: 'ANGLE (Intel, Intel(R) Graphics (0x00007D45) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  lcpMs: 1140,
+  cls: 0,
+  draws: 178,
+  ms: 3100.5,
+  drawsPerSecond: 57.410095145944204,
+  bytes: 1218486
+}
+6 viewports, 12 modules and Discover
+[] []
+[runner] exit: 0

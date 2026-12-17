@@ -1,0 +1,106 @@
+{
+  "selected": 16,
+  "history": [
+    {
+      "epoch": 1,
+      "train_pre_update": 1.1191860365457877,
+      "val_post_update": null,
+      "grad": 2.2852702346896177
+    },
+    {
+      "epoch": 2,
+      "train_pre_update": 0.8938916299460743,
+      "val_post_update": null,
+      "grad": 2.1660144113696838
+    },
+    {
+      "epoch": 3,
+      "train_pre_update": 0.7151924451709843,
+      "val_post_update": null,
+      "grad": 1.8490288389795062
+    },
+    {
+      "epoch": 4,
+      "train_pre_update": 0.5868408742740493,
+      "val_post_update": null,
+      "grad": 1.468609188131157
+    },
+    {
+      "epoch": 5,
+      "train_pre_update": 0.5004711303898765,
+      "val_post_update": null,
+      "grad": 1.127702503106654
+    },
+    {
+      "epoch": 6,
+      "train_pre_update": 0.44429444692379116,
+      "val_post_update": null,
+      "grad": 0.8677269453953519
+    },
+    {
+      "epoch": 7,
+      "train_pre_update": 0.4078177381885016,
+      "val_post_update": null,
+      "grad": 0.6877198451665674
+    },
+    {
+      "epoch": 8,
+      "train_pre_update": 0.3834482031263686,
+      "val_post_update": null,
+      "grad": 0.5706346935025093
+    },
+    {
+      "epoch": 9,
+      "train_pre_update": 0.36622517632089646,
+      "val_post_update": null,
+      "grad": 0.4970082870475469
+    },
+    {
+      "epoch": 10,
+      "train_pre_update": 0.353079819139963,
+      "val_post_update": null,
+      "grad": 0.4500559291821877
+    },
+    {
+      "epoch": 11,
+      "train_pre_update": 0.3422116867367186,
+      "val_post_update": null,
+      "grad": 0.4176583669497206
+    },
+    {
+      "epoch": 12,
+      "train_pre_update": 0.3326244052705393,
+      "val_post_update": null,
+      "grad": 0.3923149785806613
+    },
+    {
+      "epoch": 13,
+      "train_pre_update": 0.3238144866672378,
+      "val_post_update": null,
+      "grad": 0.3700494132576203
+    },
+    {
+      "epoch": 14,
+      "train_pre_update": 0.31556741936798516,
+      "val_post_update": null,
+      "grad": 0.34915386060245995
+    },
+    {
+      "epoch": 15,
+      "train_pre_update": 0.30781652163793294,
+      "val_post_update": null,
+      "grad": 0.32913803941068714
+    },
+    {
+      "epoch": 16,
+      "train_pre_update": 0.3005513948032376,
+      "val_post_update": null,
+      "grad": 0.31001233765520897
+    }
+  ],
+  "updates": [
+    5.949836985583156,
+    5.719090576074032,
+    0.30814489680033186
+  ]
+}

@@ -1,0 +1,45 @@
+bahasa,glottocode,grup_glottolog,grup_tujuan,margin_Node2Vec,margin_GraRep,margin_SDNE,margin_rata2,agree_jarak_mentah,model_menandai,tingkat,km_ke_grup_tujuan,km_ke_grup_sendiri,lat,lon,node,lebih_dekat_ke_tujuan
+ENGGANO,engg1245,Sumatran,Bima-Lembata,-0.602,-0.799,-0.784,-0.728,0.0,3,konsensus (>=2 model),1844.1,159.9,-5.42,102.25,404,False
+PULO_ANNA,sons1242,Eastern Malayo-Polynesian,Bima-Lembata,-0.301,-0.817,-0.555,-0.557,0.1,3,konsensus (>=2 model),1713.9,287.8,5.33,132.3,132,False
+NASAL,nasa1239,Sumatran,Malayo-Chamic,-0.311,-0.654,-0.19,-0.385,0.0,3,konsensus (>=2 model),27.8,159.9,-4.86,103.58,407,True
+KADAI,kada1286,Celebic,Sangiric-Minahasan,-0.015,-0.652,-0.474,-0.38,0.22,3,konsensus (>=2 model),311.0,66.9,-1.74,125.14,71,False
+MAPIA,mapi1250,Eastern Malayo-Polynesian,Bima-Lembata,-0.153,-0.575,-0.399,-0.376,0.22,3,konsensus (>=2 model),1487.5,301.4,0.9,134.3,131,False
+DAMPELAS,damp1237,Celebic,Greater South Sulawesi,-0.096,-0.868,-0.144,-0.369,0.78,3,konsensus (>=2 model),217.7,36.7,0.5,120.0,108,False
+WOTU,wotu1240,Celebic,Greater South Sulawesi,-0.053,-0.651,-0.22,-0.308,0.4,3,konsensus (>=2 model),75.1,42.9,-2.67,120.92,126,False
+TAMAN,tama1335,Greater South Sulawesi,Malayo-Chamic,-0.346,-0.9,-0.092,-0.446,0.2,2,konsensus (>=2 model),154.9,76.8,1.0,112.97,219,False
+BAREE,pamo1252,Celebic,Greater South Sulawesi,-0.276,-0.467,-0.325,-0.356,0.4,2,konsensus (>=2 model),56.3,53.5,-1.75,120.83,119,False
+KAYUPULAU,kayu1243,Eastern Malayo-Polynesian,Bima-Lembata,0.032,-0.603,-0.343,-0.305,0.3,2,konsensus (>=2 model),1941.5,12.6,-2.5,140.75,134,False
+TAJE_PETAPA,taje1237,Celebic,Greater South Sulawesi,-0.057,-0.673,-0.119,-0.283,0.7,2,konsensus (>=2 model),101.4,8.9,-0.58,120.0,110,False
+DONDO,dond1249,Celebic,Greater South Sulawesi,-0.035,-0.857,0.304,-0.196,0.88,2,konsensus (>=2 model),254.1,33.0,0.83,120.67,104,False
+BARAS,bara1371,Celebic,Greater South Sulawesi,-0.206,-0.16,-0.212,-0.193,0.9,2,konsensus (>=2 model),57.8,12.3,-1.56,119.34,112,False
+BONGGO,bong1287,Eastern Malayo-Polynesian,Seram-Tanimbar-Bomberai,-0.015,-0.527,0.298,-0.081,0.44,2,konsensus (>=2 model),614.4,1.1,-2.25,139.5,138,False
+KAYELI,kaye1241,Nunusaku,West Central Maluku,-0.042,0.869,-0.307,0.173,0.7,2,konsensus (>=2 model),13.4,93.7,-3.42,127.08,355,True
+TAJIO,taji1246,Celebic,Greater South Sulawesi,0.025,-0.862,-0.133,-0.324,0.78,1,kandidat (1 model),144.8,36.7,-0.17,120.0,111,False
+AMBELAU,ambe1248,West Central Maluku,Nunusaku,0.018,-0.879,-0.008,-0.289,0.2,1,kandidat (1 model),49.3,61.5,-3.85,127.19,448,True
+TOBIAN,tobi1238,Eastern Malayo-Polynesian,Land Dayak,0.019,-0.517,-0.246,-0.248,0.2,1,kandidat (1 model),2249.6,287.8,3.0,131.17,133,False
+PENDAU,pend1242,Celebic,Greater South Sulawesi,0.044,-0.691,-0.016,-0.221,0.7,1,kandidat (1 model),181.7,36.7,0.17,120.0,109,False
+YAKAN,yaka1277,Basap-Greater Barito,Bilic,0.047,-0.844,0.192,-0.202,0.67,1,kandidat (1 model),241.3,41.2,6.5,122.0,24,False
+SOBOYO,tali1262,Celebic,Sangiric-Minahasan,-0.002,-0.11,-0.488,-0.2,0.22,1,kandidat (1 model),291.3,66.9,-1.62,124.55,72,False
+KADORIH,otda1235,Basap-Greater Barito,North Borneo Malayo-Polynesian,-0.226,-0.442,0.152,-0.172,0.5,1,kandidat (1 model),145.4,160.2,-0.5,113.0,16,True
+BALANGINGI_SAMA,bala1311,Basap-Greater Barito,Greater Central Philippine,0.173,-0.509,-0.144,-0.16,0.67,1,kandidat (1 model),93.7,41.2,6.17,121.83,20,False
+SARUDU,saru1242,Celebic,Greater South Sulawesi,-0.031,-0.173,-0.136,-0.113,0.9,1,kandidat (1 model),45.6,12.3,-1.67,119.33,121,False
+ORMU,ormu1248,Eastern Malayo-Polynesian,Aru,0.128,-0.103,-0.313,-0.096,0.6,1,kandidat (1 model),745.1,20.4,-2.42,140.58,136,False
+TOMINI,tomi1243,Celebic,Greater South Sulawesi,0.149,-0.807,0.386,-0.091,0.88,1,kandidat (1 model),230.3,33.0,0.58,120.83,106,False
+SICHULE,siku1242,Sumatran,Celebic,0.144,-0.535,0.13,-0.087,0.2,1,kandidat (1 model),2636.9,33.6,2.67,96.0,403,False
+DAA,daak1235,Celebic,Greater South Sulawesi,-0.176,-0.089,0.032,-0.078,1.0,1,kandidat (1 model),96.1,19.5,-1.0,119.58,113,False
+SINDUE_TAWAILI,ledo1238,Celebic,Greater South Sulawesi,-0.147,-0.12,0.037,-0.077,1.0,1,kandidat (1 model),46.7,17.8,-1.17,120.0,114,False
+TOPOIYO,topo1243,Celebic,Greater South Sulawesi,-0.153,-0.061,-0.009,-0.074,0.8,1,kandidat (1 model),0.0,45.6,-2.08,119.33,120,True
+UMA,umaa1242,Celebic,Greater South Sulawesi,-0.146,-0.077,0.006,-0.072,0.8,1,kandidat (1 model),40.8,53.8,-1.83,120.0,122,True
+KAILI_UNDE,unde1235,Celebic,Greater South Sulawesi,-0.101,-0.095,0.008,-0.063,0.8,1,kandidat (1 model),97.7,19.5,-0.85,119.67,115,False
+BONFIA,masi1266,Seram-Tanimbar-Bomberai,Nunusaku,0.147,-0.557,0.255,-0.052,0.5,1,kandidat (1 model),120.9,22.0,-3.25,130.5,383,False
+BISAYA_BRUNEI,brun1245,North Borneo Malayo-Polynesian,Bilic,0.338,0.167,-0.507,-0.001,1.0,1,kandidat (1 model),1114.7,0.0,4.6,114.33,326,False
+BOBOT,bobo1254,Seram-Tanimbar-Bomberai,Nunusaku,0.22,-0.539,0.323,0.002,0.33,1,kandidat (1 model),83.2,41.2,-3.42,130.17,382,False
+BAIKENO,baik1238,Timor-Babar,West Central Maluku,0.064,0.118,-0.139,0.014,0.8,1,kandidat (1 model),815.4,57.1,-10.6,124.3,419,False
+KADAZAN,cent2100,North Borneo Malayo-Polynesian,Bilic,0.37,-0.116,-0.18,0.025,1.0,1,kandidat (1 model),779.1,24.5,5.92,117.17,329,False
+BASAP,basa1286,Basap-Greater Barito,North Borneo Malayo-Polynesian,-0.087,0.279,-0.038,0.051,0.0,1,kandidat (1 model),128.3,349.2,1.41,117.94,9,True
+UAB_METO,uabm1237,Timor-Babar,West Central Maluku,0.266,0.382,-0.248,0.133,0.9,1,kandidat (1 model),694.7,97.5,-9.4,124.3,420,False
+KADAZAN_DUSUN,sugu1243,North Borneo Malayo-Polynesian,Bilic,0.435,0.113,-0.139,0.137,1.0,1,kandidat (1 model),775.3,22.0,6.14,117.18,331,False
+RUNGUS,rung1259,North Borneo Malayo-Polynesian,Bilic,0.534,0.12,-0.242,0.138,1.0,1,kandidat (1 model),820.4,40.8,6.83,116.74,336,False
+BATA_ALAS_KLUET,bata1292,Sumatran,Malayo-Chamic,0.427,-0.573,0.626,0.16,0.4,1,kandidat (1 model),328.8,66.0,3.67,97.83,400,False
+BISAYA_SABAH,saba1267,North Borneo Malayo-Polynesian,Bilic,0.519,0.27,-0.141,0.216,1.0,1,kandidat (1 model),810.2,12.9,5.25,117.0,328,False
+TOBA_BATAK,bata1289,Sumatran,Malayo-Chamic,0.525,-0.613,0.759,0.224,0.3,1,kandidat (1 model),307.0,55.6,2.5,99.0,399,False

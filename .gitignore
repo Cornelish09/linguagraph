@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.ipynb_checkpoints/
+node_modules/
+dist/
+.DS_Store
+backend/exports/
+backend/.mplcache/

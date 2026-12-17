@@ -1,0 +1,5 @@
+,K terpilih (rata2),AUC link pred.,AP link pred.,Silhouette,"NMI vs Glottolog (K silhouette, d3)","ARI vs Glottolog (K silhouette, d3)",NMI (K oracle),ARI (K oracle),Kesepakatan 10-tetangga,Spearman vs jarak pohon,Waktu latih (dtk)
+Node2Vec,39.7,0.907 ± 0.001,0.911 ± 0.001,0.219 ± 0.001,0.820 ± 0.004,0.511 ± 0.007,0.823 ± 0.012,0.621 ± 0.022,0.859 ± 0.004,0.147 ± 0.001,11.3
+GraRep,25.0,0.940 ± 0.000,0.935 ± 0.000,0.489 ± 0.000,0.781 ± 0.000,0.499 ± 0.000,0.792 ± 0.000,0.599 ± 0.000,0.851 ± 0.000,0.262 ± 0.000,0.3
+SDNE,35.0,0.913 ± 0.005,0.914 ± 0.005,0.297 ± 0.006,0.797 ± 0.010,0.480 ± 0.009,0.806 ± 0.021,0.601 ± 0.044,0.869 ± 0.008,0.286 ± 0.016,14.6
+"Baseline (UPGMA, jarak mentah)",8,-,-,0.128,0.266,0.044,0.318,0.041,0.783,0.191,-

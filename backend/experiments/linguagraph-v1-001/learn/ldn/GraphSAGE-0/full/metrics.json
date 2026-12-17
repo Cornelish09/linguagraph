@@ -1,0 +1,14 @@
+{
+  "variant": "ldn",
+  "model": "GraphSAGE",
+  "seed": 0,
+  "phase": "full",
+  "seconds": 0.0718466000398621,
+  "rss_bytes": 183300096,
+  "selected": 10,
+  "variance": 0.9723141323314359,
+  "mean_cosine": 0.025495970974123816,
+  "neighbor_cosine": 0.689905316800601,
+  "degree_local_rho": 0.03834511141638403,
+  "effective_rank": 64
+}

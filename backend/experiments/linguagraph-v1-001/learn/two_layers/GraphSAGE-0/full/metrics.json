@@ -1,0 +1,14 @@
+{
+  "variant": "two_layers",
+  "model": "GraphSAGE",
+  "seed": 0,
+  "phase": "full",
+  "seconds": 0.09810170001583174,
+  "rss_bytes": 186392576,
+  "selected": 10,
+  "variance": 0.9855161859587458,
+  "mean_cosine": 0.012264182991797351,
+  "neighbor_cosine": 0.7734565691863858,
+  "degree_local_rho": -0.023411968585220416,
+  "effective_rank": 64
+}

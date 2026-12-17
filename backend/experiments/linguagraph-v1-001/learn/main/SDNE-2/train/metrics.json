@@ -1,0 +1,18 @@
+{
+  "variant": "main",
+  "model": "SDNE",
+  "seed": 2,
+  "phase": "train",
+  "seconds": 8.719059700029902,
+  "rss_bytes": 180932608,
+  "selected": null,
+  "variance": 0.19955924153327942,
+  "mean_cosine": 0.7999913096427917,
+  "neighbor_cosine": 0.9713592687893339,
+  "degree_local_rho": -0.0700493616299445,
+  "effective_rank": 64,
+  "auc": 0.8797270063845282,
+  "ap": 0.8756768620213283,
+  "n_positive": 243,
+  "n_negative": 243
+}

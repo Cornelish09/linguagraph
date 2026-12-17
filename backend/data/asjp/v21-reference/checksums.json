@@ -1,0 +1,10 @@
+{
+  "sources.bib": {
+    "url": "https://raw.githubusercontent.com/lexibank/asjp/012795349540ba0dabfdcf2be16f2e77622f62d6/cldf/sources.bib",
+    "sha256": "7d2cd2bcb0aec788a0e709abaaec1be1008ddc3b14c12156fe1eb60f68f2eff9"
+  },
+  "cldf-metadata.json": {
+    "url": "https://raw.githubusercontent.com/lexibank/asjp/012795349540ba0dabfdcf2be16f2e77622f62d6/cldf/cldf-metadata.json",
+    "sha256": "b84b39d413554510fa37c2f5335e9d3770770692f54fc94dc677a95f7792387c"
+  }
+}

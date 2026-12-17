@@ -1,0 +1,1881 @@
+cluster,parameter,size,observed,missing,support,proportion,tied,modes
+1,1,49,46,3,17,0.3695652173913043,False,aku
+1,2,49,45,4,6,0.13333333333333333,False,kau
+1,3,49,45,4,11,0.24444444444444444,False,kita
+1,11,49,46,3,28,0.6086956521739131,False,satu
+1,12,49,46,3,26,0.5652173913043478,False,dua
+1,18,49,41,8,15,0.36585365853658536,False,oraN
+1,19,49,48,1,23,0.4791666666666667,False,ikan
+1,21,49,47,2,8,0.1702127659574468,False,anjiN
+1,22,49,42,7,29,0.6904761904761905,False,kutu
+1,23,49,37,12,8,0.21621621621621623,False,pohon
+1,25,49,49,0,23,0.46938775510204084,False,daun
+1,28,49,47,2,33,0.7021276595744681,False,kulit
+1,30,49,46,3,22,0.4782608695652174,False,darah
+1,31,49,47,2,32,0.6808510638297872,False,tulaN
+1,34,49,18,31,6,0.3333333333333333,False,tanduk
+1,39,49,46,3,9,0.1956521739130435,False,taliNa
+1,40,49,48,1,32,0.6666666666666666,False,mata
+1,41,49,45,4,16,0.35555555555555557,False,hiduN
+1,43,49,45,4,34,0.7555555555555555,False,gigi
+1,44,49,46,3,15,0.32608695652173914,False,lidah
+1,47,49,29,20,12,0.41379310344827586,False,lutut
+1,48,49,48,1,26,0.5416666666666666,False,taNan
+1,51,49,37,12,14,0.3783783783783784,False,susu
+1,53,49,47,2,21,0.44680851063829785,False,hati
+1,54,49,46,3,20,0.43478260869565216,False,minum
+1,57,49,46,3,6,0.13043478260869565,False,lia
+1,58,49,42,7,7,0.16666666666666666,False,deNar
+1,61,49,44,5,32,0.7272727272727273,False,mati
+1,66,49,44,5,21,0.4772727272727273,False,dataN
+1,72,49,35,14,11,0.3142857142857143,False,matahari
+1,74,49,46,3,29,0.6304347826086957,False,bintaN
+1,75,49,47,2,6,0.1276595744680851,True,aer | air
+1,77,49,49,0,38,0.7755102040816326,False,batu
+1,82,49,48,1,38,0.7916666666666666,False,api
+1,85,49,43,6,14,0.32558139534883723,False,jalan
+1,86,49,37,12,23,0.6216216216216216,False,gunuN
+1,92,49,49,0,33,0.673469387755102,False,malam
+1,95,49,26,23,4,0.15384615384615385,False,penuh
+1,96,49,45,4,26,0.5777777777777777,False,baru
+1,100,49,30,19,13,0.43333333333333335,False,nama
+2,1,9,9,0,9,1.0,False,aku
+2,2,9,9,0,3,0.3333333333333333,False,kau
+2,3,9,9,0,4,0.4444444444444444,False,kita
+2,11,9,9,0,3,0.3333333333333333,False,isa
+2,12,9,9,0,4,0.4444444444444444,False,duwa
+2,18,9,8,1,4,0.5,False,a7a
+2,19,9,9,0,3,0.3333333333333333,False,daiN
+2,21,9,9,0,3,0.3333333333333333,False,asu
+2,22,9,8,1,7,0.875,False,kutu
+2,23,9,4,5,2,0.5,False,kayu
+2,25,9,8,1,4,0.5,False,daun
+2,28,9,8,1,3,0.375,True,kulit | kuwit
+2,30,9,9,0,6,0.6666666666666666,False,laha7
+2,31,9,9,0,3,0.3333333333333333,False,bokog
+2,34,9,2,7,1,0.5,True,tanduk | tand~uk
+2,39,9,8,1,2,0.25,True,taiNa | taliNa
+2,40,9,9,0,7,0.7777777777777778,False,mata
+2,41,9,8,1,3,0.375,False,uN
+2,43,9,8,1,2,0.25,True,empon | gigi
+2,44,9,7,2,2,0.2857142857142857,False,dela7
+2,47,9,3,6,2,0.6666666666666666,False,tu7ut
+2,48,9,8,1,8,1.0,False,taNan
+2,51,9,9,0,5,0.5555555555555556,False,susu
+2,53,9,9,0,5,0.5555555555555556,False,atay
+2,54,9,9,0,7,0.7777777777777778,False,inum
+2,57,9,9,0,2,0.2222222222222222,False,nda
+2,58,9,9,0,6,0.6666666666666666,False,kale
+2,61,9,8,1,3,0.375,False,matay
+2,66,9,6,3,3,0.5,False,pitu
+2,72,9,2,7,1,0.5,True,allaw | matalaut
+2,74,9,8,1,3,0.375,False,bitu7un
+2,75,9,9,0,6,0.6666666666666666,False,bohe7
+2,77,9,8,1,8,1.0,False,batu
+2,82,9,8,1,7,0.875,False,api
+2,85,9,8,1,4,0.5,False,lan
+2,86,9,4,5,1,0.25,True,belud | bullud | bulut | buud | gunuN
+2,92,9,9,0,5,0.5555555555555556,False,saNom
+2,95,9,3,6,1,0.3333333333333333,True,ap3nno7 | p3nok | ponno7
+2,96,9,8,1,2,0.25,True,baha7u | bahau | bau
+2,100,9,8,1,2,0.25,True,aran | on
+3,1,5,5,0,3,0.6,False,aku
+3,2,5,5,0,1,0.2,True,botow | hamu | kam | kau | ko
+3,3,5,5,0,2,0.4,False,kit3
+3,11,5,4,1,2,0.5,False,sada
+3,12,5,5,0,3,0.6,False,dua
+3,18,5,5,0,2,0.4,False,halak
+3,19,5,5,0,2,0.4,True,ihan | ikan
+3,21,5,5,0,3,0.6,False,biaN
+3,22,5,3,2,2,0.6666666666666666,False,kutu
+3,23,5,1,4,1,1.0,False,kayu
+3,25,5,4,1,3,0.75,False,buluN
+3,28,5,4,1,2,0.5,False,kuliN
+3,30,5,4,1,1,0.25,True,dar3h | daroh | mudar | rayoh
+3,31,5,5,0,2,0.4,False,tulan
+3,34,5,1,4,1,1.0,False,tanduk
+3,39,5,4,1,2,0.5,False,TupiN
+3,40,5,4,1,3,0.75,False,mata
+3,41,5,5,0,4,0.8,False,iguN
+3,43,5,5,0,2,0.4,False,ip3n
+3,44,5,5,0,3,0.6,False,dilah
+3,47,5,2,3,1,0.5,True,baluTu | lutut
+3,48,5,4,1,2,0.5,False,taNan
+3,51,5,5,0,2,0.4,False,susu
+3,53,5,5,0,3,0.6,False,ate
+3,54,5,5,0,2,0.4,False,minum
+3,57,5,5,0,3,0.6,False,idah
+3,58,5,5,0,1,0.2,True,b3ge | begi | ge | mabege | manangar | mum3Ne
+3,61,5,5,0,3,0.6,False,mate
+3,66,5,5,0,2,0.4,False,roh
+3,72,5,1,4,1,1.0,False,mat3wari
+3,74,5,5,0,3,0.6,False,bintaN
+3,75,5,5,0,1,0.2,True,aek | bah | lawe | lo | w3ih | wih
+3,77,5,5,0,4,0.8,False,batu
+3,82,5,5,0,3,0.6,False,api
+3,85,5,5,0,3,0.6,False,dalan
+3,86,5,2,3,1,0.5,True,d3l3N | dolog
+3,92,5,5,0,2,0.4,False,borNin
+3,95,5,2,3,1,0.5,True,dom | gok
+3,96,5,5,0,2,0.4,False,baru
+3,100,5,4,1,2,0.5,False,g3lar
+4,1,4,4,0,2,0.5,False,5a7
+4,2,4,4,0,1,0.25,True,kaw | nik3w | nikew | niku | skom
+4,3,4,4,0,1,0.25,True,ekom | kam | sikom | xam
+4,11,4,4,0,1,0.25,True,N3hituN | osoy | say | soy
+4,12,4,4,0,1,0.25,True,Xuwe | say | wo | wow
+4,18,4,3,1,1,0.3333333333333333,True,hulun | jimo | ulun | yemow
+4,19,4,4,0,1,0.25,True,iwo | pu53w | pu5ew | pu5u
+4,21,4,4,0,1,0.25,True,kaCi | kuyu7 | osew | osu
+4,22,4,4,0,1,0.25,True,kut3w | kutew | kutu | kutu hulu
+4,23,4,1,3,1,1.0,False,watN
+4,25,4,4,0,2,0.5,False,buluN
+4,28,4,4,0,2,0.5,False,bobo7
+4,30,4,4,0,1,0.25,True,Xoh | oXoh | xah | xalah
+4,31,4,4,0,1,0.25,True,baluN | boluN | tuhlon | tulan
+4,34,4,0,4,0,,False,
+4,39,4,4,0,2,0.5,True,CupiN | TupiN
+4,40,4,4,0,2,0.5,False,mato
+4,41,4,4,0,1,0.25,True,eXuN | iNulan | ixuN | iyuN
+4,43,4,4,0,2,0.5,False,k3dis
+4,44,4,4,0,2,0.5,False,mo
+4,47,4,0,4,0,,False,
+4,48,4,4,0,1,0.25,True,Culu7 | puN3w | puNew | puNu*
+4,51,4,4,0,2,0.5,False,susu
+4,53,4,4,0,1,0.25,True,at3y | hoti | ot3y | xatay
+4,54,4,4,0,1,0.25,True,Nin3m | Ninum | inum | minum
+4,57,4,4,0,1,0.25,True,3nah | N3liya7 | N3noh | ono
+4,58,4,4,0,1,0.25,True,3d3N3y | N3d3N3y | k3doNyon | nd3Nul | t3Nis
+4,61,4,4,0,1,0.25,True,mat3y | matay | motey | moti
+4,66,4,4,0,1,0.25,True,m3g3x | m3gew | mogo | xatuN
+4,72,4,0,4,0,,False,
+4,74,4,4,0,1,0.25,True,b3ntuhan | bintaN | bintoN | bint~a
+4,75,4,4,0,2,0.5,False,woy
+4,77,4,4,0,1,0.25,True,bat3w | botew | botu | watu
+4,82,4,4,0,2,0.5,False,opuy
+4,85,4,4,0,1,0.25,True,XoNloyow | bala7 | loNloye | t3N3han | xaNlao
+4,86,4,1,3,1,1.0,False,gunuN
+4,92,4,4,0,2,0.5,False,d3biN3y
+4,95,4,0,4,0,,False,
+4,96,4,4,0,1,0.25,True,3mpay | bar3w | barew | ompoy
+4,100,4,4,0,2,0.5,False,g3lax
+5,1,6,6,0,2,0.3333333333333333,False,aku
+5,2,6,6,0,1,0.16666666666666666,True,ant~3 | iko | kelam | ko | koen | sira
+5,3,6,5,1,2,0.4,False,it3
+5,11,6,5,1,2,0.4,False,siji
+5,12,6,6,0,2,0.3333333333333333,True,dua | loro
+5,18,6,6,0,2,0.3333333333333333,True,tau | woN
+5,19,6,6,0,2,0.3333333333333333,False,iwak
+5,21,6,6,0,3,0.5,False,asu
+5,22,6,6,0,2,0.3333333333333333,False,gutu
+5,23,6,3,3,2,0.6666666666666666,False,wit
+5,25,6,6,0,2,0.3333333333333333,False,godoN
+5,28,6,6,0,2,0.3333333333333333,False,kulit
+5,30,6,6,0,2,0.3333333333333333,False,getih
+5,31,6,6,0,2,0.3333333333333333,False,tolaN
+5,34,6,0,6,0,,False,
+5,39,6,6,0,2,0.3333333333333333,False,kupiN
+5,40,6,6,0,3,0.5,False,mata
+5,41,6,6,0,2,0.3333333333333333,False,iduN
+5,43,6,4,2,1,0.25,True,epen | gigi | isi | isit
+5,44,6,6,0,2,0.3333333333333333,False,ilat
+5,47,6,2,4,1,0.5,True,dheNkol | dheNkul
+5,48,6,6,0,3,0.5,False,taNan
+5,51,6,6,0,5,0.8333333333333334,False,susu
+5,53,6,6,0,3,0.5,False,ate
+5,54,6,6,0,2,0.3333333333333333,False,Nombe
+5,57,6,6,0,1,0.16666666666666666,True,Nuasen | bie | g3gitaq | ingo | k3m3lea7 | k3mlea7 | masen | ndelok
+5,58,6,6,0,1,0.16666666666666666,True,NruNoken | d3d3Nah | kruNu | liNar | menoN | t3m3Noa | t3mNoa
+5,61,6,6,0,3,0.5,False,mate
+5,66,6,6,0,1,0.16666666666666666,True,dat3N | dataN | mond~ok | t3ko | teka | teko
+5,72,6,2,4,1,0.5,True,seNeNe | sreNeNe
+5,74,6,6,0,2,0.3333333333333333,True,bintaN | bint~aN | lintaN
+5,75,6,6,0,2,0.3333333333333333,False,ba5u
+5,77,6,6,0,3,0.5,False,batu
+5,82,6,6,0,3,0.5,False,api
+5,85,6,6,0,1,0.16666666666666666,True,dal3n | dalan | dhalan | emboN | laNan | ola
+5,86,6,2,4,1,0.5,True,gonoN | gunuN
+5,92,6,6,0,2,0.3333333333333333,False,beNi
+5,95,6,2,4,1,0.5,True,akeh | bek | kebek
+5,96,6,6,0,2,0.3333333333333333,True,a5ar | baru
+5,100,6,6,0,2,0.3333333333333333,False,jeneN
+6,1,10,10,0,6,0.6,False,yau
+6,2,10,10,0,6,0.6,False,au
+6,3,10,8,2,3,0.375,False,tata
+6,11,10,10,0,4,0.4,False,iri
+6,12,10,10,0,6,0.6,False,ru
+6,18,10,10,0,3,0.3,False,muaN
+6,19,10,10,0,4,0.4,False,dian
+6,21,10,5,5,3,0.6,False,wona
+6,22,10,10,0,7,0.7,False,utu
+6,23,10,8,2,5,0.625,False,ai
+6,25,10,10,0,2,0.2,False,rau
+6,28,10,10,0,7,0.7,False,rerawa
+6,30,10,10,0,5,0.5,False,ria
+6,31,10,10,0,4,0.4,False,ina
+6,34,10,1,9,1,1.0,False,karadoi
+6,39,10,10,0,2,0.2,False,tara
+6,40,10,10,0,2,0.2,True,re | rekami
+6,41,10,10,0,2,0.2,True,hokama | sore
+6,43,10,10,0,3,0.3,False,dere
+6,44,10,10,0,2,0.2,False,tapare
+6,47,10,9,1,6,0.6666666666666666,False,bu
+6,48,10,10,0,6,0.6,False,wara
+6,51,10,9,1,3,0.3333333333333333,True,huhu | su
+6,53,10,4,6,2,0.5,False,ate
+6,54,10,10,0,5,0.5,False,unu
+6,57,10,10,0,2,0.2,False,reso
+6,58,10,10,0,3,0.3,False,taraho
+6,61,10,10,0,2,0.2,False,karia
+6,66,10,10,0,7,0.7,False,rama
+6,72,10,9,1,5,0.5555555555555556,False,wo
+6,74,10,10,0,3,0.3,False,piori
+6,75,10,10,0,3,0.3,True,marea | maria
+6,77,10,10,0,5,0.5,False,kami
+6,82,10,10,0,5,0.5,False,adia
+6,85,10,9,1,3,0.3333333333333333,True,raN | ran
+6,86,10,9,1,3,0.3333333333333333,True,tabui | wi
+6,92,10,9,1,3,0.3333333333333333,False,diru
+6,95,10,1,9,1,1.0,False,sepaN
+6,96,10,10,0,3,0.3,False,vevoru
+6,100,10,10,0,3,0.3,False,sano
+7,1,9,9,0,2,0.2222222222222222,False,ya
+7,2,9,9,0,2,0.2222222222222222,False,au
+7,3,9,7,2,1,0.14285714285714285,True,a7o | iko | ki | koNkome | kon | nko | troemi
+7,11,9,8,1,1,0.125,True,eser | kete | rebe | tata | totem | waiseno | wosi | yoser
+7,12,9,9,0,2,0.2222222222222222,False,suru
+7,18,9,5,4,1,0.2,True,man | na7u | noman | nu | nuNg~u | snonkaku
+7,19,9,9,0,3,0.3333333333333333,False,in
+7,21,9,9,0,1,0.1111111111111111,True,5af | auna | baen | mena | na | niaf | ny~af | rofan | uendie | una
+7,22,9,9,0,2,0.2222222222222222,False,uk
+7,23,9,7,2,3,0.42857142857142855,False,ai
+7,25,9,9,0,3,0.3333333333333333,False,ram
+7,28,9,8,1,1,0.125,True,apukua | hi7i | hobigre | kif | krip | kue | ru | ude | yat
+7,30,9,9,0,3,0.3333333333333333,True,rara | rik
+7,31,9,8,1,2,0.25,False,kor
+7,34,9,1,8,1,1.0,False,kakyom
+7,39,9,9,0,2,0.2222222222222222,False,kna
+7,40,9,9,0,1,0.1111111111111111,True,amb~eisi | andandi | gamougre | ihura | kamb~eisi | maka | masina7u | mka | mta | va
+7,41,9,9,0,1,0.1111111111111111,True,gno | horo | ituage | na | niabo | niha | oremogre | snoni | snori | sono
+7,43,9,9,0,2,0.2222222222222222,False,nia
+7,44,9,8,1,1,0.125,True,iniamene | kaperer | mbren | mebero | mero | nia | papalembre | peren | ramar | voro
+7,47,9,6,3,1,0.16666666666666666,True,gabu | hebuTe | nibugw~a | vua | wepur | wepurna
+7,48,9,7,2,1,0.14285714285714285,True,baha | baki | brana | madi | vie | vra | vralauwaTe | waha
+7,51,9,8,1,2,0.25,False,sus
+7,53,9,7,2,2,0.2857142857142857,False,sne
+7,54,9,9,0,1,0.1111111111111111,True,anumi | beumen | inem | inm | karune | kinem | mini | nekimane | una
+7,57,9,9,0,1,0.1111111111111111,True,aman | amb~ora | aubene | embre | enin | era7uma | mam | neTareki | sayor | sira | tire
+7,58,9,9,0,1,0.1111111111111111,True,arune | enuar | iamnaf | manaf | nasa | natana | neno | orani | rowr
+7,61,9,9,0,2,0.2222222222222222,False,mar
+7,66,9,9,0,3,0.3333333333333333,False,rama
+7,72,9,7,2,2,0.2857142857142857,False,siar
+7,74,9,9,0,3,0.3333333333333333,False,mak
+7,75,9,8,1,2,0.25,False,war
+7,77,9,9,0,2,0.2222222222222222,False,or
+7,82,9,9,0,3,0.3333333333333333,False,for
+7,85,9,9,0,2,0.2222222222222222,False,rian
+7,86,9,7,2,2,0.2857142857142857,False,bw~on
+7,92,9,9,0,1,0.1111111111111111,True,oroTe | rana | rerob | roTo | rob | roi | rov | vara7a | we | yana
+7,95,9,1,8,1,1.0,False,fo
+7,96,9,9,0,1,0.1111111111111111,True,Tore | ahujo | babio | babo | babuo | boa | nao | ore | orua | uvo | woa
+7,100,9,9,0,1,0.1111111111111111,True,ahagre | iniahana | nan | nasan | nasano | nasonon | nata | san | snonsnon | snori
+8,1,9,9,0,2,0.2222222222222222,True,ia | yai
+8,2,9,8,1,3,0.375,False,o
+8,3,9,9,0,4,0.4444444444444444,False,ita
+8,11,9,9,0,4,0.4444444444444444,False,sa
+8,12,9,9,0,4,0.4444444444444444,False,ru
+8,18,9,5,4,2,0.4,False,masia
+8,19,9,9,0,3,0.3333333333333333,False,sai
+8,21,9,9,0,2,0.2222222222222222,False,avun
+8,22,9,9,0,2,0.2222222222222222,True,min | ota | ut
+8,23,9,7,2,2,0.2857142857142857,False,ai
+8,25,9,9,0,1,0.1111111111111111,True,ary~o7 | kafaken | mandanania | nane | nonen | noni | rina | ro | rowCe | ruero
+8,28,9,9,0,2,0.2222222222222222,False,aru
+8,30,9,9,0,3,0.3333333333333333,False,rara
+8,31,9,9,0,2,0.2222222222222222,False,rur
+8,34,9,1,8,1,1.0,False,suak
+8,39,9,9,0,2,0.2222222222222222,False,ti7ianyanya
+8,40,9,9,0,1,0.1111111111111111,True,batin | matafut | matapuan | matie | mbitatu | mtiege | tapatin | tapoti | taputu
+8,41,9,9,0,2,0.2222222222222222,False,su7u
+8,43,9,9,0,3,0.3333333333333333,False,nifan
+8,44,9,9,0,2,0.2222222222222222,False,bunyanya
+8,47,9,7,2,1,0.14285714285714285,True,fi7a do7in | fia do7i | nemen | nimpukpukin | pukiu | wipu | yawe vuog
+8,48,9,9,0,2,0.2222222222222222,False,ruma
+8,51,9,9,0,3,0.3333333333333333,False,susi
+8,53,9,6,3,1,0.16666666666666666,True,atane | b3r3pot3 | nawan | tapoti | uta7 | wadya
+8,54,9,9,0,2,0.2222222222222222,False,ane
+8,57,9,9,0,2,0.2222222222222222,False,fogin
+8,58,9,9,0,2,0.2222222222222222,False,tanam
+8,61,9,9,0,1,0.1111111111111111,True,amata | amate | imyat | inemate | mat | mata | mumat | n3mat3 | warat | yamate
+8,66,9,9,0,3,0.3333333333333333,False,ma
+8,72,9,7,2,2,0.2857142857142857,False,rera
+8,74,9,8,1,2,0.25,False,maman
+8,75,9,9,0,4,0.4444444444444444,False,wer
+8,77,9,9,0,2,0.2222222222222222,False,pati
+8,82,9,9,0,2,0.2222222222222222,True,iaf | yafi
+8,85,9,7,2,2,0.2857142857142857,False,nanam
+8,86,9,7,2,2,0.2857142857142857,False,atia
+8,92,9,8,1,2,0.25,False,ma7ayaf
+8,95,9,3,6,2,0.6666666666666666,False,feni
+8,96,9,9,0,1,0.1111111111111111,True,abob | biribiri | bunat3 | fowa | periperi | perpere | popw~aro | pupwari | ururin
+8,100,9,9,0,2,0.2222222222222222,False,gadin
+9,1,9,9,0,5,0.5555555555555556,False,yene
+9,2,9,9,0,5,0.5555555555555556,False,awa
+9,3,9,9,0,1,0.1111111111111111,True,ame | atne | isne | itbana | itne | ti | tite | titne | yat | yene
+9,11,9,9,0,2,0.2222222222222222,True,atem | katem
+9,12,9,9,0,8,0.8888888888888888,False,lu
+9,18,9,8,1,5,0.625,False,mat
+9,19,9,9,0,5,0.5555555555555556,False,dun
+9,21,9,9,0,2,0.2222222222222222,False,abli
+9,22,9,9,0,7,0.7777777777777778,False,wut
+9,23,9,8,1,2,0.25,True,ay | way | wayo
+9,25,9,9,0,2,0.2222222222222222,False,alun
+9,28,9,9,0,2,0.2222222222222222,False,ait
+9,30,9,9,0,2,0.2222222222222222,True,lomo | lomos
+9,31,9,9,0,3,0.3333333333333333,True,abom | kabom
+9,34,9,6,3,1,0.16666666666666666,True,kaut kasan | sob | sop | tand~u | tand~uk | wosow
+9,39,9,9,0,4,0.4444444444444444,False,tana
+9,40,9,9,0,2,0.2222222222222222,True,ta bul | ta bulo
+9,41,9,9,0,1,0.1111111111111111,True,any~u | any~uo | heny~u | kasum | kasumo | mabay | sagul | sagulo | samu | sanu | si5um | sun
+9,43,9,9,0,2,0.2222222222222222,True,alif | alifo
+9,44,9,9,0,2,0.2222222222222222,True,wal | walo
+9,47,9,8,1,1,0.125,True,ane apuk | ane apuko | epy~abu | kai kapuk | kam apuk | kam apuko | kane kapuk | kane kapuko | oromsapo | tatigil | tatigil bat | wetapuk
+9,48,9,9,0,1,0.1111111111111111,True,a5am | ane kop | ane kopo | eme lih | gil | gilo | kana | kapy~an | kapy~ani | kopo | mata | npa
+9,51,9,9,0,4,0.4444444444444444,False,su
+9,53,9,7,2,2,0.2857142857142857,False,lu
+9,54,9,8,1,2,0.25,False,dum
+9,57,9,9,0,3,0.3333333333333333,True,lem | wem
+9,58,9,9,0,4,0.4444444444444444,False,dono
+9,61,9,8,1,6,0.75,False,mat
+9,66,9,8,1,4,0.5,False,but
+9,72,9,8,1,1,0.125,True,la | lahan | lan | laynt~a | laynt~ay | lyahan | maliti | yahan | yan
+9,74,9,9,0,3,0.3333333333333333,False,tun
+9,75,9,9,0,3,0.3333333333333333,True,way | waya
+9,77,9,9,0,2,0.2222222222222222,True,apat | kapat
+9,82,9,8,1,6,0.75,False,lap
+9,85,9,7,2,3,0.42857142857142855,False,lilin
+9,86,9,8,1,3,0.375,False,yil
+9,92,9,9,0,3,0.3333333333333333,False,mady~orom
+9,95,9,6,3,5,0.8333333333333334,False,fon
+9,96,9,9,0,2,0.2222222222222222,False,galwa
+9,100,9,9,0,4,0.4444444444444444,False,nan
+10,1,12,12,0,5,0.4166666666666667,False,go
+10,2,12,11,1,6,0.5454545454545454,True,mio | mo
+10,3,12,12,0,8,0.6666666666666666,False,tite
+10,11,12,5,7,2,0.4,False,to7u
+10,12,12,5,7,3,0.6,False,rua
+10,18,12,11,1,2,0.18181818181818182,True,ata | atadik3n
+10,19,12,10,2,4,0.4,False,ikan
+10,21,12,10,2,7,0.7,False,aho
+10,22,12,12,0,6,0.5,False,kuto
+10,23,12,11,1,2,0.18181818181818182,True,3so | kaio | kayor
+10,25,12,12,0,5,0.4166666666666667,True,lolo | lolon
+10,28,12,12,0,3,0.25,False,kamak
+10,30,12,12,0,5,0.4166666666666667,False,mei
+10,31,12,12,0,5,0.4166666666666667,False,riuk
+10,34,12,1,11,1,1.0,False,ruha
+10,39,12,12,0,4,0.3333333333333333,False,tilu
+10,40,12,12,0,3,0.25,True,mata | matan
+10,41,12,12,0,2,0.16666666666666666,True,iru | iruN | irun | niyu
+10,43,12,12,0,2,0.16666666666666666,False,ipen
+10,44,12,12,0,2,0.16666666666666666,True,efel | ewel | wewen
+10,47,12,2,10,1,0.5,True,leiN kudul | loto3m
+10,48,12,12,0,3,0.25,False,lima
+10,51,12,5,7,2,0.4,False,tuho
+10,53,12,12,0,2,0.16666666666666666,True,ate | aten
+10,54,12,11,1,5,0.45454545454545453,False,menu
+10,57,12,12,0,2,0.16666666666666666,False,b3lele
+10,58,12,4,8,1,0.25,True,bain | d3Na | daNa | deNer
+10,61,12,12,0,7,0.5833333333333334,False,mata
+10,66,12,11,1,2,0.18181818181818182,True,b3so | beto
+10,72,12,9,3,3,0.3333333333333333,False,l3ra
+10,74,12,12,0,3,0.25,False,tona
+10,75,12,11,1,3,0.2727272727272727,False,wai
+10,77,12,12,0,6,0.5,False,wato
+10,82,12,12,0,9,0.75,False,ape
+10,85,12,11,1,3,0.2727272727272727,False,laran
+10,86,12,9,3,7,0.7777777777777778,False,ile
+10,92,12,12,0,2,0.16666666666666666,True,buk | r3ma
+10,95,12,2,10,1,0.5,True,p3nho | panoN
+10,96,12,12,0,3,0.25,True,w3ru | w3run
+10,100,12,12,0,3,0.25,True,nara | naran
+11,1,5,5,0,2,0.4,False,ak
+11,2,5,5,0,1,0.2,True,a | kEn | ka | ka7 | kaig
+11,3,5,5,0,1,0.2,True,ama | ita | kama | seta | sit | sita
+11,11,5,5,0,2,0.4,False,ot
+11,12,5,5,0,3,0.6,False,rua
+11,18,5,5,0,4,0.8,False,tamata
+11,19,5,5,0,2,0.4,False,ika
+11,21,5,5,0,1,0.2,True,fo7 | kw~oyar | po | tara | tarow
+11,22,5,5,0,4,0.8,False,kut
+11,23,5,2,3,1,0.5,True,ay | kei
+11,25,5,5,0,1,0.2,True,ler | maNEy | raun | rawin | takw~un | wir
+11,28,5,5,0,1,0.2,True,ala | kala | kalay | kalei | kali
+11,30,5,5,0,2,0.4,False,gun
+11,31,5,5,0,4,0.8,False,tul
+11,34,5,2,3,1,0.5,True,ay laNay | tando
+11,39,5,5,0,1,0.2,True,ta7ar | tager | takah | taki | takir
+11,40,5,5,0,2,0.4,False,mata
+11,41,5,5,0,2,0.4,False,jurin
+11,43,5,5,0,2,0.4,False,nin
+11,44,5,5,0,1,0.2,True,abelar | kabElir | kabehal | kabeler | kabii
+11,47,5,2,3,1,0.5,True,kada | yaba tunay
+11,48,5,5,0,3,0.6,False,lima
+11,51,5,5,0,2,0.4,False,pola
+11,53,5,5,0,2,0.4,False,ata
+11,54,5,5,0,1,0.2,True,en | inun | nan | nenam | on | onam
+11,57,5,5,0,1,0.2,True,ijow | it | so | to | yokw~a
+11,58,5,5,0,1,0.2,True,EtaleNa | reN | reNar | reNin | rena
+11,61,5,5,0,1,0.2,True,akw~oy | igoy | oi | soh | soirna | towi | yilaka
+11,66,5,5,0,3,0.6,False,ma
+11,72,5,2,3,1,0.5,True,lara | laru
+11,74,5,5,0,1,0.2,True,takw~un | tan | taon | taun | ton
+11,75,5,5,0,1,0.2,True,gar | gwajor | kw~ar | way | weh
+11,77,5,5,0,1,0.2,True,fat | kum | pat | patu | pot
+11,82,5,5,0,1,0.2,True,ef | je | jekei | ow | say
+11,85,5,5,0,2,0.4,False,jala
+11,86,5,2,3,1,0.5,True,fugar | pu7ar
+11,92,5,5,0,2,0.4,False,pit
+11,95,5,2,3,1,0.5,True,Sali | jaele
+11,96,5,5,0,2,0.4,True,tubai | tubay
+11,100,5,5,0,1,0.2,True,Nahan | Naran | Narin | Nin | tam
+12,1,13,12,1,4,0.3333333333333333,False,aku
+12,2,13,13,0,7,0.5384615384615384,False,kau
+12,3,13,13,0,8,0.6153846153846154,False,kita
+12,11,13,13,0,3,0.23076923076923078,False,sa
+12,12,13,13,0,7,0.5384615384615384,False,rua
+12,18,13,13,0,10,0.7692307692307693,False,ata
+12,19,13,13,0,8,0.6153846153846154,False,ika
+12,21,13,13,0,5,0.38461538461538464,False,lako
+12,22,13,11,2,7,0.6363636363636364,False,kutu
+12,23,13,9,4,2,0.2222222222222222,True,haju | kaju
+12,25,13,12,1,4,0.3333333333333333,False,wunu
+12,28,13,13,0,2,0.15384615384615385,True,huki | u7i
+12,30,13,13,0,5,0.38461538461538464,False,ra
+12,31,13,12,1,8,0.6666666666666666,False,toko
+12,34,13,5,8,1,0.2,True,dh~oi | r3Ng~u | raNg~a | tadu | ungk$ang
+12,39,13,13,0,4,0.3076923076923077,False,hiNa
+12,40,13,13,0,8,0.6153846153846154,False,mata
+12,41,13,13,0,4,0.3076923076923077,False,iru
+12,43,13,13,0,6,0.46153846153846156,False,Ni7i
+12,44,13,13,0,4,0.3076923076923077,False,lema
+12,47,13,4,9,1,0.25,True,lulu | tu | tugus | udutu | ulutu
+12,48,13,13,0,5,0.38461538461538464,False,lima
+12,51,13,12,1,8,0.6666666666666666,False,susu
+12,53,13,12,1,7,0.5833333333333334,False,ate
+12,54,13,13,0,3,0.23076923076923078,True,inu | inuN | minu
+12,57,13,11,2,1,0.09090909090909091,True,"3nu | N3d""o | Nadi | gita | ila | iso | ita | kile | lelo | lie | mb~ata | nenu | nt~and~e | ph~ela | tio | tolo"
+12,58,13,11,2,2,0.18181818181818182,False,zeNe
+12,61,13,12,1,9,0.75,False,mata
+12,66,13,13,0,12,0.9230769230769231,False,mai
+12,72,13,5,8,1,0.2,True,dera | l3so | l3zo7 | mata ro | matal3Xa | matal3zo7 | ra
+12,74,13,13,0,3,0.23076923076923078,False,dala
+12,75,13,10,3,3,0.3,False,wae
+12,77,13,13,0,9,0.6923076923076923,False,watu
+12,82,13,13,0,8,0.6153846153846154,False,api
+12,85,13,13,0,3,0.23076923076923078,False,lalaN
+12,86,13,5,8,1,0.2,True,golo | kedi | nt~odoh | poso7 | volo kh~a | wolo
+12,92,13,13,0,4,0.3076923076923077,False,kobe
+12,95,13,5,8,1,0.2,True,Ng~aroN | bul | mb~enu | mb~o7o | ph~o | pnu | seke | vira | wuya
+12,96,13,13,0,5,0.38461538461538464,False,muri
+12,100,13,13,0,5,0.38461538461538464,False,Nara
+13,1,9,9,0,1,0.1111111111111111,True,5uNa | ku | na7a | nauwa | nuwa | ya | ya7a | yauwa | yayo | zauwa
+13,2,9,8,1,1,0.125,True,ao | mu | nimi | numu | xou | yauw | yo | yomi | yoyo | yu7u
+13,3,9,9,0,2,0.2222222222222222,True,duta | yita
+13,11,9,9,0,2,0.2222222222222222,False,dh~iha
+13,12,9,9,0,2,0.2222222222222222,True,dua | duada
+13,18,9,9,0,3,0.3333333333333333,False,ata
+13,19,9,8,1,2,0.25,False,iya
+13,21,9,9,0,2,0.2222222222222222,True,ahu | asu
+13,22,9,8,1,3,0.375,False,utu
+13,23,9,1,8,1,1.0,False,aTu
+13,25,9,9,0,2,0.2222222222222222,True,ro | ro7o
+13,28,9,9,0,3,0.3333333333333333,False,kalita
+13,30,9,9,0,6,0.6666666666666666,False,ra
+13,31,9,9,0,7,0.7777777777777778,False,ri
+13,34,9,0,9,0,,False,
+13,39,9,9,0,5,0.5555555555555556,False,katilu
+13,40,9,9,0,7,0.7777777777777778,False,mata
+13,41,9,9,0,2,0.2222222222222222,False,uru
+13,43,9,9,0,2,0.2222222222222222,True,Nudu | Nutu
+13,44,9,9,0,5,0.5555555555555556,False,lama
+13,47,9,1,8,1,1.0,False,urutu
+13,48,9,9,0,6,0.6666666666666666,False,lima
+13,51,9,9,0,3,0.3333333333333333,True,huhu | susu
+13,53,9,8,1,4,0.5,False,ate
+13,54,9,9,0,3,0.3333333333333333,False,inu
+13,57,9,9,0,2,0.2222222222222222,True,eta | ita
+13,58,9,9,0,2,0.2222222222222222,True,raNi | reNe
+13,61,9,9,0,3,0.3333333333333333,True,mate | mati
+13,66,9,9,0,5,0.5555555555555556,False,mai
+13,72,9,1,8,1,1.0,False,lodo
+13,74,9,9,0,2,0.2222222222222222,False,kape
+13,75,9,9,0,2,0.2222222222222222,False,we
+13,77,9,9,0,6,0.6666666666666666,False,watu
+13,82,9,9,0,6,0.6666666666666666,False,api
+13,85,9,9,0,6,0.6666666666666666,False,lara
+13,86,9,1,8,1,1.0,False,lede
+13,92,9,9,0,1,0.1111111111111111,True,gEdi | gadi | gede | hudo | kanj~iduNa | m3da | meda | remi | riduN | ruduNu
+13,95,9,1,8,1,1.0,False,b3Cu
+13,96,9,9,0,2,0.2222222222222222,False,baru
+13,100,9,9,0,8,0.8888888888888888,False,Nara
+14,1,8,8,0,2,0.25,True,ai | au
+14,2,8,2,6,2,1.0,False,o
+14,3,8,8,0,3,0.375,False,it
+14,11,8,8,0,3,0.375,False,ida
+14,12,8,8,0,2,0.25,False,woru
+14,18,8,8,0,1,0.125,True,Es | Esran | eSi | eyai | hiri | ri | ri3 | ria | tamot
+14,19,8,8,0,1,0.125,True,i7an | i7in3 | ih3 | il | ina | inai | itn | yaN
+14,21,8,8,0,4,0.5,False,ahu
+14,22,8,8,0,4,0.5,False,utu
+14,23,8,0,8,0,,False,
+14,25,8,8,0,1,0.125,True,kavniya | kawini | tau | tauvien | taven | tavi | taviyel | tawi
+14,28,8,8,0,1,0.125,True,onth~El | otEn | ulatni | ulit | ulitian | ulki | ulti | unE7i
+14,30,8,8,0,3,0.375,False,rara
+14,31,8,8,0,3,0.375,False,ruri
+14,34,8,0,8,0,,False,
+14,39,8,8,0,1,0.125,True,Nina | kiliN | kli | klin | ni7 | tlin | tlini | tnina
+14,40,8,8,0,3,0.375,False,mat
+14,41,8,8,0,2,0.25,True,irnu | irun | ud
+14,43,8,8,0,2,0.25,True,id | nih3
+14,44,8,8,0,2,0.25,False,nam3
+14,47,8,0,8,0,,False,
+14,48,8,8,0,3,0.375,False,lima
+14,51,8,8,0,3,0.375,False,huhu
+14,53,8,8,0,1,0.125,True,a7a5a | aki | atan | atni | aty~ | lanu | ral3Lm | ralma
+14,54,8,8,0,1,0.125,True,emnu | gomun | mimil | mimno | mnu | omun | romun | timn
+14,57,8,8,0,1,0.125,True,dona | goven | kh~ita | mkek3 | nit | ponoh | toli | tona | yEteni
+14,58,8,8,0,1,0.125,True,derne | gatlin | tali | teni | tlin3 | wEkli | wanaham | yE7enio
+14,61,8,8,0,2,0.25,True,mat | mati
+14,66,8,8,0,5,0.625,False,mai
+14,72,8,0,8,0,,False,
+14,74,8,8,0,1,0.125,True,bint~aN | kaliyoro | ptuna | taLara | taly~ara | tnorn | to7on5a | tol | vtion3
+14,75,8,8,0,1,0.125,True,bieya | er | ger3 | oiri | ori | vEy | we | we*era
+14,77,8,8,0,4,0.5,False,watu
+14,82,8,8,0,3,0.375,False,ai
+14,85,8,8,0,1,0.125,True,Cala | al | ha7anai | han | kala | lal | tal3 | tala
+14,86,8,0,8,0,,False,
+14,92,8,7,1,2,0.2857142857142857,False,mela
+14,95,8,0,8,0,,False,
+14,96,8,8,0,1,0.125,True,raververu | vikEl | vivit | viviyE | waru | warwarnu | warwaru | woruworu
+14,100,8,8,0,1,0.125,True,anai | inanara | nan3 | nana | nara | naran | v5Etan | wulEtal
+15,1,5,5,0,5,1.0,False,au
+15,2,5,2,3,2,1.0,False,o
+15,3,5,4,1,4,1.0,False,ita
+15,11,5,5,0,3,0.6,True,eha | hasa
+15,12,5,5,0,5,1.0,False,rua
+15,18,5,5,0,3,0.6,False,aitopu
+15,19,5,5,0,2,0.4,False,meti
+15,21,5,4,1,3,0.75,False,ahu
+15,22,5,5,0,5,1.0,False,utu
+15,23,5,1,4,1,1.0,False,ai
+15,25,5,5,0,3,0.6,False,ron
+15,28,5,4,1,2,0.5,False,ulik
+15,30,5,4,1,3,0.75,False,rara
+15,31,5,5,0,3,0.6,False,ruri
+15,34,5,0,5,0,,False,
+15,39,5,5,0,3,0.6,False,kini
+15,40,5,5,0,3,0.6,False,mata
+15,41,5,5,0,2,0.4,False,nunur
+15,43,5,5,0,3,0.6,False,ni
+15,44,5,5,0,3,0.6,False,na
+15,47,5,1,4,1,1.0,False,etur
+15,48,5,5,0,4,0.8,False,lima
+15,51,5,5,0,4,0.8,False,susu
+15,53,5,4,1,2,0.5,False,ruma
+15,54,5,5,0,2,0.4,True,inu | minu
+15,57,5,5,0,1,0.2,True,CoCo | awa7a | kihi | nagua | naoN | oCo
+15,58,5,5,0,3,0.6,False,liu
+15,61,5,5,0,4,0.8,False,mate
+15,66,5,5,0,4,0.8,False,ma
+15,72,5,1,4,1,1.0,False,lelo matan
+15,74,5,5,0,2,0.4,False,tu
+15,75,5,5,0,2,0.4,True,Er | er
+15,77,5,5,0,3,0.6,False,fatu
+15,82,5,5,0,2,0.4,False,ai
+15,85,5,4,1,3,0.75,False,sala
+15,86,5,0,5,0,,False,
+15,92,5,5,0,2,0.4,False,sema
+15,95,5,1,4,1,1.0,False,nabenu
+15,96,5,1,4,1,1.0,False,herun
+15,100,5,4,1,2,0.5,True,nea | neaN
+16,1,14,12,2,2,0.16666666666666666,False,ak
+16,2,14,11,3,4,0.36363636363636365,False,o
+16,3,14,13,1,4,0.3076923076923077,False,ita
+16,11,14,13,1,3,0.23076923076923078,False,sa
+16,12,14,13,1,3,0.23076923076923078,False,ru
+16,18,14,10,4,2,0.2,False,ema
+16,19,14,14,0,4,0.2857142857142857,False,ikan
+16,21,14,14,0,8,0.5714285714285714,False,asu
+16,22,14,13,1,5,0.38461538461538464,False,utu
+16,23,14,4,10,1,0.25,True,a | ai hun | ka7i | kai | uriti
+16,25,14,14,0,1,0.07142857142857142,True,ai lon | ai nora | ai taha | airon | done | hosa | rano | roa | roan | ru | rua | taha | tahan | tahi
+16,28,14,14,0,3,0.21428571428571427,False,kulit
+16,30,14,14,0,4,0.2857142857142857,False,lara
+16,31,14,14,0,4,0.2857142857142857,False,rui
+16,34,14,3,11,1,0.3333333333333333,True,huk | oeNar | tar
+16,39,14,14,0,2,0.14285714285714285,False,tilu
+16,40,14,14,0,9,0.6428571428571429,False,mata
+16,41,14,13,1,2,0.15384615384615385,True,ilu | inu
+16,43,14,14,0,3,0.21428571428571427,False,nifa
+16,44,14,14,0,2,0.14285714285714285,False,lama
+16,47,14,5,9,1,0.2,True,ikewuku | katoera | paroma | tanuru | tur
+16,48,14,13,1,6,0.46153846153846156,False,lima
+16,51,14,11,3,5,0.45454545454545453,False,susu
+16,53,14,14,0,5,0.35714285714285715,False,ate
+16,54,14,14,0,3,0.21428571428571427,False,inu
+16,57,14,13,1,2,0.15384615384615385,True,Eto | hare
+16,58,14,12,2,2,0.16666666666666666,False,rona
+16,61,14,12,2,3,0.25,False,mata
+16,66,14,14,0,6,0.42857142857142855,False,mai
+16,72,14,4,10,1,0.25,True,lElo | lera | loro | loro matan | olar
+16,74,14,14,0,1,0.07142857142857142,True,ada | fatui | fitu | fitu7in | fitun | fotuon | ftun | ftune | hitu | hiuta | kfitun | nar | nara | witu
+16,75,14,14,0,4,0.2857142857142857,False,we
+16,77,14,13,1,2,0.15384615384615385,True,fatuk | hatu
+16,82,14,13,1,3,0.23076923076923078,False,ha7i
+16,85,14,13,1,2,0.15384615384615385,True,dalan | salan
+16,86,14,3,11,1,0.3333333333333333,True,tEtE | ukar | voear
+16,92,14,11,3,2,0.18181818181818182,False,kalan
+16,95,14,3,11,1,0.3333333333333333,True,NarNora | hinu | honu oli | lomen
+16,96,14,12,2,1,0.08333333333333333,True,Norvan | bat | feruno | feu | fon | fou7an | foun | founan | hEu | heu | hoheu | weu | wowo
+16,100,14,14,0,3,0.21428571428571427,False,nara
+17,1,8,8,0,2,0.25,True,a7u | ha7u | ia7u
+17,2,8,8,0,2,0.25,True,i7o | o
+17,3,8,8,0,4,0.5,False,ami
+17,11,8,8,0,3,0.375,False,einsa
+17,12,8,8,0,3,0.375,False,doluo
+17,18,8,8,0,8,1.0,False,to
+17,19,8,8,0,4,0.5,False,bau
+17,21,8,8,0,3,0.375,False,asu
+17,22,8,8,0,7,0.875,False,utu
+17,23,8,8,0,5,0.625,False,pu
+17,25,8,8,0,3,0.375,True,loN | roN
+17,28,8,8,0,3,0.375,False,uNkul
+17,30,8,8,0,4,0.5,False,ra
+17,31,8,8,0,6,0.75,False,bu7u
+17,34,8,8,0,3,0.375,True,tandu | tandu7
+17,39,8,8,0,3,0.375,True,taliNa | tuli7
+17,40,8,8,0,8,1.0,False,mata
+17,41,8,8,0,4,0.5,False,eNe
+17,43,8,8,0,8,1.0,False,Nisi
+17,44,8,8,0,7,0.875,False,oyo
+17,47,8,8,0,5,0.625,False,tu7u
+17,48,8,8,0,5,0.625,False,lima
+17,51,8,7,1,7,1.0,False,susu
+17,53,8,8,0,6,0.75,False,ate
+17,54,8,8,0,2,0.25,True,imun | inuN | inuNmen
+17,57,8,7,1,2,0.2857142857142857,True,itame | itome
+17,58,8,8,0,2,0.25,True,epemon | loNoi
+17,61,8,8,0,4,0.5,False,ate
+17,66,8,7,1,2,0.2857142857142857,False,du7amo
+17,72,8,8,0,3,0.375,False,eleo
+17,74,8,8,0,3,0.375,False,bituoN
+17,75,8,8,0,7,0.875,False,ogo
+17,77,8,8,0,5,0.625,False,polu
+17,82,8,8,0,5,0.625,False,api
+17,85,8,8,0,3,0.375,False,jalaN
+17,86,8,8,0,3,0.375,False,buyul
+17,92,8,7,1,2,0.2857142857142857,True,beNi | ndouNmo
+17,95,8,7,1,3,0.42857142857142855,False,bu7em
+17,96,8,8,0,3,0.375,True,bou | buou
+17,100,8,8,0,5,0.625,False,tope
+18,1,8,7,1,7,1.0,False,au
+18,2,8,8,0,4,0.5,False,ho
+18,3,8,8,0,4,0.5,False,ita
+18,11,8,8,0,6,0.75,False,esa
+18,12,8,8,0,3,0.375,False,dua
+18,18,8,8,0,3,0.375,False,tou
+18,19,8,8,0,3,0.375,True,i7a | ika
+18,21,8,8,0,6,0.75,False,busa
+18,22,8,8,0,5,0.625,False,hutu
+18,23,8,7,1,3,0.42857142857142855,False,ai
+18,25,8,8,0,3,0.375,False,do
+18,28,8,8,0,4,0.5,False,lou
+18,30,8,8,0,4,0.5,False,da
+18,31,8,8,0,4,0.5,False,dui
+18,34,8,7,1,3,0.42857142857142855,False,sula
+18,39,8,8,0,2,0.25,True,di7i | nd~i7i | nd~iki
+18,40,8,8,0,7,0.875,False,mata
+18,41,8,8,0,3,0.375,False,idu
+18,43,8,8,0,7,0.875,False,nisi
+18,44,8,8,0,7,0.875,False,ma
+18,47,8,6,2,4,0.6666666666666666,False,tu
+18,48,8,8,0,6,0.75,False,lima
+18,51,8,7,1,5,0.7142857142857143,False,susu
+18,53,8,8,0,6,0.75,False,ate
+18,54,8,8,0,7,0.875,False,inu
+18,57,8,7,1,6,0.8571428571428571,False,ita
+18,58,8,8,0,3,0.375,False,nene
+18,61,8,7,1,6,0.8571428571428571,False,mate
+18,66,8,6,2,3,0.5,False,mai
+18,72,8,7,1,2,0.2857142857142857,True,ledo | manas
+18,74,8,7,1,3,0.42857142857142855,False,nd~u
+18,75,8,8,0,7,0.875,False,oe
+18,77,8,8,0,5,0.625,False,fatu
+18,82,8,7,1,5,0.7142857142857143,False,ai
+18,85,8,7,1,3,0.42857142857142855,False,dala
+18,86,8,7,1,2,0.2857142857142857,True,lete | neten
+18,92,8,4,4,3,0.75,False,fai
+18,95,8,6,2,3,0.5,False,henu
+18,96,8,8,0,3,0.375,True,beu | feu
+18,100,8,8,0,3,0.375,False,nade
+19,1,17,17,0,4,0.23529411764705882,False,au
+19,2,17,17,0,6,0.35294117647058826,False,ale
+19,3,17,17,0,4,0.23529411764705882,False,ite
+19,11,17,17,0,4,0.23529411764705882,False,sane
+19,12,17,17,0,5,0.29411764705882354,False,lua
+19,18,17,5,12,1,0.2,True,maisia | mansia | masa | masi | remo | tumata
+19,19,17,17,0,3,0.17647058823529413,False,ian
+19,21,17,17,0,8,0.47058823529411764,False,asu
+19,22,17,17,0,7,0.4117647058823529,False,utu
+19,23,17,13,4,1,0.07692307692307693,True,a7ine | ai | aia | aifuei | aijukune | ain | ehuwe | ei | eina | foni | fuen | huwei | huwen | u7elle
+19,25,17,17,0,3,0.17647058823529413,False,laun
+19,28,17,17,0,2,0.11764705882352941,True,luti | uhit | usa
+19,30,17,17,0,4,0.23529411764705882,False,lala
+19,31,17,17,0,2,0.11764705882352941,True,luli | riri | ruri | toi
+19,34,17,10,7,2,0.2,True,tuhuri | tupuli
+19,39,17,17,0,3,0.17647058823529413,False,tarina
+19,40,17,17,0,11,0.6470588235294118,False,mata
+19,41,17,17,0,3,0.17647058823529413,False,iri
+19,43,17,16,1,3,0.1875,False,niki
+19,44,17,17,0,5,0.29411764705882354,False,mei
+19,47,17,12,5,2,0.16666666666666666,False,tule
+19,48,17,17,0,5,0.29411764705882354,False,rima
+19,51,17,17,0,8,0.47058823529411764,False,susu
+19,53,17,13,4,2,0.15384615384615385,True,ata | hatua | limpa
+19,54,17,17,0,5,0.29411764705882354,False,ninu
+19,57,17,13,4,1,0.07692307692307693,True,akeru | inoo | ita | kako | kari7i | keru | lilae | liye | nau7e | nene | oi | palahe | selu | tanala
+19,58,17,13,4,2,0.15384615384615385,False,panene
+19,61,17,17,0,13,0.7647058823529411,False,mata
+19,66,17,15,2,4,0.26666666666666666,False,lai
+19,72,17,13,4,2,0.15384615384615385,False,liamatai
+19,74,17,16,1,2,0.125,True,mari | umari
+19,75,17,17,0,3,0.17647058823529413,False,waele
+19,77,17,17,0,7,0.4117647058823529,False,hatu
+19,82,17,17,0,2,0.11764705882352941,True,afu | au | usa
+19,85,17,15,2,3,0.2,False,lalan
+19,86,17,13,4,2,0.15384615384615385,False,ulate
+19,92,17,17,0,1,0.058823529411764705,True,adipito | akapetu | amete7e | atatoru | atolu | galape | humele | melemele | melene | mesat | messet | mite | omole7e | omolowe | po7oon | pomono | potu | ropotu
+19,95,17,12,5,3,0.25,False,penu
+19,96,17,17,0,1,0.058823529411764705,True,beluke | felu | fh~osifh~osin | helu | heru | herui | hido | hojio | holu | horo | horu | horu7iro | hosihosin | hulu7il | hulua | huruo | jahunu | mumuri | peluwi | somadElo7e
+19,100,17,16,1,4,0.25,False,nala
+20,1,8,8,0,4,0.5,False,ui
+20,2,8,1,7,1,1.0,False,ow
+20,3,8,8,0,1,0.125,True,am | amit | i | ik | ikemy~e | ikir | itito | kiki7
+20,11,8,8,0,1,0.125,True,mEno | mEt | mEt3l | mEt3n | mEtEl | mEtle | metL | metnu
+20,12,8,8,0,2,0.25,True,vuru | woru | wuru
+20,18,8,7,1,1,0.14285714285714285,True,deo | momo | oi | oiyElei | oliE7 | otihano | otiye
+20,19,8,8,0,3,0.375,False,El
+20,21,8,8,0,2,0.25,False,ut
+20,22,8,8,0,1,0.125,True,ho7oyE | ohoi | ok | okE | okh~e | okiye | oyei | uth~o
+20,23,8,0,8,0,,False,
+20,25,8,8,0,1,0.125,True,aikevdei | kav5e | ky~a7uliol | nouk3 | ol | osiE7 | towo | yable
+20,28,8,8,0,1,0.125,True,kuli | tobE | touviye | tove | tovul | tubiE | tuviyE7 | ulCo
+20,30,8,8,0,1,0.125,True,rE | rEe | ra | raE | rah | re | reE | rowo
+20,31,8,8,0,2,0.25,False,ru
+20,34,8,0,8,0,,False,
+20,39,8,8,0,2,0.25,False,klil
+20,40,8,8,0,1,0.125,True,mo | mok | monei | moo | mota | mox | muk | mukle | muku
+20,41,8,8,0,1,0.125,True,ir | ir3 | irEl | irl | irlE | irnei | ite | suno
+20,43,8,8,0,4,0.5,False,lil
+20,44,8,8,0,4,0.5,False,nom
+20,47,8,0,8,0,,False,
+20,48,8,8,0,3,0.375,False,lim
+20,51,8,8,0,4,0.5,False,tut
+20,53,8,8,0,1,0.125,True,Eny~ei | ram | ramEl | ramL | ramnE | rolmo | uk | uk3liyE7
+20,54,8,8,0,1,0.125,True,EmEn | Emn3 | lEp | mEm3le | mimL | mimn | nEmni | vimy~o
+20,57,8,8,0,1,0.125,True,kioker | kol | kon | miEla | mkonei | nkon | umkiol | vito
+20,58,8,8,0,1,0.125,True,m3ril | mrel | nukainu | rEnker | rerEl | rilker | ukain | wadano
+20,61,8,8,0,1,0.125,True,mo7o | mok | moto | moxoi | mu | muk | mukotienu | nmokei
+20,66,8,8,0,3,0.375,False,mai
+20,72,8,0,8,0,,False,
+20,74,8,8,0,2,0.25,False,kun
+20,75,8,8,0,1,0.125,True,bE | ve | veE7 | veyei | vio | we | wei | weye
+20,77,8,8,0,1,0.125,True,ba7aye | waiyei | wak | wake | wakh~e | wakiyE7 | waxai | woth~o
+20,82,8,8,0,2,0.25,False,uye
+20,85,8,8,0,2,0.25,False,al
+20,86,8,0,8,0,,False,
+20,92,8,8,0,2,0.25,False,mElmEl
+20,95,8,0,8,0,,False,
+20,96,8,8,0,1,0.125,True,barbiari | peruti | wElvEka | warbiEri | warbieri | warviar | warvieri | wawai
+20,100,8,8,0,2,0.25,True,non | nun
+21,1,6,6,0,3,0.5,False,yak
+21,2,6,5,1,2,0.4,False,meu
+21,3,6,6,0,2,0.3333333333333333,True,am | ite
+21,11,6,6,0,2,0.3333333333333333,True,pso | sa | so
+21,12,6,6,0,3,0.5,False,lu
+21,18,6,5,1,2,0.4,False,smat
+21,19,6,6,0,3,0.5,False,in
+21,21,6,6,0,2,0.3333333333333333,False,fun
+21,22,6,6,0,2,0.3333333333333333,True,kut | ut
+21,23,6,2,4,1,0.5,True,ai | ay
+21,25,6,6,0,1,0.16666666666666666,True,ai lu | ay wlu | loNku | lu | mun | ulu
+21,28,6,6,0,2,0.3333333333333333,False,kulit
+21,30,6,6,0,2,0.3333333333333333,False,lo
+21,31,6,6,0,2,0.3333333333333333,False,loN
+21,34,6,1,5,1,1.0,False,tadu
+21,39,6,6,0,1,0.16666666666666666,True,baibiyo | ka5a | ka5o | taNo | tataNo | tiNe | tiNena
+21,40,6,6,0,4,0.6666666666666666,False,mto
+21,41,6,6,0,1,0.16666666666666666,True,gagwaso | guguo | guo | huNo | ka53k | usnu
+21,43,6,5,1,1,0.2,True,NaNo | afo | fafo | kapio | laLo | lalh~o | smo
+21,44,6,6,0,1,0.16666666666666666,True,mamalo | mimou | paplao | papleo | plelo | pleo
+21,47,6,3,3,1,0.3333333333333333,True,biolo | bukubuku | papuko
+21,48,6,6,0,2,0.3333333333333333,False,komo
+21,51,6,6,0,4,0.6666666666666666,False,sus
+21,53,6,6,0,1,0.16666666666666666,True,atai | wulo | yatay | yatoi | yocu | yotay
+21,54,6,6,0,2,0.3333333333333333,True,dom | imin
+21,57,6,5,1,3,0.6,False,em
+21,58,6,6,0,2,0.3333333333333333,True,loNa | loNo
+21,61,6,6,0,2,0.3333333333333333,True,mat | mot
+21,66,6,5,1,2,0.4,False,wom
+21,72,6,3,3,1,0.3333333333333333,True,Nan | NanNan | wol
+21,74,6,6,0,2,0.3333333333333333,False,batol
+21,75,6,5,1,2,0.4,False,waya
+21,77,6,5,1,2,0.4,False,pat
+21,82,6,6,0,3,0.5,False,yap
+21,85,6,6,0,2,0.3333333333333333,False,lolan
+21,86,6,3,3,1,0.3333333333333333,True,lolos | ma7tat | uto
+21,92,6,6,0,2,0.3333333333333333,False,doram
+21,95,6,3,3,2,0.6666666666666666,False,bakbak
+21,96,6,6,0,1,0.16666666666666666,True,galawau | nob3n | peo | po | pou | powo
+21,100,6,6,0,1,0.16666666666666666,True,Nasan | Nasmu | Nasn | Nosan | fsona | so
+22,1,6,6,0,2,0.3333333333333333,False,dieuw
+22,2,6,6,0,3,0.5,False,ik
+22,3,6,2,4,1,0.5,True,dik | usimse
+22,11,6,6,0,1,0.16666666666666666,True,hibEti | hibetih | itkwase | suwse | tEs | tes | tesese | tusa
+22,12,6,6,0,1,0.16666666666666666,True,arko | aru | arxot | daidu | erkwat | oru | ru
+22,18,6,2,4,1,0.5,True,tamu7 | temto
+22,19,6,6,0,2,0.3333333333333333,False,pan
+22,21,6,5,1,1,0.2,True,arue | kareu | karou | nani | wedaken
+22,22,6,6,0,3,0.5,False,kut
+22,23,6,4,2,1,0.25,True,fio | fiyo | kumta | rifu | tiem tnidpua
+22,25,6,6,0,2,0.3333333333333333,True,dau | rau
+22,28,6,6,0,1,0.16666666666666666,True,keri | kidi | kru | kuru | tanik wari | wadi | wari | xeri
+22,30,6,6,0,1,0.16666666666666666,True,dara tani | narka | saoar | sawaiy | sawar | sida | taniranu | werkai
+22,31,6,6,0,1,0.16666666666666666,True,saima | seime | tarme | tau | tauw | tiwo | tuo | tuo tenik tiwo
+22,34,6,0,6,0,,False,
+22,39,6,6,0,1,0.16666666666666666,True,tarni | tei5e dauw | teinegom | ternaik | tidimrau | tirarau | tirikrau | tornodidan
+22,40,6,6,0,1,0.16666666666666666,True,ahakpanuk | ahamalna | kani | kwadape | mafaxeine | mapu | metek | motadi henyo | somarnam
+22,41,6,6,0,1,0.16666666666666666,True,hiu | hiumi | siwi | soudimta | sukdare | sumdari | sumpta | swodidari
+22,43,6,6,0,1,0.16666666666666666,True,eimata | emata | n3po | nafo | nifodi | nifuk | nofdi | wometa
+22,44,6,6,0,1,0.16666666666666666,True,ama7ta7ro | amataro | dema | madamtano | memadi | memeik | nama | nemdi
+22,47,6,4,2,1,0.25,True,adabu | karfofayan | kaukdeme | kdeipwa | koudidimedi
+22,48,6,6,0,1,0.16666666666666666,True,bakrek | bardi | imi | mem | mi | mima | mimik | my~e | my~em
+22,51,6,6,0,3,0.5,False,sus
+22,53,6,4,2,1,0.25,True,ate | natek | natem | resne | yate
+22,54,6,6,0,1,0.16666666666666666,True,ain | awamu | doxoin | kainmo | karin | kinin | krin | kumuh | mus
+22,57,6,6,0,1,0.16666666666666666,True,ahamana | amram | dirom | iduame | karamnemo | koromdi | kubanta | rom
+22,58,6,6,0,1,0.16666666666666666,True,disiNge | fda | kasinkenemo | kirana | kopora | ksikyei | rnek | sikyei | tiribun
+22,61,6,6,0,2,0.3333333333333333,True,eber | per
+22,66,6,5,1,1,0.2,True,dama | dimi | kemamo | koma | ma | mai
+22,72,6,4,2,1,0.25,True,afro | apro | sbabo | sombo | swabo
+22,74,6,6,0,1,0.16666666666666666,True,beto | betou | betw~e | bomfana | bomfena | mataraf | panmekro | taurap
+22,75,6,6,0,3,0.5,False,dan
+22,77,6,6,0,1,0.16666666666666666,True,fati | feit | feiyt | feyat | fy~et | pati | paya7
+22,82,6,6,0,2,0.3333333333333333,False,yafu
+22,85,6,6,0,2,0.3333333333333333,False,dar
+22,86,6,4,2,2,0.5,False,sor
+22,92,6,6,0,2,0.3333333333333333,False,pani
+22,95,6,1,5,1,1.0,False,edah
+22,96,6,6,0,1,0.16666666666666666,True,a7tabe | ahtapbe | fefou | fofo | fofou | fy~ewu | nakani | pipiu | xamxa
+22,100,6,6,0,1,0.16666666666666666,True,aha | ahamik | asa | nEsadi | nesa | seiya | siem | taya
+23,1,8,8,0,2,0.25,False,yako
+23,2,8,8,0,2,0.25,False,kae
+23,3,8,5,3,2,0.4,False,kita
+23,11,8,8,0,1,0.125,True,de | emsian | ha | niyTe | sew | siyan | tai | tey
+23,12,8,8,0,2,0.25,False,rua
+23,18,8,5,3,2,0.4,False,geba
+23,19,8,8,0,2,0.25,False,ika
+23,21,8,8,0,2,0.25,False,asu
+23,22,8,8,0,2,0.25,False,koto
+23,23,8,5,3,2,0.4,False,lahin
+23,25,8,8,0,1,0.125,True,ayei rauk | dagu | dakua | lue7 | omon | sau | umun | wun
+23,28,8,6,2,1,0.16666666666666666,True,kalikit | kini | okon | rug | urisa | wiriji
+23,30,8,8,0,1,0.125,True,CCo | dena | lalak | mihat | nen | nena | rahan | sa
+23,31,8,8,0,2,0.25,False,tukw~e
+23,34,8,1,7,1,1.0,False,sodin
+23,39,8,8,0,1,0.125,True,etliNan | keliNanan | ta5e | taniNa | te5i | telNa | ti5a | toriN
+23,40,8,8,0,2,0.25,True,mata | raman
+23,41,8,8,0,1,0.125,True,Nen | Nin | bw~owutu | hu | pw~autu | sugu | suk | tuka
+23,43,8,8,0,2,0.25,True,Ni | Nisin
+23,44,8,8,0,1,0.125,True,lama | maan | mame | man | meme | mene | newE | rew
+23,47,8,5,3,1,0.2,True,enolon | pogomoy | tekosa | tonin | yefau
+23,48,8,8,0,2,0.25,False,fahan
+23,51,8,8,0,1,0.125,True,hiba | soson | susu | tuntu | tunt~u | tut | tutu | tutut
+23,53,8,8,0,1,0.125,True,lalen | lamno | nenan | netigi | pabaxi | pumbume | yadE | yes
+23,54,8,8,0,1,0.125,True,ino | inu | kunu5e | minu | rur | tiunt~o | unt | unt~o | unu | unumi
+23,57,8,8,0,1,0.125,True,Tuma5e | gokane | kija | kita | mw~ey | nuhmot | sini7 | tine | weli
+23,58,8,8,0,1,0.125,True,Can | doNan | freNe | goNo | loNoloNo | nono | nono5e | nun
+23,61,8,7,1,2,0.2857142857142857,False,mata
+23,66,8,8,0,1,0.125,True,bw~i | elat | kadu | kaduk | ma5e | mai | maira | pw~i
+23,72,8,5,3,1,0.2,True,amana | halat | lea | tap | yor
+23,74,8,8,0,1,0.125,True,dave | didi | endur | fis | gae | rokasa | tokul | tolot
+23,75,8,8,0,1,0.125,True,Cor | al | na | nan | ranu | sanu | wae | wai
+23,77,8,7,1,2,0.2857142857142857,False,fatu
+23,82,8,8,0,2,0.25,False,bana
+23,85,8,7,1,1,0.14285714285714285,True,Tu | dugu | duguaxa | riwak | tohon | tuhun | yana | yore
+23,86,8,5,3,1,0.2,True,bukit | fuka | moh | moko | sug
+23,92,8,8,0,2,0.25,False,poni
+23,95,8,3,5,2,0.6666666666666666,False,taun
+23,96,8,8,0,1,0.125,True,akuaakua | bana | fehut | jagu | o jagu | okuoku | tafoy | taidau | winTok
+23,100,8,8,0,2,0.25,False,Nan
+24,1,7,7,0,6,0.8571428571428571,False,aku
+24,2,7,6,1,4,0.6666666666666666,False,ko
+24,3,7,7,0,4,0.5714285714285714,False,kita
+24,11,7,7,0,5,0.7142857142857143,False,3sa
+24,12,7,7,0,2,0.2857142857142857,True,dua | howo | rua
+24,18,7,6,1,3,0.5,False,tow
+24,19,7,6,1,2,0.3333333333333333,True,kena | s3da7 | s3ra7
+24,21,7,7,0,6,0.8571428571428571,False,asu
+24,22,7,7,0,4,0.5714285714285714,False,kutu
+24,23,7,6,1,4,0.6666666666666666,False,kayu
+24,25,7,2,5,1,0.5,True,nawe | ndo5
+24,28,7,7,0,2,0.2857142857142857,False,kuli
+24,30,7,7,0,1,0.14285714285714285,True,3nd~a7 | Za7a7 | Zaha7 | da7 | daha7 | daxa7 | poli | poloc | ra7
+24,31,7,7,0,1,0.14285714285714285,True,Zu7i | Zuhi | duhi | dui | duxi | ru7i | rui | tala | talaN
+24,34,7,5,2,4,0.8,False,suNe
+24,39,7,4,3,3,0.75,False,taliNa
+24,40,7,7,0,2,0.2857142857142857,True,b3r3n | w3r3n
+24,41,7,6,1,3,0.5,False,NiruN
+24,43,7,7,0,3,0.42857142857142855,False,ba7aN
+24,44,7,7,0,2,0.2857142857142857,False,lila7
+24,47,7,4,3,1,0.25,True,buhu | buku | buxu | tu | wuku
+24,48,7,5,2,2,0.4,False,lima
+24,51,7,5,2,3,0.6,False,susu
+24,53,7,7,0,5,0.7142857142857143,False,ate
+24,54,7,5,2,2,0.4,False,3l3p
+24,57,7,2,5,1,0.5,True,to | toNo
+24,58,7,4,3,2,0.5,False,mine
+24,61,7,7,0,4,0.5714285714285714,False,pate
+24,66,7,6,1,3,0.5,False,ay
+24,72,7,6,1,4,0.6666666666666666,False,3nd~o
+24,74,7,2,5,2,1.0,False,fuho
+24,75,7,6,1,2,0.3333333333333333,False,rano
+24,77,7,7,0,2,0.2857142857142857,True,batu | ndolu | watu
+24,82,7,3,4,1,0.3333333333333333,True,baha | baxa | ladu | uto5
+24,85,7,7,0,3,0.42857142857142855,False,lalan
+24,86,7,1,6,1,1.0,False,bape
+24,92,7,7,0,3,0.42857142857142855,False,b3Ni
+24,95,7,6,1,2,0.3333333333333333,False,wuta
+24,96,7,6,1,2,0.3333333333333333,True,b3ru | fohu | w3ru
+24,100,7,7,0,4,0.5714285714285714,False,Naran
+25,1,11,11,0,2,0.18181818181818182,False,a7u
+25,2,11,11,0,2,0.18181818181818182,False,iko
+25,3,11,9,2,1,0.1111111111111111,True,abotiya | ami yat3a | dita | e7ita | i7ita | ita | ito | kita | kitant~a | kito | ya7ita
+25,11,11,11,0,2,0.18181818181818182,False,sobatu
+25,12,11,11,0,3,0.2727272727272727,False,dua
+25,18,11,11,0,4,0.36363636363636365,False,momata
+25,19,11,11,0,1,0.09090909090909091,True,3nae | 3nas | boyo | i7a | ina7lan | poseya | sEa | sEa7 | si | t3a | toya7 | uponula
+25,21,11,11,0,2,0.18181818181818182,False,asu
+25,22,11,11,0,6,0.5454545454545454,False,utu
+25,23,11,5,6,1,0.2,True,aeuaeu | bonton | eu | ge7eu | wubugia | wubugu ayae
+25,25,11,10,1,2,0.2,False,duNo
+25,28,11,10,1,3,0.3,False,alipo
+25,30,11,10,1,4,0.4,False,dugu
+25,31,11,10,1,2,0.2,False,tula
+25,34,11,3,8,2,0.6666666666666666,False,suNE
+25,39,11,10,1,2,0.2,False,buNola
+25,40,11,11,0,8,0.7272727272727273,False,mata
+25,41,11,11,0,2,0.18181818181818182,True,NiuN | uyuNo
+25,43,11,10,1,4,0.4,False,Nipo
+25,44,11,11,0,6,0.5454545454545454,False,dila
+25,47,11,7,4,1,0.14285714285714285,True,bal3tuhi | bohun | boxul | bu7u | buoe | duludu | durud
+25,48,11,11,0,3,0.2727272727272727,False,lima
+25,51,11,11,0,5,0.45454545454545453,False,susu
+25,53,11,10,1,2,0.2,False,ate
+25,54,11,11,0,1,0.09090909090909091,True,Nilu | Ninum | Ninumo | in3m | inom | inu | inum | inumo | maNinu | meNinu | moNinum | molaNo
+25,57,11,11,0,1,0.09090909090909091,True,NontoN | ena7 | hiNsuho7 | ila | iram | kontoN | maNEna7 | milohu | mokondoN | nomilogo | ont~oN | ont~oNo | silE | sile
+25,58,11,11,0,1,0.09090909090909091,True,7indoNko | 7oroNoko | doNog | donogi | duNagu | duNuhu | eNg3l | kidoNog | kiduNogu | kodoNog | mokoduNog | rono | uloNo
+25,61,11,9,2,5,0.5555555555555556,False,mate
+25,66,11,11,0,1,0.09090909090909091,True,agi7 | b3saN | l3ntug | lent~u7 | magi7 | mai | me duNg~a | molakoagi | molao7 mai | moroi | nihapuso | no7ai | no7aiN | nolao mayi | noyhapuso
+25,72,11,7,4,1,0.14285714285714285,True,7atou | mata ino | matam balal | matanowondu | ondo | siNgay | sino | tiNga | wondu
+25,74,11,10,1,2,0.2,False,matiti
+25,75,11,11,0,1,0.09090909090909091,True,idan3 | idanE | oi7 | oil | salaegu | sar7~ugu | sarug | sauko | talugo | taluhu | tubig | uNgag
+25,77,11,11,0,8,0.7272727272727273,False,batu
+25,82,11,11,0,2,0.18181818181818182,False,tulu
+25,85,11,7,4,2,0.2857142857142857,True,dalan | lala
+25,86,11,7,4,1,0.14285714285714285,True,boNkolfoNkol | buido | buidu | burio | burud | d3log | hili | l3l3
+25,92,11,9,2,3,0.3333333333333333,False,gubi
+25,95,11,7,4,1,0.14285714285714285,True,3no | f3n3 | malisi | mamo7oi | polu | puLiN | puLiNo | pulino
+25,96,11,10,1,3,0.3,False,bagu
+25,100,11,11,0,1,0.09090909090909091,True,dait | daito | dayito | dei | dito | kaxan | raito | t3i | taNg~ulo | taNoi | taNul | tei
+26,1,5,4,1,2,0.5,False,agu
+26,2,5,4,1,2,0.5,False,g3
+26,3,5,4,1,1,0.25,True,ato | betom | ito | t3kuy | tom
+26,11,5,5,0,2,0.4,False,satu
+26,12,5,5,0,2,0.4,False,lw3
+26,18,5,5,0,2,0.4,False,to
+26,19,5,5,0,2,0.4,False,nalaf
+26,21,5,5,0,2,0.4,False,ay3m
+26,22,5,5,0,1,0.2,True,k3tu | kutew | kutu | kutu7 | kutuh | kuwor | liho
+26,23,5,5,0,1,0.2,True,kaiu | kayew | kayo | kayu | koyuh | pualas
+26,25,5,5,0,2,0.4,False,do7on
+26,28,5,5,0,4,0.8,False,kulit
+26,30,5,5,0,2,0.4,False,lit37
+26,31,5,5,0,1,0.2,True,bukal | ti7ol | tulan | tulla | tulon
+26,34,5,1,4,1,1.0,False,siduN
+26,39,5,5,0,2,0.4,False,kliN3
+26,40,5,5,0,2,0.4,False,moto
+26,41,5,5,0,3,0.6,False,iluN
+26,43,5,5,0,2,0.4,False,kifan
+26,44,5,5,0,2,0.4,False,dila7
+26,47,5,5,0,2,0.4,False,bukal
+26,48,5,5,0,2,0.4,False,sigal
+26,51,5,5,0,4,0.8,False,tutu7
+26,53,5,5,0,1,0.2,True,3toi | 73toi | atay | atoy | katay | tagah
+26,54,5,4,1,2,0.5,False,minum
+26,57,5,4,1,2,0.5,False,t373n
+26,58,5,5,0,2,0.4,False,liN3
+26,61,5,1,4,1,1.0,True,digur | fandus
+26,66,5,1,4,1,1.0,True,aNey | ay
+26,72,5,1,4,1,1.0,False,teresaN
+26,74,5,5,0,2,0.4,False,blotik
+26,75,5,5,0,1,0.2,True,e7el | el | reguwas | tubig | wayeg | ye7el
+26,77,5,5,0,2,0.4,False,batu
+26,82,5,5,0,1,0.2,True,3pui | afey | apu3 | ferayag | lifo | lifoh | ofih
+26,85,5,4,1,1,0.25,True,aguwon | dalan | dalon | dolon | lan
+26,86,5,5,0,3,0.6,False,bulul
+26,92,5,5,0,2,0.4,False,butaN
+26,95,5,5,0,2,0.4,False,fno7
+26,96,5,5,0,2,0.4,False,falami
+26,100,5,5,0,2,0.4,False,dagit
+27,1,9,8,1,4,0.5,False,aku
+27,2,9,8,1,3,0.375,False,ikaw
+27,3,9,8,1,2,0.25,True,kita | ta
+27,11,9,9,0,4,0.4444444444444444,False,isa
+27,12,9,9,0,5,0.5555555555555556,False,duwa
+27,18,9,9,0,3,0.3333333333333333,False,utaw
+27,19,9,7,2,1,0.14285714285714285,True,ikan | isda7 | ista7 | kaya | seda | seda7 | uton
+27,21,9,9,0,3,0.3333333333333333,True,asu | idu7
+27,22,9,7,2,4,0.5714285714285714,False,kutu
+27,23,9,8,1,3,0.375,False,kayu
+27,25,9,8,1,2,0.25,False,da7un
+27,28,9,8,1,2,0.25,True,kindal | upis
+27,30,9,8,1,4,0.5,False,dugu7
+27,31,9,9,0,3,0.3333333333333333,False,tulan
+27,34,9,1,8,1,1.0,True,paNa | siduN
+27,39,9,8,1,2,0.25,True,taNila | taliNa
+27,40,9,9,0,8,0.8888888888888888,False,mata
+27,41,9,8,1,5,0.625,False,iluN
+27,43,9,9,0,3,0.3333333333333333,False,untu
+27,44,9,8,1,7,0.875,False,dila7
+27,47,9,7,2,1,0.14285714285714285,True,alub | bo7ol | bukubuku | lulud | tu7ud | tuhud | tuud
+27,48,9,9,0,2,0.2222222222222222,True,b3kt3n | lima
+27,51,9,9,0,6,0.6666666666666666,False,susu
+27,53,9,8,1,6,0.75,False,atay
+27,54,9,9,0,3,0.3333333333333333,False,in3m
+27,57,9,9,0,3,0.3333333333333333,False,kita7
+27,58,9,9,0,3,0.3333333333333333,False,d3N3g
+27,61,9,3,6,1,0.3333333333333333,True,matay | mate | miatai
+27,66,9,3,6,1,0.3333333333333333,True,miakauma | sadun | sia | sumia | uma
+27,72,9,2,7,1,0.5,True,alo | mata hari | sinaN
+27,74,9,8,1,3,0.375,False,bitu7un
+27,75,9,9,0,4,0.4444444444444444,False,tubig
+27,77,9,8,1,6,0.75,False,batu
+27,82,9,9,0,3,0.3333333333333333,False,apuy
+27,85,9,8,1,4,0.5,False,dalan
+27,86,9,8,1,1,0.125,True,b3tay | bontod | buntud | butay | buud | g3tan | pabuNan | palau
+27,92,9,9,0,3,0.3333333333333333,False,gabi
+27,95,9,8,1,1,0.125,True,biyag | hipu7 | itmu7 | matmu7 | n3p3nu7 | napunu | nyatmo7 | panu | pono7
+27,96,9,9,0,5,0.5555555555555556,False,bagu
+27,100,9,9,0,3,0.3333333333333333,False,Nadan
+28,1,10,9,1,3,0.3333333333333333,False,oku
+28,2,10,9,1,5,0.5555555555555556,False,ikaw
+28,3,10,9,1,2,0.2222222222222222,True,itokow | toko
+28,11,10,9,1,5,0.5555555555555556,False,iso7
+28,12,10,9,1,3,0.3333333333333333,False,duvo
+28,18,10,9,1,4,0.4444444444444444,False,tulun
+28,19,10,10,0,8,0.8,False,sada7
+28,21,10,10,0,6,0.6,False,tasu
+28,22,10,9,1,7,0.7777777777777778,False,kutu
+28,23,10,8,2,4,0.5,False,pun
+28,25,10,10,0,2,0.2,True,r3un | ro7un | roun
+28,28,10,10,0,8,0.8,False,kulit
+28,30,10,10,0,4,0.4,False,raha7
+28,31,10,10,0,8,0.8,False,tulaN
+28,34,10,7,3,4,0.5714285714285714,False,saNaw
+28,39,10,10,0,4,0.4,False,toliNo
+28,40,10,10,0,7,0.7,False,mato
+28,41,10,10,0,4,0.4,False,toduN
+28,43,10,10,0,6,0.6,False,nipon
+28,44,10,10,0,8,0.8,False,dila7
+28,47,10,7,3,3,0.42857142857142855,False,t3tud
+28,48,10,10,0,6,0.6,False,loNon
+28,51,10,10,0,9,0.9,False,susu
+28,53,10,10,0,1,0.1,True,aNkowiaw | g3nawuh | gutu | lakaiau | oNkovizaw | t3Nk3viyaw | t3Nk3vizaw | tatoi | toNkovizau | toNkowiTaw | tunduundu7
+28,54,10,10,0,6,0.6,False,minum
+28,57,10,10,0,2,0.2,False,nokito
+28,58,10,10,0,2,0.2,True,k3r3N3w | koroNow
+28,61,10,4,6,3,0.75,False,matai
+28,66,10,4,6,2,0.5,False,mikot
+28,72,10,8,2,3,0.375,False,tadaw
+28,74,10,10,0,2,0.2,False,r3mbitu3n
+28,75,10,10,0,3,0.3,True,vaig | waig
+28,77,10,10,0,3,0.3,True,vatu | watu
+28,82,10,10,0,4,0.4,False,tapuy
+28,85,10,10,0,3,0.3,True,ralan | talunalun
+28,86,10,8,2,2,0.25,False,nulu
+28,92,10,9,1,3,0.3333333333333333,False,sodop
+28,95,10,7,3,3,0.42857142857142855,False,noponu7
+28,96,10,10,0,4,0.4,False,wagu
+28,100,10,10,0,7,0.7,False,Naran
+29,1,6,6,0,5,0.8333333333333334,False,aku
+29,2,6,6,0,3,0.5,False,ikaw
+29,3,6,6,0,3,0.5,True,t3k3 | toko
+29,11,6,6,0,3,0.5,False,id3
+29,12,6,6,0,3,0.5,True,du3 | duo
+29,18,6,6,0,3,0.5,False,ulun
+29,19,6,6,0,5,0.8333333333333334,False,pait
+29,21,6,6,0,6,1.0,False,asu
+29,22,6,6,0,6,1.0,False,kutu
+29,23,6,6,0,5,0.8333333333333334,False,pun nu kaiu
+29,25,6,6,0,2,0.3333333333333333,False,sap
+29,28,6,6,0,5,0.8333333333333334,False,kulit
+29,30,6,6,0,6,1.0,False,ra7
+29,31,6,6,0,6,1.0,False,tulaN
+29,34,6,6,0,3,0.5,False,tanduk
+29,39,6,6,0,3,0.5,False,t3liN3
+29,40,6,6,0,3,0.5,True,mat3 | mato
+29,41,6,6,0,4,0.6666666666666666,False,3nduN
+29,43,6,6,0,3,0.5,True,nip3n | nipon
+29,44,6,6,0,6,1.0,False,dila7
+29,47,6,6,0,3,0.5,False,3tud
+29,48,6,6,0,3,0.5,True,l3N3n | loNon
+29,51,6,6,0,6,1.0,False,titi7
+29,53,6,6,0,2,0.3333333333333333,True,at3i | atoi | kuama7
+29,54,6,6,0,3,0.5,False,m3Ninum
+29,57,6,6,0,2,0.3333333333333333,False,3si3w
+29,58,6,6,0,2,0.3333333333333333,True,3r3N3w | noroNow
+29,61,6,0,6,0,,False,
+29,66,6,0,6,0,,False,
+29,72,6,6,0,2,0.3333333333333333,True,mat3 nu runat | runat
+29,74,6,6,0,2,0.3333333333333333,False,butitin
+29,75,6,6,0,2,0.3333333333333333,True,suN3y | timug
+29,77,6,6,0,5,0.8333333333333334,False,watu
+29,82,6,6,0,6,1.0,False,apuy
+29,85,6,6,0,5,0.8333333333333334,False,lalan
+29,86,6,6,0,2,0.3333333333333333,True,bulud | nulu
+29,92,6,5,1,3,0.6,False,awi
+29,95,6,6,0,2,0.3333333333333333,True,n3p3nu7 | noponu7
+29,96,6,6,0,3,0.5,False,awagu
+29,100,6,6,0,5,0.8333333333333334,False,Naran
+30,1,13,11,2,9,0.8181818181818182,False,aku
+30,2,13,11,2,5,0.45454545454545453,False,okow
+30,3,13,11,2,5,0.45454545454545453,False,itakaw
+30,11,13,12,1,7,0.5833333333333334,False,sa7
+30,12,13,12,1,9,0.75,False,duo
+30,18,13,12,1,11,0.9166666666666666,False,ulun
+30,19,13,13,0,3,0.23076923076923078,True,pait | papait
+30,21,13,13,0,8,0.6153846153846154,False,asu
+30,22,13,13,0,12,0.9230769230769231,False,kutu
+30,23,13,11,2,6,0.5454545454545454,False,pun
+30,25,13,13,0,6,0.46153846153846156,False,daun
+30,28,13,13,0,6,0.46153846153846156,True,kuNkuN | kulit
+30,30,13,13,0,5,0.38461538461538464,False,da7
+30,31,13,13,0,13,1.0,False,tulaN
+30,34,13,10,3,8,0.8,False,saNaw
+30,39,13,13,0,7,0.5384615384615384,False,taliNo
+30,40,13,13,0,11,0.8461538461538461,False,mato
+30,41,13,13,0,5,0.38461538461538464,False,aduN
+30,43,13,13,0,4,0.3076923076923077,True,dipon | nipon
+30,44,13,13,0,9,0.6923076923076923,False,dila7
+30,47,13,11,2,7,0.6363636363636364,False,atud
+30,48,13,12,1,7,0.5833333333333334,False,loNon
+30,51,13,13,0,10,0.7692307692307693,False,titi7
+30,53,13,12,1,4,0.3333333333333333,False,aNkaiaw
+30,54,13,13,0,6,0.46153846153846156,False,aNinum
+30,57,13,13,0,2,0.15384615384615385,True,akakito | giloN
+30,58,13,13,0,2,0.15384615384615385,False,akainiN
+30,61,13,4,9,1,0.25,True,NapuN | matay | natoy | patoy
+30,66,13,3,10,1,0.3333333333333333,True,datoN | kesaboi | mosob
+30,72,13,11,2,2,0.18181818181818182,True,3d3w | mato nu orow
+30,74,13,13,0,10,0.7692307692307693,False,butitin
+30,75,13,13,0,6,0.46153846153846156,False,timug
+30,77,13,13,0,12,0.9230769230769231,False,batu
+30,82,13,13,0,11,0.8461538461538461,False,apuy
+30,85,13,12,1,9,0.75,False,dalan
+30,86,13,10,3,6,0.6,False,tidoN
+30,92,13,13,0,2,0.15384615384615385,True,dondom | londom | lonom
+30,95,13,11,2,4,0.36363636363636365,False,apanu7
+30,96,13,13,0,6,0.46153846153846156,False,bagu
+30,100,13,12,1,2,0.16666666666666666,True,iNalan | iNgalan | iNgaran | uNan
+31,1,8,8,0,2,0.25,True,kau | ko
+31,2,8,8,0,2,0.25,True,kau | nau
+31,3,8,8,0,2,0.25,True,kamai | kami
+31,11,8,8,0,2,0.25,True,aCe | ja
+31,12,8,8,0,3,0.375,False,dua
+31,18,8,1,7,1,1.0,False,bulo3n
+31,19,8,8,0,4,0.5,False,puta
+31,21,8,8,0,3,0.375,False,asu
+31,22,8,8,0,1,0.125,True,guteu | guto | koto | kutau | kuteow | kuto | kutu | kutun | uto
+31,23,8,7,1,3,0.42857142857142855,False,kayu
+31,25,8,8,0,2,0.25,True,da7on | daun
+31,28,8,8,0,2,0.25,False,kolit
+31,30,8,8,0,5,0.625,False,sema
+31,31,8,8,0,6,0.75,False,tulaN
+31,34,8,0,8,0,,False,
+31,39,8,8,0,2,0.25,False,teliNa
+31,40,8,8,0,4,0.5,False,mata
+31,41,8,8,0,2,0.25,False,CoN
+31,43,8,8,0,3,0.375,False,nipan
+31,44,8,8,0,2,0.25,False,dila
+31,47,8,0,8,0,,False,
+31,48,8,8,0,1,0.125,True,Nan | agam | iNan | leNan | lihudNan | palat | taNan | tuCu | tujo | ujum
+31,51,8,8,0,2,0.25,True,ete | tete
+31,53,8,8,0,7,0.875,False,atai
+31,54,8,8,0,2,0.25,False,meCap
+31,57,8,8,0,1,0.125,True,Nela | NintoN | laud | m3la7 | meCan | menat | nili | tele | tile
+31,58,8,8,0,1,0.125,True,NeleNa | Nelitap | NeriNo | jiu | kraNau | leNa | liNa | melitum | p3l3tap | pelitap | umbai
+31,61,8,7,1,4,0.5714285714285714,False,matai
+31,66,8,8,0,2,0.25,False,ave
+31,72,8,7,1,1,0.14285714285714285,True,atelaNit | mataCiu | matadau | matadiu | matalaNit | matarau | matatiu | tamaCiu
+31,74,8,8,0,2,0.25,True,kenuai | patak
+31,75,8,8,0,1,0.125,True,ba | bo | fer | liko | pa | pea | se | si7
+31,77,8,8,0,2,0.25,False,bato
+31,82,8,8,0,2,0.25,False,apoi
+31,85,8,8,0,1,0.125,True,alim | jalan | jalien | jilo | lakau | makan | maran | nalalan | noen | nunkiji
+31,86,8,0,8,0,,False,
+31,92,8,8,0,1,0.125,True,derum | lEm | lam | lem | lemalan | leum | liCam | meram | nerum | pataN | untuoN
+31,95,8,0,8,0,,False,
+31,96,8,6,2,1,0.16666666666666666,True,b3rieu | barau | berau | kareN | mareN | marieN
+31,100,8,8,0,2,0.25,True,Naran | aden | naran
+32,1,9,9,0,2,0.2222222222222222,True,akui | kuy
+32,2,9,9,0,4,0.4444444444444444,False,ika7
+32,3,9,9,0,2,0.2222222222222222,False,tam
+32,11,9,8,1,3,0.375,False,yi7
+32,12,9,9,0,4,0.4444444444444444,False,dua7
+32,18,9,8,1,2,0.25,True,k3lunan | kelunan
+32,19,9,9,0,2,0.2222222222222222,True,atuk | masik
+32,21,9,9,0,2,0.2222222222222222,False,aso7
+32,22,9,9,0,3,0.3333333333333333,False,kuto7
+32,23,9,5,4,4,0.8,False,kaio7
+32,25,9,8,1,2,0.25,False,da7un
+32,28,9,9,0,3,0.3333333333333333,False,anit
+32,30,9,9,0,3,0.3333333333333333,False,daha7
+32,31,9,9,0,4,0.4444444444444444,False,tulaN
+32,34,9,3,6,1,0.3333333333333333,True,Nu3N | uaN | uhaN
+32,39,9,9,0,1,0.1111111111111111,True,apEN | apaN | bal | ili3N | k3l53 | k3liNan | t3leNa7 | t3liNo | teliNa | tiNi*3*
+32,40,9,9,0,3,0.3333333333333333,True,mata7 | matan
+32,41,9,9,0,4,0.4444444444444444,False,uruN
+32,43,9,9,0,2,0.2222222222222222,True,ip3n | ipa7
+32,44,9,9,0,1,0.1111111111111111,True,T3lah | jEla | jela7 | kelah | li3 | sila7 | tL~a7 | y3la | y3la7 | y3lan
+32,47,9,3,6,2,0.6666666666666666,False,bukuN
+32,48,9,9,0,3,0.3333333333333333,False,usu7
+32,51,9,9,0,2,0.2222222222222222,True,iti | mo7
+32,53,9,9,0,3,0.3333333333333333,False,ate
+32,54,9,9,0,1,0.1111111111111111,True,53rup | 5iriwkw~ | du7 | du7i7 | dui | dui7 | m3k | nEs3p | nisep | yo7
+32,57,9,6,3,1,0.16666666666666666,True,3nli7 | 5inEN | NaN | milo | na7at | na7et | nomo
+32,58,9,8,1,2,0.25,False,k3riN
+32,61,9,9,0,2,0.2222222222222222,True,matae | mate
+32,66,9,8,1,2,0.25,False,ne
+32,72,9,1,8,1,1.0,True,mato | to
+32,74,9,9,0,1,0.1111111111111111,True,b3to7en | betu7en | k3lawi3N | k3lawiN | k3rawiN | kErawiN | kalaweN | klawei3 | tel7~an | tunt~37
+32,75,9,9,0,4,0.4444444444444444,False,ata7
+32,77,9,8,1,4,0.5,False,bato7
+32,82,9,8,1,2,0.25,False,apui
+32,85,9,8,1,3,0.375,False,alan
+32,86,9,4,5,1,0.25,True,NalaN | Nale3N | Nkun | beh | tukau37
+32,92,9,9,0,2,0.2222222222222222,False,mal3m
+32,95,9,5,4,2,0.4,False,p3nu7
+32,96,9,9,0,3,0.3333333333333333,False,mariN
+32,100,9,8,1,3,0.375,False,aran
+33,1,12,12,0,2,0.16666666666666666,False,akew
+33,2,12,12,0,2,0.16666666666666666,True,ikaw | iko
+33,3,12,12,0,2,0.16666666666666666,True,kitah | telew
+33,11,12,12,0,2,0.16666666666666666,False,yah
+33,12,12,12,0,3,0.25,False,dua
+33,18,12,11,1,3,0.2727272727272727,False,ulun
+33,19,12,12,0,2,0.16666666666666666,True,ikan | luaN
+33,21,12,11,1,2,0.18181818181818182,True,asew | asu | uko
+33,22,12,11,1,2,0.18181818181818182,True,kutew | kutuh
+33,23,12,5,7,2,0.4,False,kaiu
+33,25,12,12,0,4,0.3333333333333333,False,da7un
+33,28,12,12,0,4,0.3333333333333333,True,anit | kulit
+33,30,12,12,0,3,0.25,False,dara7
+33,31,12,12,0,8,0.6666666666666666,False,tulaN
+33,34,12,3,9,1,0.3333333333333333,True,oa | tanuk | u3N | uh3N
+33,39,12,12,0,3,0.25,False,lalid
+33,40,12,12,0,6,0.5,False,mata
+33,41,12,12,0,2,0.16666666666666666,True,roN | uduN
+33,43,12,12,0,2,0.16666666666666666,True,5ip3n | 5ipen | yip3n
+33,44,12,12,0,3,0.25,False,y3la7
+33,47,12,3,9,1,0.3333333333333333,True,al3m | buku3 | l3p | lutut
+33,48,12,11,1,1,0.09090909090909091,True,5agem | Co | agem | l3N3n | oyo | oyo7 | oyu7 | seu | ticu | tidh~u7 | tisu | tuju
+33,51,12,10,2,1,0.1,True,EtE* | et3i7 | ete7 | eti7 | ite | ite7 | iti | iti7 | susew | susu7 | titi7
+33,53,12,12,0,3,0.25,True,atai | atay | ate
+33,54,12,12,0,1,0.08333333333333333,True,C37 | Nirup | do7o3n | irup | m3T3p | m3s3p | merop | mins3p | mirup | ru | s3p | suba7 | tuteN
+33,57,12,11,1,1,0.09090909090909091,True,mirap | na*7a*d | na7at | nat | nel | ni7Er | niar | niru | peguy | pilap | pilaw | sium
+33,58,12,11,1,2,0.18181818181818182,False,m3neN
+33,61,12,12,0,3,0.25,False,mate
+33,66,12,12,0,1,0.08333333333333333,True,5ay | arey | awE* | li7 | lulan | mapun | marih | matoN | meCiN | meciN | metiN | t3dak | tapa7 | tie7 | tuai
+33,72,12,3,9,1,0.3333333333333333,True,ateh siew | mata lZ~aw | mataCo
+33,74,12,11,1,1,0.09090909090909091,True,Tinto7on | b3tu73n | bitaN | biti | bitoan | gEtu7En | gituen | k35ohai | k35uhai | k3tu7en | k3tuq73n | t3k3bin
+33,75,12,12,0,3,0.25,False,danum
+33,77,12,12,0,2,0.16666666666666666,True,batew | batu | batuh
+33,82,12,12,0,3,0.25,False,apuy
+33,85,12,12,0,3,0.25,False,dalan
+33,86,12,4,8,1,0.25,True,at3w | dulun | kut | mudoN | tokoN
+33,92,12,12,0,1,0.08333333333333333,True,al3m | dEdh~Em | decem | diCum | kelem | l3r3m | m3r3m | m3r3n | mal3m | malZ~3m | malam | malem | sem
+33,95,12,3,9,2,0.6666666666666666,False,p3no7
+33,96,12,12,0,2,0.16666666666666666,False,baru
+33,100,12,12,0,4,0.3333333333333333,False,Nadan
+34,1,11,11,0,2,0.18181818181818182,True,aku | ikin | oko
+34,2,11,11,0,2,0.18181818181818182,True,imu7 | omo
+34,3,11,11,0,1,0.09090909090909091,True,aduh | ahta | ami | ata | di37 | diri | dop | iah | ite7 | kai | kieh | kita7 | okumo7o | ome
+34,11,11,11,0,3,0.2727272727272727,False,ni
+34,12,11,11,0,2,0.18181818181818182,True,dua | dua7 | dukah
+34,18,11,7,4,3,0.42857142857142855,False,na
+34,19,11,11,0,3,0.2727272727272727,False,ikan
+34,21,11,11,0,2,0.18181818181818182,True,kasoN | kasu7 | kosuh
+34,22,11,9,2,2,0.2222222222222222,False,guti
+34,23,11,8,3,2,0.25,False,koiuh
+34,25,11,10,1,2,0.2,False,dautn
+34,28,11,11,0,5,0.45454545454545453,False,kurit
+34,30,11,11,0,2,0.18181818181818182,True,daia7 | doia
+34,31,11,11,0,4,0.36363636363636365,False,turaN
+34,34,11,6,5,1,0.16666666666666666,True,tan3uk | tand~o7 | tano7 | tanok | tanuh | tanuk | tonua7
+34,39,11,11,0,2,0.18181818181818182,False,rajak
+34,40,11,11,0,2,0.18181818181818182,True,matu7 | motih
+34,41,11,11,0,1,0.09090909090909091,True,dudugn | dudukN~ | idoN | idukN | induN | n3ukN | ndoN | nukN | tonu3N | undoN | unduN | unuk
+34,43,11,11,0,1,0.09090909090909091,True,bbotn | japu | japuq | jipeu | jipuh | jipun | jupon | y3p3h | yapu | yip3tn | yipun | yiputn
+34,44,11,11,0,1,0.09090909090909091,True,arata7 | gla7 | jeli | jira | jora | jura | lidah | rata | rata7 | slomE3x3 | yila | yixo
+34,47,11,6,5,1,0.16666666666666666,True,abak tukukN | b3kilu3b | b3kolob | b3kutot | ba7 ketut | bo7 tua7 | lutut
+34,48,11,11,0,3,0.2727272727272727,False,taNan
+34,51,11,10,1,1,0.1,True,"iTok""N | s3uh | sadu7 | siroN | sisu | sisuh | sisun | sosoN | susuh | tisu | tisuk"
+34,53,11,10,1,4,0.4,False,oti
+34,54,11,11,0,3,0.2727272727272727,False,nok
+34,57,11,11,0,1,0.09090909090909091,True,5auwa | Nga7 | entubeuk | iNa | ile7 | lE7 | mele | nele7 | nt3n3h | ntilE7 | pantaw | t3bek | tiNga
+34,58,11,6,5,2,0.3333333333333333,False,diNah
+34,61,11,11,0,3,0.2727272727272727,False,kobis
+34,66,11,11,0,1,0.09090909090909091,True,m3n3k | man3g | menug | mond~i7 | moni7 | monik | munug | nob | ns3ok | tep | utuN | utukN | utukN~
+34,72,11,5,6,1,0.2,True,batuhandu | batuhanu | matanano | matuano | motih ond~u
+34,74,11,11,0,4,0.36363636363636365,False,bintaN
+34,75,11,11,0,2,0.18181818181818182,True,piN | pin
+34,77,11,11,0,3,0.2727272727272727,True,batu | batuh | botuh
+34,82,11,11,0,3,0.2727272727272727,True,api | opi
+34,85,11,11,0,1,0.09090909090909091,True,alatn | aran | gale7 | ilai | jeran | joran | olan | pagala | pagala7 | y3r3t | yohan | yoxan
+34,86,11,7,4,2,0.2857142857142857,False,gunuN
+34,92,11,11,0,4,0.36363636363636365,False,Narum
+34,95,11,6,5,2,0.3333333333333333,False,punu7
+34,96,11,11,0,3,0.2727272727272727,False,baoh
+34,100,11,11,0,2,0.18181818181818182,False,odan
+35,1,8,8,0,3,0.375,True,aku | ap
+35,2,8,8,0,2,0.25,False,iko
+35,3,8,8,0,3,0.375,False,takam
+35,11,8,8,0,3,0.375,True,Erai | isa7
+35,12,8,8,0,4,0.5,False,ruEh
+35,18,8,8,0,7,0.875,False,ulun
+35,19,8,8,0,4,0.5,False,kEnah
+35,21,8,8,0,3,0.375,False,koko7
+35,22,8,8,0,5,0.625,False,kutu
+35,23,8,8,0,3,0.375,False,kakau
+35,25,8,8,0,4,0.5,False,daun
+35,28,8,8,0,6,0.75,False,upak
+35,30,8,8,0,3,0.375,False,ira7
+35,31,8,8,0,5,0.625,False,tulaN
+35,34,8,0,8,0,,False,
+35,39,8,8,0,2,0.25,True,k3liN37 | silu7
+35,40,8,8,0,3,0.375,False,matE
+35,41,8,8,0,8,1.0,False,uruN
+35,43,8,8,0,4,0.5,False,dipEn
+35,44,8,8,0,5,0.625,False,lEla7
+35,47,8,7,1,2,0.2857142857142857,False,t3kalu
+35,48,8,5,3,1,0.2,True,aNa7 | kam3i | kami | kayaN | loNun
+35,51,8,7,1,6,0.8571428571428571,False,dada7
+35,53,8,8,0,4,0.5,False,atE
+35,54,8,8,0,2,0.25,True,No7o*t | is3p | minum
+35,57,8,8,0,3,0.375,False,nEau
+35,58,8,8,0,2,0.25,False,karENEi
+35,61,8,8,0,4,0.5,False,matE
+35,66,8,8,0,4,0.5,False,habi7
+35,72,8,8,0,4,0.5,False,matEanrau
+35,74,8,8,0,6,0.75,False,bint~aN
+35,75,8,8,0,5,0.625,False,ranu7
+35,77,8,8,0,5,0.625,False,batu
+35,82,8,8,0,8,1.0,False,apui
+35,85,8,8,0,3,0.375,True,alan | lalan
+35,86,8,8,0,7,0.875,False,gunuN
+35,92,8,8,0,1,0.125,True,doy3N | kalam | kamalEm | kamalum | mal3m | malom | miyEN | nihimalEm
+35,95,8,0,8,0,,False,
+35,96,8,8,0,1,0.125,True,ba7u | bau | bayu | bio | biyo | isai | japo7 | kado7
+35,100,8,7,1,5,0.7142857142857143,False,aran
+36,1,11,10,1,2,0.2,True,hok | ok
+36,2,11,11,0,3,0.2727272727272727,False,ko
+36,3,11,11,0,4,0.36363636363636365,False,to
+36,11,11,10,1,4,0.4,False,Ti7
+36,12,11,10,1,5,0.5,False,duo
+36,18,11,9,2,2,0.2222222222222222,True,arino | lino
+36,19,11,11,0,1,0.09090909090909091,True,TiEn | aj3n | ajen | ay3n | baTou | bajo | bassu | basuow | oTEn | oTen | yEn
+36,21,11,11,0,5,0.45454545454545453,False,asu
+36,22,11,10,1,5,0.5,False,kutu
+36,23,11,9,2,1,0.1111111111111111,True,ka3 | kaiu | kajo | kariN kayu | kayu | ki3w | kiow | kiu | kou | pu7un
+36,25,11,11,0,6,0.5454545454545454,False,da7un
+36,28,11,11,0,3,0.2727272727272727,False,anit
+36,30,11,11,0,5,0.45454545454545453,False,da7
+36,31,11,11,0,5,0.45454545454545453,False,tolaN
+36,34,11,8,3,2,0.25,True,ohoN | uhoN
+36,39,11,11,0,2,0.18181818181818182,True,bakip | kawEN | tuniN
+36,40,11,11,0,3,0.2727272727272727,False,maton
+36,41,11,11,0,7,0.6363636363636364,False,uruN
+36,43,11,10,1,2,0.2,True,5ipen | tuku
+36,44,11,11,0,2,0.18181818181818182,True,yala7 | yela7
+36,47,11,9,2,2,0.2222222222222222,True,bohokup | bokup | bukup
+36,48,11,11,0,2,0.18181818181818182,False,loNon
+36,51,11,9,2,3,0.3333333333333333,False,tusun
+36,53,11,11,0,2,0.18181818181818182,True,ate | ati
+36,54,11,11,0,3,0.2727272727272727,False,nuru7
+36,57,11,11,0,3,0.2727272727272727,False,maN
+36,58,11,4,7,1,0.25,True,k3luN | kriNo | m3k3liNo | meraNo
+36,61,11,10,1,2,0.2,True,Tovo | kav3 | kavo
+36,66,11,11,0,2,0.18181818181818182,False,lamok
+36,72,11,4,7,1,0.25,True,lou | matalo | matan aleu | matan alou
+36,74,11,10,1,1,0.1,True,batu7en | betuen | hoyavu7 | k3javu7 | k3nuhi7 | k3rawiN | k3tu7en | k3yavu7 | katuen | ko5uhi | kubau | yawu7
+36,75,11,11,0,6,0.5454545454545454,False,danum
+36,77,11,11,0,8,0.7272727272727273,False,batu
+36,82,11,11,0,3,0.2727272727272727,False,api
+36,85,11,11,0,3,0.2727272727272727,False,Tan
+36,86,11,8,3,1,0.125,True,botak | huno7 | sapat yavun | tohen | tugu3N | tukut | tup | uNam | uNam Totan
+36,92,11,11,0,4,0.36363636363636365,False,malom
+36,95,11,8,3,2,0.25,True,panu7 | penu7
+36,96,11,10,1,4,0.4,False,uva
+36,100,11,11,0,5,0.45454545454545453,False,aran
+37,1,5,5,0,3,0.6,False,akau
+37,2,5,5,0,2,0.4,False,ikau
+37,3,5,5,0,3,0.6,False,kami
+37,11,5,4,1,1,0.25,True,isa | jebra | jeh | jia
+37,12,5,4,1,1,0.25,True,degua | dou | dua | duwa
+37,18,5,0,5,0,,False,
+37,19,5,5,0,1,0.2,True,ajin | ikan | jan | jen | knas
+37,21,5,5,0,2,0.4,False,asau
+37,22,5,2,3,1,0.5,True,kutau | kutor
+37,23,5,5,0,1,0.2,True,kayau | kayu | po | poun begua | usah
+37,25,5,2,3,1,0.5,True,da7un | dun
+37,28,5,4,1,2,0.5,False,anit
+37,30,5,5,0,2,0.4,True,dah | darah
+37,31,5,5,0,3,0.6,False,tulaN
+37,34,5,0,5,0,,False,
+37,39,5,4,1,1,0.25,True,bareN | liNah | likat | toniN
+37,40,5,5,0,3,0.6,False,mata
+37,41,5,5,0,2,0.4,False,uroN
+37,43,5,5,0,2,0.4,False,5ipen
+37,44,5,5,0,2,0.4,False,jila
+37,47,5,0,5,0,,False,
+37,48,5,5,0,1,0.2,True,da7ap leNan | dapa | leNan | paug | taNan
+37,51,5,2,3,1,0.5,True,susau | we
+37,53,5,4,1,3,0.75,False,atai
+37,54,5,5,0,1,0.2,True,5uNup | Nirop | duan | mihup | tutaN
+37,57,5,5,0,1,0.2,True,NinaN | diN | mirap | nNal | sahat
+37,58,5,5,0,1,0.2,True,jatikau | mana7ah | naNgla | raNoh | tidam
+37,61,5,5,0,2,0.4,False,matai
+37,66,5,5,0,1,0.2,True,ke7ih | keha | labi | lamok | luson
+37,72,5,5,0,1,0.2,True,matahlau | matalau | matan aloh | matan dau | matasdat
+37,74,5,4,1,1,0.25,True,baton | btaN | ketuan | tuen
+37,75,5,5,0,2,0.4,False,danum
+37,77,5,4,1,1,0.25,True,arap | batau | bato | sano
+37,82,5,5,0,4,0.8,False,apui
+37,85,5,2,3,1,0.5,True,aroh | wesauwa
+37,86,5,5,0,1,0.2,True,atu | bukit | gunoN | tugoN | usik
+37,92,5,5,0,4,0.8,False,malam
+37,95,5,0,5,0,,False,
+37,96,5,5,0,1,0.2,True,ba | ba7au | bru | lahi | ubas
+37,100,5,3,2,2,0.6666666666666666,False,Nadan
+38,1,5,5,0,2,0.4,True,aku | aku7
+38,2,5,5,0,2,0.4,True,ikau | iko
+38,3,5,5,0,2,0.4,True,itah | ito
+38,11,5,5,0,2,0.4,False,iCo
+38,12,5,5,0,2,0.4,False,duo
+38,18,5,5,0,2,0.4,False,uluh
+38,19,5,5,0,2,0.4,True,lauk | oCin
+38,21,5,5,0,3,0.6,False,asu
+38,22,5,5,0,2,0.4,False,kutu
+38,23,5,4,1,1,0.25,True,bataN | opun | po7on | pun
+38,25,5,5,0,3,0.6,False,daun
+38,28,5,5,0,3,0.6,False,upak
+38,30,5,5,0,3,0.6,False,daha
+38,31,5,5,0,3,0.6,False,tulaN
+38,34,5,2,3,1,0.5,True,tanduk | tonduk
+38,39,5,5,0,2,0.4,False,pindiN
+38,40,5,5,0,2,0.4,True,mata | mata7
+38,41,5,4,1,3,0.75,False,uruN
+38,43,5,5,0,1,0.2,True,5ipo | kasiNa7 | kasiNe | kosiN | siNa
+38,44,5,5,0,1,0.2,True,Cola7 | Telah | jela7 | jora | jowa
+38,47,5,4,1,2,0.5,False,tut
+38,48,5,5,0,1,0.2,True,lEnE7 | laNe | roNo | silu7 | toNo
+38,51,5,4,1,4,1.0,False,usuk
+38,53,5,5,0,3,0.6,False,atoi
+38,54,5,5,0,2,0.4,False,Norih
+38,57,5,3,2,1,0.3333333333333333,True,namp~ayah | noto | noto7
+38,58,5,5,0,2,0.4,False,Nonih
+38,61,5,4,1,3,0.75,False,matoi
+38,66,5,5,0,2,0.4,False,dumah
+38,72,5,4,1,1,0.25,True,matanandau | matanand~au | matanondo | matanond~ou
+38,74,5,5,0,3,0.6,False,bintaN
+38,75,5,5,0,4,0.8,False,danum
+38,77,5,4,1,2,0.5,True,batu | batu7
+38,82,5,5,0,5,1.0,False,apui
+38,85,5,5,0,1,0.2,True,Talan | jalan | jan | jaran | tand~uhan | timb~uk
+38,86,5,3,2,1,0.3333333333333333,True,gunuN | puk | puruk
+38,92,5,5,0,1,0.2,True,Noromi | hamalEm | hamelem | mahaom | mamalom
+38,95,5,1,4,1,1.0,False,penu
+38,96,5,5,0,1,0.2,True,bahua | bahuwa | boju7 | sota | tahEta7
+38,100,5,5,0,3,0.6,False,aran
+39,1,5,4,1,4,1.0,False,ia7
+39,2,5,4,1,2,0.5,False,kau
+39,3,5,5,0,2,0.4,False,kite
+39,11,5,5,0,3,0.6,False,sa
+39,12,5,5,0,2,0.4,True,darua | dua
+39,18,5,5,0,2,0.4,False,taumata
+39,19,5,5,0,2,0.4,False,kina7
+39,21,5,4,1,2,0.5,True,asu | kapuna
+39,22,5,5,0,2,0.4,True,kutu | kutu7
+39,23,5,5,0,3,0.6,False,kayu
+39,25,5,4,1,3,0.75,False,dauN
+39,28,5,5,0,5,1.0,False,pisi
+39,30,5,5,0,2,0.4,False,daha
+39,31,5,5,0,2,0.4,False,duhi
+39,34,5,2,3,1,0.5,True,suNay | suNey
+39,39,5,4,1,2,0.5,False,tuli
+39,40,5,5,0,5,1.0,False,mata
+39,41,5,5,0,1,0.2,True,Nirunna | iduN | iluN | iruN | irun
+39,43,5,5,0,5,1.0,False,isi
+39,44,5,5,0,2,0.4,True,dila | lila
+39,47,5,5,0,5,1.0,False,buku
+39,48,5,5,0,4,0.8,False,lima
+39,51,5,5,0,5,1.0,False,susu
+39,53,5,5,0,3,0.6,False,ate
+39,54,5,5,0,3,0.6,False,inuN
+39,57,5,2,3,1,0.5,True,makasilaw | silo
+39,58,5,5,0,1,0.2,True,dadiNihi7 | dariNi | dariNikka | diNih37 | makadiNir37 | rariNi
+39,61,5,3,2,2,0.6666666666666666,False,patey
+39,66,5,2,3,1,0.5,True,mahi | mai
+39,72,5,3,2,2,0.6666666666666666,False,low
+39,74,5,2,3,2,1.0,False,bituiN
+39,75,5,5,0,2,0.4,True,ake | ake7
+39,77,5,5,0,5,1.0,False,batu
+39,82,5,5,0,4,0.8,False,putuN
+39,85,5,5,0,3,0.6,False,daleN
+39,86,5,3,2,1,0.3333333333333333,True,bud37 | bukir | bulude
+39,92,5,5,0,1,0.2,True,Zabbi | basa | hibi | mali7 | r3bi
+39,95,5,3,2,2,0.6666666666666666,False,mapene7
+39,96,5,5,0,2,0.4,False,buhu
+39,100,5,5,0,1,0.2,True,adeN | aleN | aranna | areN | aren
+40,1,23,22,1,5,0.22727272727272727,False,aku
+40,2,23,23,0,8,0.34782608695652173,False,iko
+40,3,23,23,0,11,0.4782608695652174,False,kita
+40,11,23,18,5,6,0.3333333333333333,False,mesa
+40,12,23,18,5,6,0.3333333333333333,False,dua
+40,18,23,23,0,17,0.7391304347826086,False,tau
+40,19,23,22,1,8,0.36363636363636365,False,bau
+40,21,23,22,1,16,0.7272727272727273,False,asu
+40,22,23,22,1,15,0.6818181818181818,False,kutu
+40,23,23,17,6,2,0.11764705882352941,False,to7kayu
+40,25,23,23,0,9,0.391304347826087,False,daun
+40,28,23,22,1,5,0.22727272727272727,False,lollo7
+40,30,23,21,2,7,0.3333333333333333,False,rara
+40,31,23,22,1,19,0.8636363636363636,False,buku
+40,34,23,19,4,4,0.21052631578947367,False,tanduk
+40,39,23,23,0,15,0.6521739130434783,False,taliNa
+40,40,23,22,1,21,0.9545454545454546,False,mata
+40,41,23,19,4,3,0.15789473684210525,False,illoN
+40,43,23,22,1,13,0.5909090909090909,False,isi
+40,44,23,22,1,16,0.7272727272727273,False,lila
+40,47,23,19,4,4,0.21052631578947367,False,guntu7
+40,48,23,23,0,20,0.8695652173913043,False,lima
+40,51,23,20,3,19,0.95,False,susu
+40,53,23,20,3,18,0.9,False,ate
+40,54,23,18,5,2,0.1111111111111111,True,NinuN | inuN | inum | iruq
+40,57,23,17,6,4,0.23529411764705882,False,ita
+40,58,23,15,8,1,0.06666666666666667,True,alaNere | heNi | kuhiNi | laNErE7 | loNol | mapesa7adiN | mariNkaina | meNkaliNa | moperaNo | nasa7diN | nikoNga7am | p3nraNo | pahiNi | pasandiN | pilaNer | s3ddiN | tiNmon
+40,61,23,9,14,6,0.6666666666666666,False,mate
+40,66,23,13,10,2,0.15384615384615385,True,batu | pole
+40,72,23,20,3,4,0.2,True,allo | mata allo
+40,74,23,23,0,3,0.13043478260869565,False,bittoeN
+40,75,23,21,2,5,0.23809523809523808,False,wai
+40,77,23,23,0,21,0.9130434782608695,False,batu
+40,82,23,23,0,17,0.7391304347826086,False,api
+40,85,23,21,2,7,0.3333333333333333,False,lalan
+40,86,23,20,3,8,0.4,False,tanete
+40,92,23,17,6,10,0.5882352941176471,False,boNi
+40,95,23,15,8,4,0.26666666666666666,False,buke
+40,96,23,23,0,7,0.30434782608695654,False,baru
+40,100,23,18,5,7,0.3888888888888889,False,saNa
+41,1,6,6,0,2,0.3333333333333333,False,iNkude
+41,2,6,6,0,3,0.5,False,iNko7o
+41,3,6,6,0,3,0.5,False,iNkita
+41,11,6,6,0,3,0.5,False,asade
+41,12,6,6,0,6,1.0,False,orua
+41,18,6,6,0,5,0.8333333333333334,False,mia
+41,19,6,6,0,5,0.8333333333333334,False,ika
+41,21,6,6,0,6,1.0,False,dahu
+41,22,6,6,0,4,0.6666666666666666,False,kutu
+41,23,6,5,1,4,0.8,False,pu7u
+41,25,6,6,0,3,0.5,False,lebe
+41,28,6,6,0,3,0.5,False,kuli
+41,30,6,6,0,6,1.0,False,rea
+41,31,6,6,0,5,0.8333333333333334,False,buku
+41,34,6,5,1,4,0.8,False,tandu
+41,39,6,6,0,6,1.0,False,biri
+41,40,6,6,0,6,1.0,False,mata
+41,41,6,6,0,6,1.0,False,eNe
+41,43,6,6,0,6,1.0,False,Nisi
+41,44,6,6,0,6,1.0,False,elo
+41,47,6,5,1,3,0.6,False,tu
+41,48,6,6,0,6,1.0,False,lima
+41,51,6,6,0,5,0.8333333333333334,False,susu
+41,53,6,6,0,6,1.0,False,ate
+41,54,6,6,0,4,0.6666666666666666,False,mondo7u
+41,57,6,6,0,4,0.6666666666666666,False,mo7onto
+41,58,6,6,0,3,0.5,False,mompodea
+41,61,6,6,0,6,1.0,False,mate
+41,66,6,6,0,4,0.6666666666666666,False,leu
+41,72,6,5,1,2,0.4,True,mataoleo | oleo
+41,74,6,6,0,1,0.16666666666666666,True,anabula | anambula | bitSu7o | bitu7o | kambeambea | olimpopo
+41,75,6,6,0,4,0.6666666666666666,False,e7e
+41,77,6,6,0,3,0.5,False,batu
+41,82,6,6,0,6,1.0,False,api
+41,85,6,6,0,4,0.6666666666666666,False,sala
+41,86,6,5,1,2,0.4,False,toruku
+41,92,6,6,0,5,0.8333333333333334,False,malo
+41,95,6,5,1,3,0.6,False,buke
+41,96,6,6,0,3,0.5,True,sarai | tonia
+41,100,6,6,0,3,0.5,False,nee
+42,1,10,10,0,2,0.2,True,inahu | inaku
+42,2,10,10,0,4,0.4,False,iko
+42,3,10,10,0,3,0.3,False,ikito
+42,11,10,10,0,3,0.3,False,aso
+42,12,10,10,0,6,0.6,False,oruo
+42,18,10,10,0,5,0.5,False,mia
+42,19,10,10,0,4,0.4,False,bou
+42,21,10,10,0,8,0.8,False,dahu
+42,22,10,10,0,6,0.6,False,kutu
+42,23,10,9,1,6,0.6666666666666666,False,pu7u
+42,25,10,10,0,4,0.4,False,taba
+42,28,10,10,0,8,0.8,False,kuli
+42,30,10,10,0,5,0.5,False,rea
+42,31,10,10,0,5,0.5,False,buku
+42,34,10,8,2,4,0.5,True,tandu | tanu
+42,39,10,10,0,8,0.8,False,biri
+42,40,10,10,0,9,0.9,False,mata
+42,41,10,10,0,5,0.5,False,eNe
+42,43,10,10,0,9,0.9,False,Nisi
+42,44,10,10,0,9,0.9,False,elo
+42,47,10,9,1,5,0.5555555555555556,False,lutu
+42,48,10,10,0,9,0.9,False,kae
+42,51,10,10,0,5,0.5,False,uo
+42,53,10,10,0,8,0.8,False,ate
+42,54,10,10,0,5,0.5,False,moinu
+42,57,10,10,0,2,0.2,True,moNgii | moNgito | moNkita
+42,58,10,10,0,2,0.2,True,moroNe | moroNo | moroNoi
+42,61,10,10,0,9,0.9,False,mate
+42,66,10,10,0,4,0.4,False,leu
+42,72,10,9,1,2,0.2222222222222222,True,matahina | mataoleo | oleo
+42,74,10,10,0,3,0.3,False,anabula
+42,75,10,10,0,3,0.3,True,iboi | uboi
+42,77,10,10,0,5,0.5,False,batu
+42,82,10,10,0,6,0.6,False,api
+42,85,10,10,0,8,0.8,False,sala
+42,86,10,9,1,3,0.3333333333333333,False,torukuno
+42,92,10,9,1,4,0.4444444444444444,False,biNi
+42,95,10,9,1,4,0.4444444444444444,False,buke
+42,96,10,10,0,2,0.2,True,baru | buohu | sarai
+42,100,10,10,0,4,0.4,False,tamo
+43,1,4,4,0,1,0.25,True,aku | iko | ikodo | kodo
+43,2,4,4,0,1,0.25,True,iNko | iyo | oio | oiyo
+43,3,4,4,0,3,0.75,False,kita
+43,11,4,4,0,2,0.5,False,isa
+43,12,4,4,0,1,0.25,True,dua | duwa | rodua | rombua
+43,18,4,4,0,3,0.75,False,tauna
+43,19,4,4,0,1,0.25,True,bau | bou | bou7 | ikane | obete
+43,21,4,4,0,1,0.25,True,ahu | dahu | dike | oasu
+43,22,4,4,0,3,0.75,False,kutu
+43,23,4,4,0,1,0.25,True,haNkau | kau | loti | poNkakau | toa
+43,25,4,4,0,2,0.5,False,tabe
+43,28,4,4,0,3,0.75,False,koli
+43,30,4,4,0,2,0.5,False,bahe
+43,31,4,4,0,1,0.25,True,bu | bu7u | obu | vuku
+43,34,4,4,0,3,0.75,False,tandu
+43,39,4,4,0,2,0.5,False,taliNa
+43,40,4,4,0,3,0.75,False,mata
+43,41,4,4,0,1,0.25,True,ilo | oNe | oilo | onu
+43,43,4,4,0,2,0.5,False,Nihi
+43,44,4,4,0,2,0.5,False,lila7
+43,47,4,4,0,2,0.5,False,kuntu
+43,48,4,4,0,1,0.25,True,kolave | okaNka | taie | te7e
+43,51,4,4,0,1,0.25,True,omi7 | osusu | tomia | umi7
+43,53,4,4,0,3,0.75,False,ate
+43,54,4,4,0,2,0.5,False,ma7inu
+43,57,4,4,0,1,0.25,True,metotoki | naita | navele | pa7aNki | peita
+43,58,4,4,0,1,0.25,True,hadi | mampehorumna | mehadi | nadoNi
+43,61,4,2,2,2,1.0,False,mate
+43,66,4,4,0,1,0.25,True,butu | doNka | doNka7 | habe
+43,72,4,4,0,2,0.5,False,alo
+43,74,4,4,0,1,0.25,True,betu7e | betue | betue7 | bintala
+43,75,4,4,0,2,0.5,False,uwai
+43,77,4,4,0,2,0.5,False,batu
+43,82,4,4,0,3,0.75,False,api
+43,85,4,4,0,2,0.5,False,rara
+43,86,4,4,0,3,0.75,False,bulu
+43,92,4,4,0,1,0.25,True,inandeNi | kaindi | makaindi | vini
+43,95,4,4,0,2,0.5,False,buke
+43,96,4,4,0,1,0.25,True,bo7u | bou | vola7 | vow
+43,100,4,4,0,2,0.5,False,haNa
+44,1,11,11,0,6,0.5454545454545454,False,aku
+44,2,11,11,0,8,0.7272727272727273,False,iko
+44,3,11,11,0,8,0.7272727272727273,False,kita
+44,11,11,11,0,2,0.18181818181818182,False,hoNu
+44,12,11,11,0,4,0.36363636363636365,False,roNu
+44,18,11,11,0,4,0.36363636363636365,False,tau
+44,19,11,11,0,7,0.6363636363636364,False,bau
+44,21,11,11,0,3,0.2727272727272727,True,asu | dike7
+44,22,11,10,1,9,0.9,False,kutu
+44,23,11,10,1,2,0.2,False,kau
+44,25,11,11,0,2,0.18181818181818182,True,ira | taba | tabe
+44,28,11,11,0,6,0.5454545454545454,False,kuli
+44,30,11,11,0,4,0.36363636363636365,False,lei
+44,31,11,11,0,4,0.36363636363636365,False,buku
+44,34,11,10,1,2,0.2,True,tandu | tonu7
+44,39,11,10,1,7,0.7,False,taliNa
+44,40,11,11,0,10,0.9090909090909091,False,mata
+44,41,11,10,1,7,0.7,False,oNe
+44,43,11,11,0,6,0.5454545454545454,False,Nisi
+44,44,11,11,0,4,0.36363636363636365,False,jila
+44,47,11,9,2,3,0.3333333333333333,False,kotu
+44,48,11,11,0,9,0.8181818181818182,False,pale
+44,51,11,10,1,4,0.4,False,susu
+44,53,11,11,0,9,0.8181818181818182,False,ate
+44,54,11,11,0,6,0.5454545454545454,False,inu
+44,57,11,11,0,2,0.18181818181818182,False,inta
+44,58,11,11,0,4,0.36363636363636365,False,epe
+44,61,11,8,3,7,0.875,False,mate
+44,66,11,11,0,3,0.2727272727272727,False,narata
+44,72,11,9,2,5,0.5555555555555556,False,eo
+44,74,11,11,0,4,0.36363636363636365,False,betue
+44,75,11,9,2,6,0.6666666666666666,False,ue
+44,77,11,10,1,4,0.4,False,batu
+44,82,11,11,0,7,0.6363636363636364,False,apu
+44,85,11,11,0,3,0.2727272727272727,False,dala
+44,86,11,10,1,6,0.6,False,bulu
+44,92,11,11,0,2,0.18181818181818182,False,boNi
+44,95,11,10,1,4,0.4,True,naponu | ponu
+44,96,11,11,0,4,0.36363636363636365,False,bou
+44,100,11,11,0,5,0.45454545454545453,False,saNa
+45,1,5,5,0,2,0.4,False,aku
+45,2,5,5,0,3,0.6,False,oko
+45,3,5,5,0,4,0.8,False,kita
+45,11,5,5,0,2,0.4,False,sa7aNu7
+45,12,5,5,0,2,0.4,False,rua7
+45,18,5,5,0,5,1.0,False,mian
+45,19,5,5,0,1,0.2,True,7ikan | du7oN | ikan | pondora7 | susum
+45,21,5,5,0,1,0.2,True,asu | asu7 | aute7 | dEdeN | dedeN
+45,22,5,5,0,5,1.0,False,kutu
+45,23,5,4,1,1,0.25,True,kau7 | pu7un | pu7unakau | pu7unnukau
+45,25,5,5,0,3,0.6,False,ron
+45,28,5,5,0,4,0.8,False,kilit
+45,30,5,5,0,2,0.4,False,baso7
+45,31,5,5,0,4,0.8,False,buku
+45,34,5,4,1,3,0.75,False,tanduk
+45,39,5,5,0,2,0.4,True,bihiN | biriN
+45,40,5,5,0,5,1.0,False,mata
+45,41,5,5,0,3,0.6,False,suN
+45,43,5,5,0,4,0.8,False,bese7
+45,44,5,5,0,2,0.4,False,jila7
+45,47,5,4,1,2,0.5,False,tubaNon
+45,48,5,5,0,5,1.0,False,lima
+45,51,5,5,0,4,0.8,False,susu
+45,53,5,5,0,4,0.8,False,ate
+45,54,5,5,0,5,1.0,False,moNinum
+45,57,5,5,0,2,0.4,False,mompia
+45,58,5,5,0,2,0.4,True,mohoNo | moroNo
+45,61,5,4,1,3,0.75,False,mate
+45,66,5,5,0,3,0.6,False,toka
+45,72,5,4,1,1,0.25,True,batu nusina | batu sina | lilo | mata nu dolag
+45,74,5,5,0,2,0.4,False,mandala7
+45,75,5,5,0,3,0.6,False,ue
+45,77,5,5,0,3,0.6,False,batu
+45,82,5,5,0,4,0.8,False,apu
+45,85,5,3,2,1,0.3333333333333333,True,dalan | salan | yalan
+45,86,5,4,1,1,0.25,True,bu7na | buNkut5o | buNkutnio | bulud5o
+45,92,5,5,0,2,0.4,True,malom | pihi
+45,95,5,4,1,2,0.5,False,buke7
+45,96,5,5,0,2,0.4,False,bu7ou
+45,100,5,5,0,2,0.4,True,Nan | saNgo
+46,1,6,6,0,3,0.5,False,inoi
+46,2,6,6,0,1,0.16666666666666666,True,hunt~u | inCuCu | ind~utu | inj~uCu | ohint~u | situ
+46,3,6,6,0,2,0.3333333333333333,False,int~ano
+46,11,6,6,0,2,0.3333333333333333,False,seise
+46,12,6,6,0,1,0.16666666666666666,True,"Xoda | dua | ha7on | ha7ono | rodua | xoaxo | xud""ua"
+46,18,6,6,0,5,0.8333333333333334,False,mie
+46,19,6,6,0,4,0.6666666666666666,False,kent~a
+46,21,6,6,0,3,0.5,False,mant~oa
+46,22,6,6,0,1,0.16666666666666666,True,"d""u | dau | oCu | otu | tutu | utu"
+46,23,6,5,1,1,0.2,True,hapu | koXo | puku | rapuno | sau
+46,25,6,6,0,2,0.3333333333333333,False,ho
+46,28,6,6,0,6,1.0,False,kuli
+46,30,6,6,0,2,0.3333333333333333,True,hea | xea
+46,31,6,6,0,5,0.8333333333333334,False,buku
+46,34,6,5,1,5,1.0,False,tand~u
+46,39,6,6,0,1,0.16666666666666666,True,CiNala | Culi | eiNala | tiNala | tinala | tuli
+46,40,6,6,0,6,1.0,False,mata
+46,41,6,6,0,5,0.8333333333333334,False,ne
+46,43,6,6,0,3,0.5,False,limp~o
+46,44,6,6,0,6,1.0,False,lela
+46,47,6,5,1,4,0.8,False,tu
+46,48,6,6,0,6,1.0,False,lima
+46,51,6,6,0,3,0.5,False,titi
+46,53,6,6,0,3,0.5,False,ate
+46,54,6,6,0,1,0.16666666666666666,True,foro7u | foxoxo | fuho | nofoxo7u | poXohu | pola7u
+46,57,6,6,0,2,0.3333333333333333,False,poita
+46,58,6,6,0,1,0.16666666666666666,True,"find~oyo | hedene | noXadena | noxEd""ene | popend~oNo | tinalai"
+46,61,6,6,0,5,0.8333333333333334,False,mate
+46,66,6,6,0,2,0.3333333333333333,False,umb~a
+46,72,6,5,1,3,0.6,False,oleo
+46,74,6,6,0,1,0.16666666666666666,True,alipopo | kalipopo | kambeambea | kamb~ea | kolipopo | wituho
+46,75,6,3,3,2,0.6666666666666666,False,o7e
+46,77,6,6,0,2,0.3333333333333333,False,baCu
+46,82,6,6,0,2,0.3333333333333333,True,bea | ipi
+46,85,6,6,0,2,0.3333333333333333,True,sala | toni7a
+46,86,6,5,1,4,0.8,False,gunu
+46,92,6,6,0,1,0.16666666666666666,True,boNi | kahond~o7a | koXond~oha | kohond~oa | oxond~oa | xondo
+46,95,6,5,1,2,0.4,False,momp~ono
+46,96,6,6,0,3,0.5,False,bu7ou
+46,100,6,6,0,4,0.6666666666666666,False,kona
+47,1,8,8,0,5,0.625,False,iaku
+47,2,8,8,0,4,0.5,False,iko7o
+47,3,8,8,0,4,0.5,True,ikita | kita
+47,11,8,8,0,3,0.375,False,asa
+47,12,8,8,0,3,0.375,False,dua
+47,18,8,8,0,8,1.0,False,mia
+47,19,8,8,0,2,0.25,True,ika | isa
+47,21,8,7,1,4,0.5714285714285714,False,obu
+47,22,8,7,1,4,0.5714285714285714,False,kutu
+47,23,8,7,1,2,0.2857142857142857,True,kau | pu7u
+47,25,8,8,0,7,0.875,False,ro7o
+47,28,8,8,0,6,0.75,False,kuli
+47,30,8,8,0,3,0.375,False,raha
+47,31,8,8,0,8,1.0,False,buku
+47,34,8,5,3,5,1.0,False,tand~u
+47,39,8,8,0,4,0.5,False,taliNa
+47,40,8,8,0,8,1.0,False,mata
+47,41,8,8,0,5,0.625,False,No7o
+47,43,8,8,0,3,0.375,False,koni
+47,44,8,8,0,7,0.875,False,ela
+47,47,8,7,1,3,0.42857142857142855,False,tu7u
+47,48,8,8,0,8,1.0,False,lima
+47,51,8,8,0,4,0.5,False,titi
+47,53,8,8,0,7,0.875,False,ate
+47,54,8,8,0,3,0.375,True,moro7u | sump~u
+47,57,8,8,0,5,0.625,False,ita
+47,58,8,8,0,3,0.375,False,pend~oNo
+47,61,8,8,0,8,1.0,False,mate
+47,66,8,8,0,3,0.375,False,mai
+47,72,8,5,3,2,0.4,True,oleo | olo
+47,74,8,7,1,2,0.2857142857142857,True,betu7o | mp~iomp~io
+47,75,8,8,0,3,0.375,False,ube
+47,77,8,8,0,5,0.625,False,batu
+47,82,8,8,0,3,0.375,False,api
+47,85,8,8,0,2,0.25,True,dala | lala | lolo7o | sala
+47,86,8,6,2,2,0.3333333333333333,True,buNk~a | gunu
+47,92,8,8,0,2,0.25,True,boNi | morond~o
+47,95,8,6,2,3,0.5,False,pono
+47,96,8,7,1,2,0.2857142857142857,False,bukou
+47,100,8,8,0,3,0.375,False,Na

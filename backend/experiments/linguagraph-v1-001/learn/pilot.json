@@ -1,0 +1,24 @@
+{
+  "full": {
+    "variant": "main",
+    "model": "GraphSAGE",
+    "seed": 0,
+    "phase": "full",
+    "seconds": 0.09123520000139251,
+    "rss_bytes": 170184704,
+    "selected": 12,
+    "variance": 0.9770976079991458,
+    "mean_cosine": 0.020701721712567994,
+    "neighbor_cosine": 0.6846187612364218,
+    "degree_local_rho": 0.030736386890540382,
+    "effective_rank": 64
+  },
+  "sdne_gradient_error": {
+    "n": 484,
+    "max_absolute": 2.6165853650450543e-09,
+    "sampled_relative": 0.00040644138743346,
+    "wd": 1e-05
+  },
+  "available_bytes": 6052872192,
+  "plan": "CPU, 3 primary seeds, 5 single-factor probes"
+}

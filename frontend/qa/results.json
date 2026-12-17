@@ -1,0 +1,954 @@
+{
+  "system": "win32 10.0.26300",
+  "cpu": "Intel(R) Core(TM) Ultra 7 155U",
+  "chrome": "159.0.8154.59",
+  "base": "/LinguaGraph/",
+  "measures": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "quality": "Balanced",
+      "dpr": 1,
+      "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D45) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "lcpMs": 1028,
+      "cls": 0,
+      "draws": 186,
+      "ms": 3100.699999988079,
+      "drawsPerSecond": 59.986454671756405,
+      "bytes": 1203156
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "quality": "Balanced",
+      "dpr": 1,
+      "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D45) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "lcpMs": 876,
+      "cls": 0,
+      "draws": 186,
+      "ms": 3100.599999964237,
+      "drawsPerSecond": 59.98838934468985,
+      "bytes": 1203156
+    }
+  ],
+  "visits": [
+    {
+      "route": "discover/1",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 10124582
+    },
+    {
+      "route": "graph",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa",
+      "pending": 0,
+      "heap": 28140299
+    },
+    {
+      "route": "knn",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Laboratorium kNN",
+      "pending": 1,
+      "heap": 24939425
+    },
+    {
+      "route": "gnn",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Spatial GNN Studio",
+      "pending": 1,
+      "heap": 30544761
+    },
+    {
+      "route": "embedding",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Ruang embedding",
+      "pending": 0,
+      "heap": 30745321
+    },
+    {
+      "route": "cluster",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Klaster bahasa",
+      "pending": 0,
+      "heap": 30128817
+    },
+    {
+      "route": "anomaly",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Observatorium pencilan",
+      "pending": 0,
+      "heap": 22703365
+    },
+    {
+      "route": "benchmark",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Benchmark ilmiah",
+      "pending": 0,
+      "heap": 33958978
+    },
+    {
+      "route": "atlas",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Atlas linguistik",
+      "pending": 0,
+      "heap": 37318347
+    },
+    {
+      "route": "languages",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Penjelajah varietas",
+      "pending": 0,
+      "heap": 21227509
+    },
+    {
+      "route": "method",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metodologi & data",
+      "pending": 0,
+      "heap": 22076057
+    },
+    {
+      "route": "discover/3",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Seberapa mirip\ndua kata?",
+      "pending": 1,
+      "heap": 26584119
+    },
+    {
+      "route": "graph",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa",
+      "pending": 0,
+      "heap": 26279337
+    },
+    {
+      "route": "atlas",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Atlas linguistik",
+      "pending": 0,
+      "heap": 36348048
+    },
+    {
+      "route": "lexical",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Laboratorium kosakata",
+      "pending": 0,
+      "heap": 17357564
+    },
+    {
+      "route": "atlas",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Atlas linguistik",
+      "pending": 0,
+      "heap": 20914121
+    },
+    {
+      "route": "lexical",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Laboratorium kosakata",
+      "pending": 0,
+      "heap": 21552786
+    },
+    {
+      "route": "atlas",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Atlas linguistik",
+      "pending": 0,
+      "heap": 24125780
+    },
+    {
+      "route": "lexical",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Laboratorium kosakata",
+      "pending": 0,
+      "heap": 24737904
+    },
+    {
+      "route": "discover/1",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 11290294
+    },
+    {
+      "route": "discover/1",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 11176403
+    },
+    {
+      "route": "gnn",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Spatial GNN Studio",
+      "pending": 1,
+      "heap": 21666843
+    },
+    {
+      "route": "lexical",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Laboratorium kosakata",
+      "pending": 0,
+      "heap": 37753895
+    },
+    {
+      "route": "benchmark",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Benchmark ilmiah",
+      "pending": 0,
+      "heap": 38234644
+    },
+    {
+      "route": "graph",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa",
+      "pending": 0,
+      "heap": 18184753
+    },
+    {
+      "route": "anomaly",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Observatorium pencilan",
+      "pending": 0,
+      "heap": 31909174
+    },
+    {
+      "route": "cluster",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Klaster bahasa",
+      "pending": 1,
+      "heap": 36807991
+    },
+    {
+      "route": "languages",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Penjelajah varietas",
+      "pending": 0,
+      "heap": 38114615
+    },
+    {
+      "route": "method",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metodologi & data",
+      "pending": 0,
+      "heap": 30042934
+    },
+    {
+      "route": "overview",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 35465572
+    },
+    {
+      "route": "knn",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Laboratorium kNN",
+      "pending": 1,
+      "heap": 36763289
+    },
+    {
+      "route": "embedding",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Ruang embedding",
+      "pending": 1,
+      "heap": 41454787
+    },
+    {
+      "route": "atlas",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Atlas linguistik",
+      "pending": 0,
+      "heap": 44207130
+    },
+    {
+      "route": "discover/1",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 38701264
+    },
+    {
+      "route": "gnn",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Spatial GNN Studio",
+      "pending": 1,
+      "heap": 48977299
+    },
+    {
+      "route": "lexical",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Laboratorium kosakata",
+      "pending": 0,
+      "heap": 49728235
+    },
+    {
+      "route": "benchmark",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Benchmark ilmiah",
+      "pending": 0,
+      "heap": 50149330
+    },
+    {
+      "route": "graph",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa",
+      "pending": 0,
+      "heap": 39788825
+    },
+    {
+      "route": "anomaly",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Observatorium pencilan",
+      "pending": 0,
+      "heap": 20988090
+    },
+    {
+      "route": "cluster",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Klaster bahasa",
+      "pending": 1,
+      "heap": 23715155
+    },
+    {
+      "route": "languages",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Penjelajah varietas",
+      "pending": 0,
+      "heap": 25030059
+    },
+    {
+      "route": "method",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metodologi & data",
+      "pending": 0,
+      "heap": 25484724
+    },
+    {
+      "route": "overview",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 27672808
+    },
+    {
+      "route": "knn",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Laboratorium kNN",
+      "pending": 1,
+      "heap": 34665774
+    },
+    {
+      "route": "embedding",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Ruang embedding",
+      "pending": 1,
+      "heap": 27615508
+    },
+    {
+      "route": "atlas",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Atlas linguistik",
+      "pending": 0,
+      "heap": 30089831
+    },
+    {
+      "route": "discover/1",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 42232255
+    },
+    {
+      "route": "gnn",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Spatial GNN Studio",
+      "pending": 1,
+      "heap": 46689391
+    },
+    {
+      "route": "lexical",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Laboratorium kosakata",
+      "pending": 0,
+      "heap": 18989472
+    },
+    {
+      "route": "benchmark",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Benchmark ilmiah",
+      "pending": 0,
+      "heap": 19419519
+    },
+    {
+      "route": "graph",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa",
+      "pending": 0,
+      "heap": 24066390
+    },
+    {
+      "route": "anomaly",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Observatorium pencilan",
+      "pending": 0,
+      "heap": 28845604
+    },
+    {
+      "route": "cluster",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Klaster bahasa",
+      "pending": 1,
+      "heap": 32014913
+    },
+    {
+      "route": "languages",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Penjelajah varietas",
+      "pending": 0,
+      "heap": 33287472
+    },
+    {
+      "route": "method",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metodologi & data",
+      "pending": 0,
+      "heap": 33739657
+    },
+    {
+      "route": "overview",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 36025424
+    },
+    {
+      "route": "knn",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Laboratorium kNN",
+      "pending": 1,
+      "heap": 40935626
+    },
+    {
+      "route": "embedding",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Ruang embedding",
+      "pending": 1,
+      "heap": 22229287
+    },
+    {
+      "route": "atlas",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Atlas linguistik",
+      "pending": 0,
+      "heap": 25492002
+    },
+    {
+      "route": "discover/1",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 36121222
+    },
+    {
+      "route": "gnn",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Spatial GNN Studio",
+      "pending": 1,
+      "heap": 41937698
+    },
+    {
+      "route": "lexical",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Laboratorium kosakata",
+      "pending": 0,
+      "heap": 42623384
+    },
+    {
+      "route": "benchmark",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Benchmark ilmiah",
+      "pending": 0,
+      "heap": 43040480
+    },
+    {
+      "route": "graph",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa",
+      "pending": 0,
+      "heap": 45637531
+    },
+    {
+      "route": "anomaly",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Observatorium pencilan",
+      "pending": 0,
+      "heap": 49381269
+    },
+    {
+      "route": "cluster",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Klaster bahasa",
+      "pending": 1,
+      "heap": 52041073
+    },
+    {
+      "route": "languages",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Penjelajah varietas",
+      "pending": 0,
+      "heap": 19731502
+    },
+    {
+      "route": "method",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metodologi & data",
+      "pending": 0,
+      "heap": 20202639
+    },
+    {
+      "route": "overview",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 27132160
+    },
+    {
+      "route": "knn",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Laboratorium kNN",
+      "pending": 1,
+      "heap": 35141206
+    },
+    {
+      "route": "embedding",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Ruang embedding",
+      "pending": 1,
+      "heap": 39248022
+    },
+    {
+      "route": "atlas",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Atlas linguistik",
+      "pending": 0,
+      "heap": 41744321
+    },
+    {
+      "route": "discover/1",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 28236115
+    },
+    {
+      "route": "gnn",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Spatial GNN Studio",
+      "pending": 1,
+      "heap": 32678322
+    },
+    {
+      "route": "lexical",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Laboratorium kosakata",
+      "pending": 0,
+      "heap": 33322281
+    },
+    {
+      "route": "benchmark",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Benchmark ilmiah",
+      "pending": 0,
+      "heap": 33774928
+    },
+    {
+      "route": "graph",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa",
+      "pending": 0,
+      "heap": 20424218
+    },
+    {
+      "route": "anomaly",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Observatorium pencilan",
+      "pending": 0,
+      "heap": 24359235
+    },
+    {
+      "route": "cluster",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Klaster bahasa",
+      "pending": 1,
+      "heap": 27000248
+    },
+    {
+      "route": "languages",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Penjelajah varietas",
+      "pending": 0,
+      "heap": 28282168
+    },
+    {
+      "route": "method",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metodologi & data",
+      "pending": 0,
+      "heap": 28735105
+    },
+    {
+      "route": "overview",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 31029545
+    },
+    {
+      "route": "knn",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Laboratorium kNN",
+      "pending": 1,
+      "heap": 35122695
+    },
+    {
+      "route": "embedding",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Ruang embedding",
+      "pending": 1,
+      "heap": 38625982
+    },
+    {
+      "route": "atlas",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Atlas linguistik",
+      "pending": 0,
+      "heap": 20467953
+    },
+    {
+      "route": "discover/1",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 31016339
+    },
+    {
+      "route": "gnn",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Spatial GNN Studio",
+      "pending": 1,
+      "heap": 36268726
+    },
+    {
+      "route": "lexical",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Laboratorium kosakata",
+      "pending": 0,
+      "heap": 37013744
+    },
+    {
+      "route": "benchmark",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Benchmark ilmiah",
+      "pending": 0,
+      "heap": 37427796
+    },
+    {
+      "route": "graph",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa",
+      "pending": 0,
+      "heap": 40026492
+    },
+    {
+      "route": "anomaly",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Observatorium pencilan",
+      "pending": 0,
+      "heap": 43801929
+    },
+    {
+      "route": "cluster",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Klaster bahasa",
+      "pending": 1,
+      "heap": 22334890
+    },
+    {
+      "route": "languages",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Penjelajah varietas",
+      "pending": 0,
+      "heap": 23631852
+    },
+    {
+      "route": "method",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metodologi & data",
+      "pending": 0,
+      "heap": 24092761
+    },
+    {
+      "route": "overview",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 30104893
+    },
+    {
+      "route": "knn",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Laboratorium kNN",
+      "pending": 1,
+      "heap": 37956708
+    },
+    {
+      "route": "embedding",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Ruang embedding",
+      "pending": 1,
+      "heap": 42052635
+    },
+    {
+      "route": "atlas",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Atlas linguistik",
+      "pending": 0,
+      "heap": 44539142
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "flows": [
+    "8 chapter links, lexical controls, kNN, cluster reveal, entry and neural playback",
+    "hover and pick, orbit, zoom/reset, fullscreen/Escape, search, edge comparison, alignment, word index",
+    "kNN recalculation, actual history, coefficient effects, exact reconstruction at defaults, simulation steps",
+    "embedding, seed switching, cluster membership, anomaly evidence, benchmark CSV parity via JSON, atlas filter, search empty state, download",
+    "subpath reload, native forward/backward wheel and browser history, pause, quality levels, reduced motion, context loss and repeated routes",
+    "corrupted manifest rejected and retry recovers",
+    "6 viewports, 12 modules and Discover"
+  ],
+  "screens": [
+    "hero",
+    "geographic",
+    "chapter-3",
+    "chapter-5",
+    "graph",
+    "lexical",
+    "knn",
+    "gnn",
+    "embedding",
+    "cluster",
+    "anomaly",
+    "benchmark",
+    "atlas",
+    "mobile",
+    "compact",
+    "mobile-atlas"
+  ],
+  "videoFrames": 242,
+  "contextLoss": true,
+  "complete": true
+}

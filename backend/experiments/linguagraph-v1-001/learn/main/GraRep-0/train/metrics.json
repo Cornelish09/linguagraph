@@ -1,0 +1,18 @@
+{
+  "variant": "main",
+  "model": "GraRep",
+  "seed": 0,
+  "phase": "train",
+  "seconds": 0.08911820000503212,
+  "rss_bytes": 175964160,
+  "selected": null,
+  "variance": 0.912640392780304,
+  "mean_cosine": 0.0853041335940361,
+  "neighbor_cosine": 0.9173586115464526,
+  "degree_local_rho": -0.1075567168248258,
+  "effective_rank": 64,
+  "auc": 0.9456383681349388,
+  "ap": 0.9407056201377308,
+  "n_positive": 243,
+  "n_negative": 243
+}

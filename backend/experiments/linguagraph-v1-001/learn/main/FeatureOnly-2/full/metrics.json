@@ -1,0 +1,14 @@
+{
+  "variant": "main",
+  "model": "FeatureOnly",
+  "seed": 2,
+  "phase": "full",
+  "seconds": 0.1549419999937527,
+  "rss_bytes": 184401920,
+  "selected": 26,
+  "variance": 0.9916355506273751,
+  "mean_cosine": 0.006131035970310997,
+  "neighbor_cosine": 0.568690428529053,
+  "degree_local_rho": 0.11501527698979305,
+  "effective_rank": 64
+}

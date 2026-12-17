@@ -1,0 +1,1028 @@
+{
+  "system": "win32 10.0.26300",
+  "cpu": "Intel(R) Core(TM) Ultra 7 155U",
+  "chrome": "159.0.8154.59",
+  "base": "/LinguaGraph/",
+  "measures": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "quality": "Balanced",
+      "dpr": 1,
+      "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D45) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "lcpMs": 1384,
+      "cls": 0,
+      "draws": 186,
+      "ms": 3101,
+      "drawsPerSecond": 59.9806514027733,
+      "bytes": 1218486
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "quality": "Balanced",
+      "dpr": 1,
+      "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D45) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "lcpMs": 1140,
+      "cls": 0,
+      "draws": 178,
+      "ms": 3100.5,
+      "drawsPerSecond": 57.410095145944204,
+      "bytes": 1218486
+    }
+  ],
+  "visits": [
+    {
+      "route": "discover/1",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 11617328
+    },
+    {
+      "route": "graph",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan kemiripan bahasa",
+      "pending": 0,
+      "heap": 26973461
+    },
+    {
+      "route": "knn",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bagaimana garis hubungan terbentuk?",
+      "pending": 1,
+      "heap": 28115578
+    },
+    {
+      "route": "gnn",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Cara komputer belajar dari tetangga",
+      "pending": 1,
+      "heap": 25513570
+    },
+    {
+      "route": "embedding",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta representasi model",
+      "pending": 0,
+      "heap": 35361213
+    },
+    {
+      "route": "cluster",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Kelompok pola kosakata",
+      "pending": 0,
+      "heap": 25577954
+    },
+    {
+      "route": "anomaly",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bahasa berpola tidak biasa",
+      "pending": 1,
+      "heap": 49987647
+    },
+    {
+      "route": "benchmark",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metode mana yang bekerja lebih baik?",
+      "pending": 0,
+      "heap": 27654109
+    },
+    {
+      "route": "atlas",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta persebaran data",
+      "pending": 0,
+      "heap": 31955251
+    },
+    {
+      "route": "languages",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Cari bahasa Nusantara",
+      "pending": 0,
+      "heap": 34228263
+    },
+    {
+      "route": "method",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Tentang data, metode & batasannya",
+      "pending": 0,
+      "heap": 22098464
+    },
+    {
+      "route": "discover/3",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Seberapa mirip\ndua kata?",
+      "pending": 1,
+      "heap": 27862675
+    },
+    {
+      "route": "graph",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan kemiripan bahasa",
+      "pending": 0,
+      "heap": 49922644
+    },
+    {
+      "route": "atlas",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta persebaran data",
+      "pending": 0,
+      "heap": 30833584
+    },
+    {
+      "route": "lexical",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Bandingkan kosakata dua bahasa",
+      "pending": 0,
+      "heap": 60641092
+    },
+    {
+      "route": "atlas",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta persebaran data",
+      "pending": 0,
+      "heap": 34466197
+    },
+    {
+      "route": "lexical",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Bandingkan kosakata dua bahasa",
+      "pending": 0,
+      "heap": 19050659
+    },
+    {
+      "route": "atlas",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta persebaran data",
+      "pending": 0,
+      "heap": 23396970
+    },
+    {
+      "route": "lexical",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Bandingkan kosakata dua bahasa",
+      "pending": 0,
+      "heap": 24131850
+    },
+    {
+      "route": "discover/1",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 8991253
+    },
+    {
+      "route": "discover/1",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 10911008
+    },
+    {
+      "route": "gnn",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Cara komputer belajar dari tetangga",
+      "pending": 1,
+      "heap": 21233731
+    },
+    {
+      "route": "lexical",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Bandingkan kosakata dua bahasa",
+      "pending": 0,
+      "heap": 16036550
+    },
+    {
+      "route": "benchmark",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metode mana yang bekerja lebih baik?",
+      "pending": 0,
+      "heap": 16654194
+    },
+    {
+      "route": "graph",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan kemiripan bahasa",
+      "pending": 1,
+      "heap": 24982789
+    },
+    {
+      "route": "anomaly",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bahasa berpola tidak biasa",
+      "pending": 1,
+      "heap": 30324286
+    },
+    {
+      "route": "cluster",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Kelompok pola kosakata",
+      "pending": 1,
+      "heap": 36220867
+    },
+    {
+      "route": "languages",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Cari bahasa Nusantara",
+      "pending": 0,
+      "heap": 37455737
+    },
+    {
+      "route": "method",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Tentang data, metode & batasannya",
+      "pending": 0,
+      "heap": 37983375
+    },
+    {
+      "route": "overview",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta kemiripan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 33301941
+    },
+    {
+      "route": "knn",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bagaimana garis hubungan terbentuk?",
+      "pending": 1,
+      "heap": 36576767
+    },
+    {
+      "route": "embedding",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta representasi model",
+      "pending": 1,
+      "heap": 44330762
+    },
+    {
+      "route": "atlas",
+      "width": 320,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta persebaran data",
+      "pending": 0,
+      "heap": 21421444
+    },
+    {
+      "route": "discover/1",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 36186598
+    },
+    {
+      "route": "gnn",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Cara komputer belajar dari tetangga",
+      "pending": 1,
+      "heap": 41347856
+    },
+    {
+      "route": "lexical",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Bandingkan kosakata dua bahasa",
+      "pending": 0,
+      "heap": 42474608
+    },
+    {
+      "route": "benchmark",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metode mana yang bekerja lebih baik?",
+      "pending": 0,
+      "heap": 42970788
+    },
+    {
+      "route": "graph",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan kemiripan bahasa",
+      "pending": 1,
+      "heap": 51895306
+    },
+    {
+      "route": "anomaly",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bahasa berpola tidak biasa",
+      "pending": 1,
+      "heap": 33419227
+    },
+    {
+      "route": "cluster",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Kelompok pola kosakata",
+      "pending": 1,
+      "heap": 36406942
+    },
+    {
+      "route": "languages",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Cari bahasa Nusantara",
+      "pending": 0,
+      "heap": 37483689
+    },
+    {
+      "route": "method",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Tentang data, metode & batasannya",
+      "pending": 0,
+      "heap": 37993949
+    },
+    {
+      "route": "overview",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta kemiripan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 40278805
+    },
+    {
+      "route": "knn",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bagaimana garis hubungan terbentuk?",
+      "pending": 1,
+      "heap": 42173907
+    },
+    {
+      "route": "embedding",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta representasi model",
+      "pending": 1,
+      "heap": 24052515
+    },
+    {
+      "route": "atlas",
+      "width": 375,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta persebaran data",
+      "pending": 0,
+      "heap": 27012434
+    },
+    {
+      "route": "discover/1",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 43760832
+    },
+    {
+      "route": "gnn",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Cara komputer belajar dari tetangga",
+      "pending": 1,
+      "heap": 51852140
+    },
+    {
+      "route": "lexical",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Bandingkan kosakata dua bahasa",
+      "pending": 0,
+      "heap": 52852695
+    },
+    {
+      "route": "benchmark",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metode mana yang bekerja lebih baik?",
+      "pending": 0,
+      "heap": 27279227
+    },
+    {
+      "route": "graph",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan kemiripan bahasa",
+      "pending": 1,
+      "heap": 31389504
+    },
+    {
+      "route": "anomaly",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bahasa berpola tidak biasa",
+      "pending": 1,
+      "heap": 26820313
+    },
+    {
+      "route": "cluster",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Kelompok pola kosakata",
+      "pending": 1,
+      "heap": 30079038
+    },
+    {
+      "route": "languages",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Cari bahasa Nusantara",
+      "pending": 0,
+      "heap": 31161548
+    },
+    {
+      "route": "method",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Tentang data, metode & batasannya",
+      "pending": 0,
+      "heap": 31680133
+    },
+    {
+      "route": "overview",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta kemiripan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 38483458
+    },
+    {
+      "route": "knn",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bagaimana garis hubungan terbentuk?",
+      "pending": 1,
+      "heap": 43711034
+    },
+    {
+      "route": "embedding",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta representasi model",
+      "pending": 1,
+      "heap": 49889889
+    },
+    {
+      "route": "atlas",
+      "width": 768,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta persebaran data",
+      "pending": 0,
+      "heap": 52687268
+    },
+    {
+      "route": "discover/1",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 37496982
+    },
+    {
+      "route": "gnn",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Cara komputer belajar dari tetangga",
+      "pending": 1,
+      "heap": 42627220
+    },
+    {
+      "route": "lexical",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Bandingkan kosakata dua bahasa",
+      "pending": 0,
+      "heap": 43737297
+    },
+    {
+      "route": "benchmark",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metode mana yang bekerja lebih baik?",
+      "pending": 0,
+      "heap": 44221016
+    },
+    {
+      "route": "graph",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan kemiripan bahasa",
+      "pending": 1,
+      "heap": 24753543
+    },
+    {
+      "route": "anomaly",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bahasa berpola tidak biasa",
+      "pending": 1,
+      "heap": 30901255
+    },
+    {
+      "route": "cluster",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Kelompok pola kosakata",
+      "pending": 1,
+      "heap": 34050216
+    },
+    {
+      "route": "languages",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Cari bahasa Nusantara",
+      "pending": 0,
+      "heap": 35224018
+    },
+    {
+      "route": "method",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Tentang data, metode & batasannya",
+      "pending": 0,
+      "heap": 35729723
+    },
+    {
+      "route": "overview",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta kemiripan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 38464588
+    },
+    {
+      "route": "knn",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bagaimana garis hubungan terbentuk?",
+      "pending": 1,
+      "heap": 44907753
+    },
+    {
+      "route": "embedding",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta representasi model",
+      "pending": 1,
+      "heap": 48996732
+    },
+    {
+      "route": "atlas",
+      "width": 1024,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta persebaran data",
+      "pending": 0,
+      "heap": 51749923
+    },
+    {
+      "route": "discover/1",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 34557888
+    },
+    {
+      "route": "gnn",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Cara komputer belajar dari tetangga",
+      "pending": 1,
+      "heap": 39216598
+    },
+    {
+      "route": "lexical",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Bandingkan kosakata dua bahasa",
+      "pending": 0,
+      "heap": 39989173
+    },
+    {
+      "route": "benchmark",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metode mana yang bekerja lebih baik?",
+      "pending": 0,
+      "heap": 40505705
+    },
+    {
+      "route": "graph",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan kemiripan bahasa",
+      "pending": 1,
+      "heap": 46635559
+    },
+    {
+      "route": "anomaly",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bahasa berpola tidak biasa",
+      "pending": 1,
+      "heap": 52544208
+    },
+    {
+      "route": "cluster",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Kelompok pola kosakata",
+      "pending": 1,
+      "heap": 23813225
+    },
+    {
+      "route": "languages",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Cari bahasa Nusantara",
+      "pending": 0,
+      "heap": 25364194
+    },
+    {
+      "route": "method",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Tentang data, metode & batasannya",
+      "pending": 0,
+      "heap": 25870627
+    },
+    {
+      "route": "overview",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta kemiripan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 33330241
+    },
+    {
+      "route": "knn",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bagaimana garis hubungan terbentuk?",
+      "pending": 1,
+      "heap": 35894578
+    },
+    {
+      "route": "embedding",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta representasi model",
+      "pending": 1,
+      "heap": 40283401
+    },
+    {
+      "route": "atlas",
+      "width": 1440,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta persebaran data",
+      "pending": 0,
+      "heap": 42964644
+    },
+    {
+      "route": "discover/1",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jelajahi\njaringan bahasa\nNusantara.",
+      "pending": 1,
+      "heap": 32001958
+    },
+    {
+      "route": "gnn",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Cara komputer belajar dari tetangga",
+      "pending": 1,
+      "heap": 23214520
+    },
+    {
+      "route": "lexical",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Bandingkan kosakata dua bahasa",
+      "pending": 0,
+      "heap": 23990736
+    },
+    {
+      "route": "benchmark",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Metode mana yang bekerja lebih baik?",
+      "pending": 0,
+      "heap": 24487712
+    },
+    {
+      "route": "graph",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Jaringan kemiripan bahasa",
+      "pending": 1,
+      "heap": 27905563
+    },
+    {
+      "route": "anomaly",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bahasa berpola tidak biasa",
+      "pending": 1,
+      "heap": 33336176
+    },
+    {
+      "route": "cluster",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Kelompok pola kosakata",
+      "pending": 1,
+      "heap": 35964127
+    },
+    {
+      "route": "languages",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Cari bahasa Nusantara",
+      "pending": 0,
+      "heap": 37048650
+    },
+    {
+      "route": "method",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 0,
+      "title": "Tentang data, metode & batasannya",
+      "pending": 0,
+      "heap": 37550675
+    },
+    {
+      "route": "overview",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta kemiripan bahasa Nusantara.",
+      "pending": 0,
+      "heap": 40167379
+    },
+    {
+      "route": "knn",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Bagaimana garis hubungan terbentuk?",
+      "pending": 1,
+      "heap": 28906225
+    },
+    {
+      "route": "embedding",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta representasi model",
+      "pending": 1,
+      "heap": 36812289
+    },
+    {
+      "route": "atlas",
+      "width": 1920,
+      "overflow": 0,
+      "canvas": 1,
+      "title": "Peta persebaran data",
+      "pending": 0,
+      "heap": 39636812
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "flows": [
+    "8 chapter links, lexical controls, kNN, cluster reveal, entry and neural playback",
+    "opaque edge and point pixels, composited network and neighbors, 2D and WebGL return",
+    "exact, ambiguous, keyboard, cancel, tab, click, seed preservation, local focus and filter reset",
+    "hover and pick, orbit, zoom/reset, fullscreen/Escape, search, edge comparison, alignment, glossary popover, Guided/Research switch, word index",
+    "kNN recalculation, baseline restore, actual history, counterfactual indicator, exact reconstruction at defaults, simulation steps",
+    "embedding, seed switching, cluster self-compare guard, anomaly top-23 filter & evidence, benchmark SD whiskers & parity, atlas non-whiteout chroma, language search reset, method expand/collapse, download",
+    "subpath reload, native forward/backward wheel and browser history, pause, quality levels, reduced motion, context loss and repeated routes",
+    "corrupted manifest rejected and retry recovers",
+    "6 viewports, 12 modules and Discover"
+  ],
+  "screens": [
+    "hero",
+    "geographic",
+    "chapter-3",
+    "chapter-4",
+    "chapter-5",
+    "chapter-6",
+    "chapter-7",
+    "overview",
+    "graph",
+    "binatauna",
+    "graph-focus",
+    "lexical",
+    "lexical-research",
+    "knn",
+    "gnn",
+    "gnn-research",
+    "embedding",
+    "cluster",
+    "anomaly",
+    "benchmark",
+    "atlas",
+    "languages",
+    "method",
+    "mobile",
+    "compact",
+    "mobile-atlas"
+  ],
+  "graphPixels": [
+    {
+      "state": "ACEH / network",
+      "lines": {
+        "bright": 27088,
+        "visible": 27088
+      },
+      "combined": {
+        "bright": 37026,
+        "visible": 37026
+      },
+      "displayed": 26788
+    },
+    {
+      "state": "BINATAUNA / neighbors",
+      "lines": {
+        "bright": 3883,
+        "visible": 3883
+      },
+      "combined": {
+        "bright": 10917,
+        "visible": 10917
+      },
+      "displayed": 8837
+    },
+    {
+      "state": "BINATAUNA / 2D",
+      "displayed": 5319
+    },
+    {
+      "state": "BINATAUNA / 3D",
+      "lines": {
+        "bright": 3883,
+        "visible": 3883
+      },
+      "combined": {
+        "bright": 10917,
+        "visible": 10917
+      },
+      "displayed": 8837
+    },
+    {
+      "state": "context loss / Canvas 2D",
+      "displayed": 15773
+    },
+    {
+      "state": "context recovery / WebGL",
+      "lines": {
+        "bright": 27088,
+        "visible": 27088
+      },
+      "combined": {
+        "bright": 37026,
+        "visible": 37026
+      },
+      "displayed": 26788
+    }
+  ],
+  "videoFrames": 277,
+  "atlasChroma": {
+    "chromaPx": 34796,
+    "clippedWhitePx": 277
+  },
+  "contextLoss": true,
+  "complete": true
+}

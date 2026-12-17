@@ -1,0 +1,14 @@
+{
+  "variant": "alt_k",
+  "model": "GraphSAGE",
+  "seed": 0,
+  "phase": "full",
+  "seconds": 0.2079788999981247,
+  "rss_bytes": 182882304,
+  "selected": 25,
+  "variance": 0.9916668350597928,
+  "mean_cosine": 0.006099681077459981,
+  "neighbor_cosine": 0.6096363016509679,
+  "degree_local_rho": -0.018401897393651116,
+  "effective_rank": 64
+}

@@ -1,0 +1,18 @@
+{
+  "variant": "main",
+  "model": "FixedMean",
+  "seed": 1,
+  "phase": "train",
+  "seconds": 0.009807800000999123,
+  "rss_bytes": 180109312,
+  "selected": null,
+  "variance": 0.49495658859759545,
+  "mean_cosine": 0.5039286443109686,
+  "neighbor_cosine": 0.9105714404848572,
+  "degree_local_rho": -0.1738754886522634,
+  "effective_rank": 64,
+  "auc": 0.9695168419448255,
+  "ap": 0.9706368646825229,
+  "n_positive": 243,
+  "n_negative": 243
+}

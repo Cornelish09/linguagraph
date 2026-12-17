@@ -1,0 +1,18 @@
+{
+  "variant": "main",
+  "model": "Node2Vec",
+  "seed": 0,
+  "phase": "train",
+  "seconds": 8.440460600017104,
+  "rss_bytes": 173223936,
+  "selected": null,
+  "variance": 0.6357578635215759,
+  "mean_cosine": 0.3628101944923401,
+  "neighbor_cosine": 0.9096044189431572,
+  "degree_local_rho": -0.3012909826880678,
+  "effective_rank": 64,
+  "auc": 0.9452488611153449,
+  "ap": 0.9503072660771595,
+  "n_positive": 243,
+  "n_negative": 243
+}

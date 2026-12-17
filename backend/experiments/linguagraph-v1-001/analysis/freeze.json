@@ -1,0 +1,5 @@
+{
+  "predictions_sha256": "aff2b89617f1c57b5a34e2fa0e118f3bec04393294321f8e7e1dd093d1c19571",
+  "main": "GraphSAGE",
+  "k": 23
+}

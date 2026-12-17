@@ -1,0 +1,446 @@
+index,id,name,gc,lat,lon,coverage,path
+0,ACEH,ACEH,achi1257,5.5,95.5,37,Austronesian > Malayo-Polynesian > Malayo-Chamic > Aceh-Chamic > Acehnese
+1,ADONARA,ADONARA,adon1237,-8.32,123.15,35,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Lamaholot Barat > North Lembata-Adonara > Adonara
+2,ALOR,ALOR,alor1247,-7.67,124.0,37,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Lamaholot Barat > Alorese
+3,AMAHAI,AMAHAI,amah1245,-3.33,128.92,34,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Ambon-West Seram > Nuclear Ambon-West Seram > Piru Bay > East Piru Bay > Solehua > Seram Straits > Uliase > Hatuhaha > Saparuan > Elpaputi > Amahai
+4,AMARASI,AMARASI,amar1273,-10.21,123.96,38,Austronesian > Malayo-Polynesian > Timor-Babar > Rote-Meto > West Rote > Dengka-Meto > Meto > Amarasi
+5,AMBAI,AMBAI,amba1265,-1.5,136.3,38,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Yapen > Central-Western Yapen > Ansus-Ambai > Ambai
+6,AMBEL,AMBEL,waig1244,-0.03,130.82,39,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > Ambel
+7,AMBELAU,AMBELAU,ambe1248,-3.85,127.19,36,Austronesian > Malayo-Polynesian > West Central Maluku > Ambelau
+8,AMBON_MALEIS,AMBON_MALEIS,ambo1250,-3.83,128.17,38,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Vehicular Malay > Eastern Indonesia Trade Malay > Ambonic Malay > Ambonese Malay
+9,ANAKALANG,ANAKALANG,anak1240,-9.75,119.5,33,Austronesian > Malayo-Polynesian > Bima-Lembata > Sumba-Hawu > Sumba > Central-East Sumbanese > Central Sumbanese > Anakalang
+10,ANDIO,ANDIO,andi1257,-0.88,123.17,34,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Saluan-Banggai > Western Saluan-Banggai > Andio
+11,ANSUS,ANSUS,ansu1237,-1.71,135.78,37,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Yapen > Central-Western Yapen > Ansus-Ambai > Ansus
+12,ANUS,ANUS,anus1237,-2.26,139.5,36,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > Oceanic > Western Oceanic linkage > North New Guinea linkage > Sarmi-Jayapura Bay > Sarmi > Anus-Podena > Korur
+13,AOHENG,AOHENG,aohe1237,0.87,114.12,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Muller-Schwaner > Aoheng-Seputan
+14,APUTAI,APUTAI,aput1237,-7.83,126.5,32,Austronesian > Malayo-Polynesian > Timor-Babar > Wetar-Atauro > Wetar-Galolen > Wetar > Perai-Tugun-Aputai > Perai-Aputai > Aputai
+15,ARALLE,ARALLE,aral1243,-2.75,119.25,30,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Northern South Sulawesi > Pitu Ulunna Salu > Matangnga-Aralle-Tabulahan > Aralle-Tabulahan
+16,ARGUNI,ARGUNI,argu1237,-2.67,132.6,34,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Seran Laut > Nuta > Arguni
+17,AS,AS,asss1237,-0.75,131.67,34,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > As
+18,ASILULU_LIMA_RUMAHSOSAL_NUWETETU,ASILULU_LIMA_RUMAHSOSAL_NUWETETU,asil1242,-3.67,128.0,39,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Ambon-West Seram > Nuclear Ambon-West Seram > Piru Bay > West Piru Bay > Asilulu
+19,BACANESE_MALAY,BACANESE_MALAY,baca1243,-0.58,127.42,32,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > East Borneo Malay > Banjar-Berau-Brunei Malay > Berau-Brunei Malay > Bruneic Malay > Brunei-Bacan Malay > Bacanese Malay
+20,BADA_INDONESIA,BADA_INDONESIA,bada1261,-1.67,120.33,40,Austronesian > Malayo-Polynesian > Greater South Sulawesi > Rampi-Seko-Badaic > Badaic-Limola > Badaic > Bada {Indonesia}
+21,BAGOBO_KLATA,BAGOBO_KLATA,gian1241,7.0,125.36,31,Austronesian > Malayo-Polynesian > Bilic > Giangan
+22,BAHAU,BAHAU,baha1257,0.3,115.33,35,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Kayan-Murik-Modang > Kayan-Murik > Kayanic > Bahau
+23,BAHONSUAI,BAHONSUAI,baho1237,-2.23,121.71,33,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Eastern Bungku-Tolaki > East Coast Bungku-Tolaki > Bahonsuai
+24,BAIKENO,BAIKENO,baik1238,-10.6,124.3,38,Austronesian > Malayo-Polynesian > Timor-Babar > Rote-Meto > West Rote > Dengka-Meto > Meto > Central Meto > Baikeno
+25,BAJAU_WEST_COAST,BAJAU_WEST_COAST,west2560,5.25,117.0,28,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Sama-Bajaw > Sulu-Borneo > Borneo Coast Bajaw > West Coast Bajau
+26,BAKUMPAI,BAKUMPAI,baku1263,-1.98,114.77,36,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > South West Greater Barito > Bakumpai
+27,BALAESANG,BALAESANG,bala1314,-0.08,119.67,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Tominic > Southern Tomini > Balaesang
+28,BALANGINGI_SAMA,BALANGINGI_SAMA,bala1311,6.17,121.83,40,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Sama-Bajaw > Sulu-Borneo > Inner Sulu Sama > Balangingi
+29,BALANTAK,BALANTAK,bala1315,-0.86,123.28,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Saluan-Banggai > Eastern Saluan-Banggai > Balantak
+30,BALI,BALI,bali1278,-8.33,115.25,34,Austronesian > Malayo-Polynesian > Bali-Sasak-Sumbawa > Balinese
+31,BALILEDO,BALILEDO,wanu1241,-9.75,119.42,34,Austronesian > Malayo-Polynesian > Bima-Lembata > Sumba-Hawu > Sumba > Central-East Sumbanese > Central Sumbanese > Wanukaka
+32,BANGGAI,BANGGAI,bang1368,-1.42,123.17,30,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Saluan-Banggai > Eastern Saluan-Banggai > Banggai
+33,BANJARESE_MALAY,BANJARESE_MALAY,banj1239,-1.0,116.5,33,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > East Borneo Malay > Banjar-Berau-Brunei Malay > Banjar-Bukit Malay > Banjar
+34,BANTIK,BANTIK,bant1286,1.42,124.75,36,Austronesian > Malayo-Polynesian > Sangiric-Minahasan > Sangiric > Southern Sangiric > Bantik
+35,BARAS,BARAS,bara1371,-1.56,119.34,39,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Northern Kaili-Wolio > Greater Kaili > Common Kaili > Baras
+36,BAREE,BAREE,pamo1252,-1.75,120.83,34,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Northern Kaili-Wolio > Pamona-Tombelala > Pamona
+37,BARIO_KELABIT,BARIO_KELABIT,kela1258,3.67,115.42,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Dayic > Kelabit
+38,BASAP,BASAP,basa1286,1.41,117.94,36,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Basap
+39,BATAK_SIMALUNGEN,BATAK_SIMALUNGEN,bata1288,3.0,99.0,29,Austronesian > Malayo-Polynesian > Sumatran > Batakic > Central-Southern Batak > Batak Simalungun
+40,BATA_ALAS_KLUET,BATA_ALAS_KLUET,bata1292,3.67,97.83,39,Austronesian > Malayo-Polynesian > Sumatran > Batakic > Northern Batak > Batak Alas-Kluet
+41,BATUI,BATUI,batu1260,-1.25,122.48,39,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Saluan-Banggai > Western Saluan-Banggai > Saluanic > Batui-Saluan > Batui
+42,BATULEY,BATULEY,batu1258,-5.75,134.75,40,Austronesian > Malayo-Polynesian > Aru > Nuclear Aru > South Aru > Batuley-Mariri > Batuley
+43,BEKATI,BEKATI,beka1241,1.33,109.5,33,Austronesian > Malayo-Polynesian > Land Dayak > Benyadu-Bekati > Bakati' > Riuk Bekati'
+44,BELAIT,BELAIT,bela1260,4.6,114.33,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Berawan-Lower Baram > Lower Baram > Central Lower Baram A > Lemeting
+45,BENYADU,BENYADU,beny1237,0.78,109.75,37,Austronesian > Malayo-Polynesian > Land Dayak > Benyadu-Bekati > Benyadu'
+46,BIAK_2,BIAK_2,biak1248,-1.17,136.05,40,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Biakic > Biak-Roon > Biak
+47,BIATAH_BIDAYUH,BIATAH_BIDAYUH,biat1246,1.25,110.0,35,Austronesian > Malayo-Polynesian > Land Dayak > Bidayuh-Southern Land Dayak > Bidayuh > Central-Western Bidayuh > Biatah Bidayuh
+48,BIDAYUH_BAU,BIDAYUH_BAU,baub1235,1.44,110.06,35,Austronesian > Malayo-Polynesian > Land Dayak > Bidayuh-Southern Land Dayak > Bidayuh > Central-Western Bidayuh > Bau-Jagoi Bidayuh
+49,BIGA,BIGA,biga1238,-2.0,130.27,40,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > Maya-Salawati-Matbat > Maya-Salawati > Raja Ampat Maya > Waigeo Maya > Biga
+50,BILAAN_KORONADAL,BILAAN_KORONADAL,koro1310,6.17,125.0,36,Austronesian > Malayo-Polynesian > Bilic > Tboli-Blaan > Blaan > Koronadal Blaan
+51,BILAAN_SARANGANI,BILAAN_SARANGANI,sara1326,6.0,125.33,36,Austronesian > Malayo-Polynesian > Bilic > Tboli-Blaan > Blaan > Sarangani Blaan
+52,BIMA,BIMA,bima1247,-8.5,118.67,34,Austronesian > Malayo-Polynesian > Bima-Lembata > East Sumbawa > Bima
+53,BINATAUNA,BINATAUNA,bint1245,0.75,123.48,35,Austronesian > Malayo-Polynesian > Greater Central Philippine > Gorontalo-Mongondow > Gorontalic > Bintauna
+54,BINTULU,BINTULU,bint1246,3.17,113.03,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Bintulu
+55,BISAYA_BRUNEI,BISAYA_BRUNEI,brun1245,4.6,114.33,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Bisaya-Lotud > Brunei Bisaya-Dusun
+56,BISAYA_SABAH,BISAYA_SABAH,saba1267,5.25,117.0,30,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Bisaya-Lotud > Sabah Bisaya
+57,BOANO,BOANO,boan1243,0.5,121.0,39,Austronesian > Malayo-Polynesian > Tolitoli > Boano {Sulawesi}
+58,BOBONGKO,BOBONGKO,bobo1255,-0.36,121.92,38,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Saluan-Banggai > Western Saluan-Banggai > Saluanic > Bobongko
+59,BOBOT,BOBOT,bobo1254,-3.42,130.17,33,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > East Rivers Seram > Bobot
+60,BOLANGO,BOLANGO,bola1252,0.39,123.88,38,Austronesian > Malayo-Polynesian > Greater Central Philippine > Gorontalo-Mongondow > Gorontalic > Bolango
+61,BOLONGAN,BOLONGAN,bolo1268,3.0,117.5,28,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Bolongan
+62,BONERATE,BONERATE,bone1254,-7.42,121.17,34,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Tukangbesi-Bonerate > Bonerate
+63,BONFIA,BONFIA,masi1266,-3.25,130.5,36,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > East Rivers Seram > Masiwang
+64,BONGGO,BONGGO,bong1287,-2.25,139.5,35,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > Oceanic > Western Oceanic linkage > North New Guinea linkage > Sarmi-Jayapura Bay > Sarmi > Bonggo
+65,BOTTENG,BOTTENG,ulum1237,-2.92,119.0,30,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Northern South Sulawesi > Pitu Ulunna Salu > Matangnga-Aralle-Tabulahan > Ulumanda'
+66,BRUNEI,BRUNEI,brun1242,4.94,114.94,34,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > East Borneo Malay > Banjar-Berau-Brunei Malay > Berau-Brunei Malay > Bruneic Malay > Brunei-Bacan Malay > Brunei
+67,BUDONG_BUDONG,BUDONG_BUDONG,budo1241,-2.08,119.33,33,Austronesian > Malayo-Polynesian > Greater South Sulawesi > Rampi-Seko-Badaic > Seko > Panasuanic > Budong-Budong
+68,BUGINESE,BUGINESE,bugi1244,-4.0,120.0,37,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Tamanic-Bugis > Bugis > Buginese
+69,BUKAR_SADONG_BIDAYUH,BUKAR_SADONG_BIDAYUH,buka1257,1.25,111.0,35,Austronesian > Malayo-Polynesian > Land Dayak > Bidayuh-Southern Land Dayak > Bidayuh > Bukar-Sadung Bidayuh
+70,BUKAT,BUKAT,buka1261,1.17,113.33,33,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Punan > Bukat-Ukit-Beketan-Lugat-Lisum > Bukat
+71,BUKITAN,BUKITAN,buki1248,1.5,116.5,35,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Punan > Bukat-Ukit-Beketan-Lugat-Lisum > Bukitan
+72,BULI,BULI,buli1255,1.0,128.5,34,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > South Halmahera > Gebeic > Central-Eastern South Halmahera > Buli {Indonesia}
+73,BUNGKU_LANDAWE,BUNGKU_LANDAWE,bung1269,-3.22,122.21,34,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Eastern Bungku-Tolaki > East Coast Bungku-Tolaki > Bungku
+74,BUOL,BUOL,buol1237,1.0,121.5,34,Austronesian > Malayo-Polynesian > Greater Central Philippine > Gorontalo-Mongondow > Gorontalic > Buol
+75,BURU_MASARETE,BURU_MASARETE,buru1303,-3.5,126.5,40,Austronesian > Malayo-Polynesian > West Central Maluku > Sula-Buru > Buruic > Buru {Indonesia}
+76,BUSOA,BUSOA,buso1238,-5.58,122.63,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Nuclear Muna-Buton > Munan > Busoa
+77,BUTLEH,BUTLEH,maya1282,-0.9,130.97,39,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > Maya-Salawati-Matbat > Maya-Salawati > Raja Ampat Maya > Misool-Salawati Ma'ya
+78,CAMPALAGIAN,CAMPALAGIAN,camp1262,-3.42,119.17,39,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Tamanic-Bugis > Bugis > Campalagian
+79,CENTRAL_BERAWAN,CENTRAL_BERAWAN,cent2098,3.9,114.2,35,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Berawan-Lower Baram > Berawan > Central-East Berawan > Central Berawan
+80,CENTRAL_MASELA,CENTRAL_MASELA,cent2072,-8.17,129.83,34,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Babar > South Babar > Central Masela
+81,COASTAL_KONJO,COASTAL_KONJO,coas1295,-5.47,120.33,40,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Makassaric > Konjo > Coastal Konjo
+82,DAA,DAA,daak1235,-1.0,119.58,39,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Northern Kaili-Wolio > Greater Kaili > Common Kaili > Da'a Kaili
+83,DAI,DAI,daii1240,-7.58,129.67,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Babar > Peripheral Babar > North Babaric > Dai
+84,DAMA_DAMA,DAMA_DAMA,mama1276,-3.08,119.67,30,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Northern South Sulawesi > Toraja-Duri > Torajic > Mamasa
+85,DAMPELAS,DAMPELAS,damp1237,0.5,120.0,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Tominic > Southern Tomini > Dampelas
+86,DARO_MATU,DARO_MATU,daro1239,2.62,111.52,33,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Melanau-Kajang > Melanau > Daro-Matu Melanau
+87,DAWERA_DAWELOOR,DAWERA_DAWELOOR,dawe1237,-7.75,130.0,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Babar > Peripheral Babar > North Babaric > Dawera-Daweloor
+88,DELANG,DELANG,mala1480,-2.2,112.0,37,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Malayic Dayak
+89,DELA_OENALE,DELA_OENALE,dela1251,-10.84,122.85,37,Austronesian > Malayo-Polynesian > Timor-Babar > Rote-Meto > West Rote > Dela-Oenale
+90,DENGKA,DENGKA,deng1253,-10.78,122.94,36,Austronesian > Malayo-Polynesian > Timor-Babar > Rote-Meto > West Rote > Dengka-Meto > Dengka
+91,DESA_WALI,DESA_WALI,ciac1237,-5.65,122.65,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Nuclear Muna-Buton > Butonic > Cia-Cia
+92,DHAO,DHAO,dhao1237,-10.83,122.67,37,Austronesian > Malayo-Polynesian > Bima-Lembata > Sumba-Hawu > Hawu-Dhao > Dhao
+93,DOBEL,DOBEL,dobe1238,-6.25,134.67,40,Austronesian > Malayo-Polynesian > Aru > Nuclear Aru > South Aru > Dobel-Koba > Dobel
+94,DONDO,DONDO,dond1249,0.83,120.67,39,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Tominic > Northern Tomini > Dondo
+95,DUMPAS,DUMPAS,dump1242,5.93,117.41,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Dusunic > Rungus-Mangkaak-Labuk > Dumpas-Sukang > Dumpas
+96,DURI,DURI,duri1242,-3.37,119.87,35,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Northern South Sulawesi > Toraja-Duri > Duri
+97,DUSUN_DEYAH,DUSUN_DEYAH,dusu1271,-2.0,115.58,38,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Dusun Deyah
+98,DUSUN_MALANG,DUSUN_MALANG,dusu1269,-0.83,114.92,37,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Dusun Malang
+99,DUSUN_WITU,DUSUN_WITU,dusu1267,-1.17,114.92,37,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Southeast Barito > Dusun Witu
+100,EASTERN_NGADA,EASTERN_NGADA,east2464,-8.83,121.12,34,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > West-Central Flores > Central Flores-Paluqe > Central Flores > Ngada > Ngad'a > Eastern Ngad'a
+101,EAST_BERAWAN,EAST_BERAWAN,east2486,3.7,114.2,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Berawan-Lower Baram > Berawan > Central-East Berawan > East Berawan
+102,EAST_DAMAR,EAST_DAMAR,east2472,-7.08,128.58,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > East Damar
+103,EAST_MAKIAN,EAST_MAKIAN,east2440,0.0,127.5,36,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > South Halmahera > East Makian-Gane > East Makian
+104,EAST_MASELA,EAST_MASELA,east2462,-8.17,129.83,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Babar > South Babar > Nuclear South Babar > Babar-Northeast Marsela > East Babar-North Marsela > East Masela
+105,ELAT_KEI_BESAR,ELAT_KEI_BESAR,band1355,-5.67,133.0,33,Austronesian > Malayo-Polynesian > Banda {Indonesia}
+106,ELPAPUTIH_SERAM_3,ELPAPUTIH_SERAM_3,paul1238,-5.03,127.98,39,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Ambon-West Seram > Nuclear Ambon-West Seram > Piru Bay > East Piru Bay > Solehua > Paulohi
+107,EMBALOH,EMBALOH,emba1238,1.17,112.3,34,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Tamanic-Bugis > Tamanic > Embaloh
+108,EMPLAWAS,EMPLAWAS,empl1237,-8.0,129.75,32,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Babar > South Babar > Nuclear South Babar > Babar-Northeast Marsela > Southwest Babar > Emplawas
+109,ENDE,ENDE,ende1246,-8.83,121.67,31,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > West-Central Flores > Central Flores-Paluqe > Central Flores > Eastern Central Flores > Ende-Lio > Ende
+110,ENGGANO,ENGGANO,engg1245,-5.42,102.25,39,Austronesian > Malayo-Polynesian > Sumatran > Enggano
+111,ENREKANG,ENREKANG,enre1239,-3.53,119.66,38,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Northern South Sulawesi > Enrekang-Maiwa > Enrekang
+112,ERAI,ERAI,iliu1237,-7.83,125.83,34,Austronesian > Malayo-Polynesian > Timor-Babar > Wetar-Atauro > Wetar-Galolen > Wetar > Ili'uun
+113,FATAKAI_NUAULU_SERAM,FATAKAI_NUAULU_SERAM,sout2895,-3.25,129.17,37,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Patakai-Manusela > Patakai > South Nuaulu
+114,FORDATA,FORDATA,ford1242,-6.75,131.5,37,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Tanimbar-Bomberai > Nuclear Tanimbar-Bomberai > Kei-Fordata > Fordata
+115,GANA,GANA,gana1277,5.57,116.14,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Murutic > Northern Murutic > Gana
+116,GAURA_NGGAURA,GAURA_NGGAURA,kodi1247,-9.58,119.08,34,Austronesian > Malayo-Polynesian > Bima-Lembata > Sumba-Hawu > Sumba > Kodi-Gaura > Kodi
+117,GAYO,GAYO,gayo1244,4.5,97.5,34,Austronesian > Malayo-Polynesian > Sumatran > Gayo
+118,GEBE,GEBE,gebe1237,-0.42,129.8,34,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > South Halmahera > Gebeic > Gebe
+119,GIMAN,GIMAN,gane1237,-0.67,128.25,34,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > South Halmahera > East Makian-Gane > Gane
+120,GORONTALO,GORONTALO,goro1259,0.5,122.0,34,Austronesian > Malayo-Polynesian > Greater Central Philippine > Gorontalo-Mongondow > Gorontalic > Gorontalo
+121,HAJI,HAJI,haji1235,-5.07,104.71,35,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Haji
+122,HARUKU,HARUKU,haru1244,-3.5,128.42,37,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Ambon-West Seram > Nuclear Ambon-West Seram > Piru Bay > East Piru Bay > Solehua > Seram Straits > Uliase > Hatuhaha > Haruku
+123,HITU,HITU,hitu1239,-3.5,128.17,33,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Ambon-West Seram > Nuclear Ambon-West Seram > Piru Bay > East Piru Bay > Solehua > Seram Straits > Ambonic > Northeast Ambon > Hitu
+124,HOVONGAN,HOVONGAN,hovo1239,0.98,113.89,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Muller-Schwaner > Hovongan-Kereho > Hobongan
+125,IBAN,IBAN,iban1264,2.0,112.0,33,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Ibanic > Iban-Mualang-Seberuang > Iban-Seberuang > Northern Iban > Iban
+126,IDAAN,IDAAN,idaa1241,5.25,118.83,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Northeast Sabahan > Ida'an
+127,IDATE,IDATE,idat1237,-8.76,125.83,31,Austronesian > Malayo-Polynesian > Timor-Babar > Lakalei-Idate > Idaté
+128,ILE_APE,ILE_APE,ilea1237,-8.38,123.44,33,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Lamaholot Barat > North Lembata-Adonara > Ile Ape
+129,IMROING,IMROING,imro1237,-7.95,129.8,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Babar > South Babar > Nuclear South Babar > Babar-Northeast Marsela > Southwest Babar > Imroing
+130,INDONESIAN,INDONESIAN,indo1316,0.0,106.0,39,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Standard Malay-Indonesian > Standard Indonesian
+131,INDONESIAN_BAJAU,INDONESIAN_BAJAU,indo1317,-4.33,123.0,34,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Sama-Bajaw > Sulu-Borneo > Borneo Coast Bajaw > Indonesian Bajau
+132,INDONESIAN_MAKASSAR,INDONESIAN_MAKASSAR,maka1305,-5.16,119.4,39,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Vehicular Malay > Makassar Malay
+133,IRANUN,IRANUN,saba1284,6.35,116.43,34,Austronesian > Malayo-Polynesian > Greater Central Philippine > Danaw > Iranun > Sabah Iranun
+134,IRARUTU,IRARUTU,irar1238,-3.0,133.5,39,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Seran Laut > Koiwai-Irarutu > Irarutic > Irarutu
+135,IRESIM,IRESIM,ires1239,-3.5,135.0,36,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Southwest Cenderawasih Bay > Yaur-Yerisiam > Yerisiam
+136,JAKUN,JAKUN,jaku1244,2.64,103.34,33,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Greater Riau-Johoric > Jakun
+137,JAMBI_MALAY,JAMBI_MALAY,jamb1236,-1.67,103.0,39,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Northern Sumatra Malay > Jambi Malay
+138,JANGKANG,JANGKANG,jang1257,0.29,110.64,38,Austronesian > Malayo-Polynesian > Land Dayak > Bidayuh-Southern Land Dayak > Southern Land Dayak > Jangkang
+139,KADAI,KADAI,kada1286,-1.74,125.14,38,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Saluan-Banggai > Taliaboic > Kadai
+140,KADATUA,KADATUA,muna1247,-5.33,122.27,39,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Nuclear Muna-Buton > Munan > Munic > Western Munic > Muna
+141,KADAZAN,KADAZAN,cent2100,5.92,117.17,40,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Dusunic > Kadazan-Sugut-Minokok > Kadazan Dusun
+142,KADAZAN_DUSUN,KADAZAN_DUSUN,sugu1243,6.14,117.18,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Dusunic > Kadazan-Sugut-Minokok > Sugut-Minokok Kadazan > Sugut Dusun
+143,KADAZAN_LABUK_KINABATANGAN,KADAZAN_LABUK_KINABATANGAN,labu1249,5.51,117.5,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Dusunic > Rungus-Mangkaak-Labuk > Dumpas-Sukang > Labuk-Kinabatangan Kadazan
+144,KADORIH,KADORIH,otda1235,-0.5,113.0,34,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > North West Greater Barito > Ot Danum
+145,KAIDIPANG,KAIDIPANG,kaid1239,0.83,123.17,34,Austronesian > Malayo-Polynesian > Greater Central Philippine > Gorontalo-Mongondow > Gorontalic > Kaidipang
+146,KAILI_UNDE,KAILI_UNDE,unde1235,-0.85,119.67,40,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Northern Kaili-Wolio > Greater Kaili > Common Kaili > Unde Kaili
+147,KAIMBULAWA,KAIMBULAWA,kaim1241,-5.67,122.5,39,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Nuclear Muna-Buton > Munan > Munic > Kaimbulawa
+148,KAJAMAN,KAJAMAN,kaja1250,2.78,113.88,31,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Melanau-Kajang > Kajang > Kajaman-Lahanan > Kajaman
+149,KALAGAN,KALAGAN,taga1268,6.42,125.42,36,Austronesian > Malayo-Polynesian > Greater Central Philippine > Central Philippine > Mansakan > Western Mansakan > Tagakaulu Kalagan
+150,KAMARU,KAMARU,kama1364,-5.15,123.05,39,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Southern Kaili-Wolio > Island Kaili-Wolio > Wolio-Kamaru > Kamaru
+151,KAMBERA,KAMBERA,kamb1299,-9.83,120.5,34,Austronesian > Malayo-Polynesian > Bima-Lembata > Sumba-Hawu > Sumba > Central-East Sumbanese > Kambera
+152,KAMBOA,KAMBOA,panc1247,-5.17,122.76,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Nuclear Muna-Buton > Munan > Munic > Western Munic > Pancana
+153,KAMBRAM,KAMBRAM,erok1237,-2.83,132.75,37,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Seran Laut > Nuta > Yarikman
+154,KANGEAN,KANGEAN,kang1289,-7.98,112.96,38,Austronesian > Malayo-Polynesian > Maduresic > Kangean
+155,KAPTIAU,KAPTIAU,kapt1235,-2.33,139.0,33,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > Oceanic > Western Oceanic linkage > North New Guinea linkage > Sarmi-Jayapura Bay > Sarmi > Kaptiau-Tarpia > Kaptiau
+156,KAPUAS_KAHAYAN,KAPUAS_KAHAYAN,ngaj1237,-1.83,114.5,38,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > South West Greater Barito > Ngaju
+157,KARO_BATAK,KARO_BATAK,bata1293,3.25,98.25,34,Austronesian > Malayo-Polynesian > Sumatran > Batakic > Northern Batak > Batak Karo
+158,KAUR,KAUR,kaur1269,-4.62,103.51,35,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > South Sumatra Malay > Kaur
+159,KAWE,KAWE,kawe1240,-0.2,130.23,40,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > Maya-Salawati-Matbat > Maya-Salawati > Raja Ampat Maya > Waigeo Maya > Kawe
+160,KAYAN_BUSANG,KAYAN_BUSANG,busa1255,0.03,115.4,33,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Kayan-Murik-Modang > Kayan-Murik > Kayanic > Rejang-Makaham Kayan > Busang Kayan
+161,KAYAN_KAYAN_RIVER,KAYAN_KAYAN_RIVER,kaya1325,1.78,115.82,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Kayan-Murik-Modang > Kayan-Murik > Kayanic > Kayan River Kayan
+162,KAYUPULAU,KAYUPULAU,kayu1243,-2.5,140.75,34,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > Oceanic > Western Oceanic linkage > North New Guinea linkage > Sarmi-Jayapura Bay > Jayapura Bay > Eastern Jayapura Bay > Kayupulau
+163,KAYU_AGUNG_PENDATANG_KOMERING,KAYU_AGUNG_PENDATANG_KOMERING,kome1238,-4.0,105.0,33,Austronesian > Malayo-Polynesian > Lampungic > Pesisir > Komering
+164,KEDANG,KEDANG,keda1252,-8.25,123.75,31,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Kedang
+165,KEI,KEI,keii1239,-5.83,132.92,34,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Tanimbar-Bomberai > Nuclear Tanimbar-Bomberai > Kei-Fordata > Kei
+166,KEMAK,KEMAK,kema1243,-8.92,125.2,31,Austronesian > Malayo-Polynesian > Central Timor > Nuclear Central Timor > Kemak-Tukudede > Kemak
+167,KEMBAYAN,KEMBAYAN,kemb1249,0.66,110.46,38,Austronesian > Malayo-Polynesian > Land Dayak > Bidayuh-Southern Land Dayak > Southern Land Dayak > Mateq
+168,KENINJAL,KENINJAL,keni1248,-0.63,111.8,36,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Ibanic > Keninjal
+169,KEO,KEO,keoo1238,-8.83,121.25,37,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > West-Central Flores > Central Flores-Paluqe > Central Flores > Eastern Central Flores > Nage-Keo > Kéo
+170,KEREHO,KEREHO,kere1285,0.64,113.64,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Muller-Schwaner > Hovongan-Kereho > Kereho
+171,KERINCI_2,KERINCI_2,keri1250,-1.75,101.25,38,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Northern Sumatra Malay > Kerinci-Minangkabau > Kerinci
+172,KIHA,KIHA,bamb1270,-3.08,119.08,30,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Northern South Sulawesi > Pitu Ulunna Salu > Matangnga-Aralle-Tabulahan > Bambam
+173,KINABATANGAN_UPPER,KINABATANGAN_UPPER,uppe1427,5.31,116.9,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Paitanic > Upper Kinabatangan-Lobu > Upper Kinabatangan
+174,KIOKO,KIOKO,kiok1239,-4.99,122.95,34,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Nuclear Muna-Buton > Munan > Munic > Western Munic > Kioko
+175,KIPUT,KIPUT,kipu1237,4.1,114.35,35,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Berawan-Lower Baram > Lower Baram > Central Lower Baram A > Kiput
+176,KISAR,KISAR,kisa1266,-8.08,127.12,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Luangic-Kisaric > Kisaric > Kisar
+177,KODEOHA,KODEOHA,kode1237,-3.5,120.92,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Western Bungku-Tolaki > West Coast Bungku-Tolaki > Kodeoha
+178,KOHIN,KOHIN,kohi1250,-1.43,111.9,36,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > North West Greater Barito > Kohin
+179,KOLA,KOLA,kola1285,-5.49,134.59,34,Austronesian > Malayo-Polynesian > Aru > Nuclear Aru > Kola
+180,KOMODO,KOMODO,komo1261,-8.64,119.47,36,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > West-Central Flores > Manggaraiic > Komodo
+181,KORONI,KORONI,koro1311,-4.58,122.92,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Eastern Bungku-Tolaki > East Coast Bungku-Tolaki > Koroni
+182,KOTA_MARUDU_TALANTANG,KOTA_MARUDU_TALANTANG,kota1279,6.48,116.85,37,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Dusunic > Kota Marudu Talantang
+183,KOWIAI,KOWIAI,kowi1239,-4.0,133.83,34,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Seran Laut > Koiwai-Irarutu > Kowiai
+184,KUALAN,KUALAN,sema1269,-0.42,110.42,40,Austronesian > Malayo-Polynesian > Land Dayak > Bidayuh-Southern Land Dayak > Southern Land Dayak > Onya Darat
+185,KUBU,KUBU,kubu1239,-2.42,102.17,34,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Central Sumatran Malay > Kubu
+186,KUJAU,KUJAU,kuij1237,5.47,116.1,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Dusunic > Kuijau
+187,KULISUSU,KULISUSU,kuli1254,-4.67,123.0,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Eastern Bungku-Tolaki > East Coast Bungku-Tolaki > Kulisusu
+188,KUMBEWAHA,KUMBEWAHA,kumb1274,-5.25,123.17,38,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Nuclear Muna-Buton > Butonic > East Buton > Kumbewaha
+189,KUPANG_MALAY,KUPANG_MALAY,kupa1239,-10.18,123.58,33,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Vehicular Malay > Eastern Indonesia Trade Malay > Kupang Malay
+190,KURI,KURI,kuri1260,-2.83,134.0,36,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Seran Laut > Koiwai-Irarutu > Irarutic > Nabi
+191,KURUDU,KURUDU,kuru1305,-1.85,137.0,38,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Yapen > Eastern Yapen > Kurudu
+192,LAHANAN,LAHANAN,laha1253,2.7,114.0,33,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Melanau-Kajang > Kajang > Kajaman-Lahanan > Lahanan
+193,LAIYOLO,LAIYOLO,laiy1246,-6.42,120.5,39,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Southern Kaili-Wolio > Island Kaili-Wolio > Kalao-Laiyolo > Laiyolo
+194,LAMAHOLOT_ILE_MANDIRI,LAMAHOLOT_ILE_MANDIRI,lama1277,-8.25,122.75,35,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Lamaholot Barat > Flores Lamaholot > Lamaholot
+195,LAMALERA,LAMALERA,lama1278,-8.58,123.38,34,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Lamaholot Barat > Peripheral Lembata
+196,LAMATUKA,LAMATUKA,lama1279,-8.39,123.58,33,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Lamaholot Timur > Lamatuka
+197,LAMBOYA,LAMBOYA,lamb1273,-9.67,119.33,34,Austronesian > Malayo-Polynesian > Bima-Lembata > Sumba-Hawu > Sumba > Wewewa-Laboya > Lamboya
+198,LAMPUNG,LAMPUNG,lamp1243,-5.0,105.0,34,Austronesian > Malayo-Polynesian > Lampungic > Pesisir > Lampung Api
+199,LANGANYAN,LANGANYAN,lege1241,-0.37,130.8,40,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > Maya-Salawati-Matbat > Maya-Salawati > Raja Ampat Maya > Waigeo Maya > Legenyem
+200,LARA,LARA,rara1235,1.58,109.67,31,Austronesian > Malayo-Polynesian > Land Dayak > Benyadu-Bekati > Bakati' > Rara-Sara Bakati' > Rara Bakati'
+201,LARIKE_WAKASIHU,LARIKE_WAKASIHU,lari1255,-3.0,127.92,38,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Ambon-West Seram > Nuclear Ambon-West Seram > Piru Bay > West Piru Bay > Hoamoal > Larike-Wakasihu
+202,LASALIMU,LASALIMU,lasa1237,-5.22,123.12,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Nuclear Muna-Buton > Butonic > East Buton > Lasalimu
+203,LAUJE,LAUJE,lauj1238,-0.5,120.0,38,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Tominic > Northern Tomini > Lauje
+204,LAWANGAN,LAWANGAN,lawa1257,-2.0,116.0,38,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > North East Greater Barito > Lawangan
+205,LEMBATA_SOUTH,LEMBATA_SOUTH,sout2896,-8.49,123.53,33,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Lamaholot Tengah > Southeast Lembata > Eastern Atadei
+206,LEMBATA_WEST,LEMBATA_WEST,west2541,-8.49,123.29,33,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Lamaholot Tengah > West Lembata
+207,LEMOLANG,LEMOLANG,lemo1243,-2.58,120.25,39,Austronesian > Malayo-Polynesian > Greater South Sulawesi > Rampi-Seko-Badaic > Badaic-Limola > Lemolang
+208,LETINESE,LETINESE,leti1246,-8.2,127.67,34,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Luangic-Kisaric > Luangic > Leti {Indonesia}
+209,LEVUKA,LEVUKA,levu1239,-8.47,123.44,33,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Lamaholot Tengah > Southeast Lembata > Central Lembata-Lewokukun
+210,LEWOTOBI,LEWOTOBI,lewo1244,-8.54,122.74,33,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Lamaholot Barat > Flores Lamaholot > Lewotobi
+211,LEWO_ELENG,LEWO_ELENG,lewo1243,-8.35,123.65,33,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Lamaholot Timur > Lewo Eleng
+212,LIABUKA,LIABUKA,liab1237,-5.58,122.58,39,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Nuclear Muna-Buton > Munan > Munic > Western Munic > Liabuku
+213,LIO,LIO,lioo1240,-8.58,121.83,34,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > West-Central Flores > Central Flores-Paluqe > Central Flores > Eastern Central Flores > Ende-Lio > Li'o
+214,LISELA,LISELA,lise1239,-3.33,127.0,36,Austronesian > Malayo-Polynesian > West Central Maluku > Sula-Buru > Buruic > Lisela
+215,LOBU_LANAS,LOBU_LANAS,lana1236,5.39,116.57,37,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Paitanic > Upper Kinabatangan-Lobu > Lanas Lobu
+216,LOBU_TAMPIAS,LOBU_TAMPIAS,tamp1254,5.72,116.78,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Paitanic > Upper Kinabatangan-Lobu > Tampias Lobu
+217,LOLAK,LOLAK,lola1250,0.85,124.11,35,Austronesian > Malayo-Polynesian > Greater Central Philippine > Gorontalo-Mongondow > Gorontalic > Lolak
+218,LOLE,LOLE,lole1239,-10.8,123.08,39,Austronesian > Malayo-Polynesian > Timor-Babar > Rote-Meto > Nuclear Rote > Lole
+219,LOM,LOM,bang1365,-1.67,105.92,38,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Northern Sumatra Malay > Bangka-Belitung Malay > Bangka
+220,LONG_ANAP_KENYAH,LONG_ANAP_KENYAH,main1275,3.0,115.33,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Kenyahic > Highland Kenyah > Usun Apau Kenyah
+221,LONG_TERAWAN_BERAWAN,LONG_TERAWAN_BERAWAN,west2564,3.95,114.65,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Berawan-Lower Baram > Berawan > West Berawan
+222,LONG_WAT,LONG_WAT,long1406,3.85,114.82,39,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Kenyahic > Lowland Kenyah > Western Lowland Kenyah-Penan > Western Lowland Kenyah
+223,LOTUD,LOTUD,lotu1250,6.13,116.23,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Bisaya-Lotud > Lotud
+224,LUANG,LUANG,luan1263,-8.17,128.0,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Luangic-Kisaric > Luangic > Luang
+225,LUN_BAWANG,LUN_BAWANG,lund1271,4.0,115.92,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Dayic > Lundayeh
+226,MABA,MABA,maba1278,0.59,128.41,38,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > South Halmahera > Gebeic > Central-Eastern South Halmahera > Gamrange > Southern Gamrange > Maba {Indonesia}
+227,MADURESE,MADURESE,nucl1460,-7.0,113.5,33,Austronesian > Malayo-Polynesian > Maduresic > Madurese
+228,MAKASAR,MAKASAR,maka1311,-5.42,119.6,34,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Makassaric > Nuclear Makassaric > Makasar
+229,MALANG,MALANG,java1254,-7.97,112.62,38,Austronesian > Malayo-Polynesian > Javanesic > Modern Javanese > Global Javanese > Javanese
+230,MALAY,MALAY,mala1479,3.0,102.0,39,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Greater Riau-Johoric > Central Malay
+231,MALAY_BABA,MALAY_BABA,baba1267,1.28,103.83,30,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Vehicular Malay > Baba Malay
+232,MALAY_BALINESE,MALAY_BALINESE,bali1279,-8.35,114.64,40,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Greater Riau-Johoric > Balinese Malay
+233,MALAY_BERAU,MALAY_BERAU,bera1262,1.66,117.93,35,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > East Borneo Malay > Banjar-Berau-Brunei Malay > Berau-Brunei Malay > Berau Malay
+234,MALAY_KOTA_BANGUN_KUTAI,MALAY_KOTA_BANGUN_KUTAI,kota1275,-0.27,116.29,37,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > East Borneo Malay > Kota Bangun Kutai Malay
+235,MALAY_LARANTUKA,MALAY_LARANTUKA,lara1260,-8.47,122.76,40,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Vehicular Malay > Eastern Indonesia Trade Malay > Larantuka Malay
+236,MALAY_PAPUAN,MALAY_PAPUAN,papu1250,-2.53,139.65,37,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Vehicular Malay > Eastern Indonesia Trade Malay > Papuan Malay
+237,MALAY_PATTANI,MALAY_PATTANI,patt1249,6.42,101.58,40,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Greater Riau-Johoric > Northeastern Peninsular Malay > Kelantan-Pattani Malay
+238,MALAY_SABAH,MALAY_SABAH,saba1263,4.64,117.02,28,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > East Borneo Malay > Banjar-Berau-Brunei Malay > Berau-Brunei Malay > Bruneic Malay > Sabah Malay
+239,MALAY_TENGGARONG_KUTAI,MALAY_TENGGARONG_KUTAI,teng1267,0.71,117.64,33,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Greater Riau-Johoric > Tenggarong Kutai Malay
+240,MAMBAE,MAMBAE,mamb1306,-8.83,125.5,34,Austronesian > Malayo-Polynesian > Central Timor > Nuclear Central Timor > Mambae
+241,MAMBORU,MAMBORU,mamb1305,-9.33,119.5,33,Austronesian > Malayo-Polynesian > Bima-Lembata > Sumba-Hawu > Sumba > Central-East Sumbanese > Mamboru
+242,MAMUJU,MAMUJU,mamu1255,-2.33,119.0,31,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Northern South Sulawesi > Mamuju
+243,MANADONESE,MANADONESE,mala1481,1.5,124.83,33,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Vehicular Malay > Eastern Indonesia Trade Malay > Manadoic Malay > Manado Malay
+244,MANDAR,MANDAR,mand1442,-3.42,119.08,32,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Northern South Sulawesi > Mandar
+245,MANDAYAN_ISLAM_PISO,MANDAYAN_ISLAM_PISO,kala1388,6.83,125.17,30,Austronesian > Malayo-Polynesian > Greater Central Philippine > Central Philippine > Mansakan > Western Mansakan > Kagan-Kalagan > Kalagan
+246,MANGGARAI,MANGGARAI,mang1405,-8.67,120.33,35,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > West-Central Flores > Manggaraiic > Manggarai Khusus > Manggarai
+247,MANOBO_KALAMANSIG_COTABATO,MANOBO_KALAMANSIG_COTABATO,cota1241,6.08,124.83,36,Austronesian > Malayo-Polynesian > Greater Central Philippine > Manobo > Central and Southern Manobo > South Manobo > Sarangani-Tasaday-Cotabato > Cotabato Manobo
+248,MANOBO_SARANGANI,MANOBO_SARANGANI,sara1327,5.83,125.42,36,Austronesian > Malayo-Polynesian > Greater Central Philippine > Manobo > Central and Southern Manobo > South Manobo > Sarangani-Tasaday-Cotabato > Sarangani Manobo
+249,MANSAKA,MANSAKA,mans1262,7.0,126.17,36,Austronesian > Malayo-Polynesian > Greater Central Philippine > Central Philippine > Mansakan > Eastern Mansakan > Mansaka
+250,MAPUN,MAPUN,mapu1244,7.0,118.5,34,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Sama-Bajaw > Sulu-Borneo > Borneo Coast Bajaw > Mapun
+251,MATBAT,MATBAT,matb1237,-1.7,130.2,40,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > Maya-Salawati-Matbat > Matbat
+252,MELAYU,MELAYU,stan1306,3.09,101.7,34,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Standard Malay-Indonesian > Standard Malay
+253,MENGGALA_TULANG_BAWANG_LAMPUNG_NYO,MENGGALA_TULANG_BAWANG_LAMPUNG_NYO,lamp1242,-4.67,105.5,34,Austronesian > Malayo-Polynesian > Lampungic > Lampung Nyo
+254,MENTAWAI,MENTAWAI,ment1249,-1.5,99.0,28,Austronesian > Malayo-Polynesian > Sumatran > Mentawai
+255,MEOSWAR,MEOSWAR,meos1237,-2.08,134.33,35,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Biakic > Meoswar
+256,MINANGKABAU,MINANGKABAU,mina1268,-1.0,101.0,33,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Northern Sumatra Malay > Kerinci-Minangkabau > Minangkabauic > Minangkabau
+257,MINOKOK,MINOKOK,mino1243,5.43,116.75,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Dusunic > Kadazan-Sugut-Minokok > Sugut-Minokok Kadazan > Minokok
+258,MO,MO,wakd1237,-1.98,139.0,37,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > Oceanic > Western Oceanic linkage > North New Guinea linkage > Sarmi-Jayapura Bay > Sarmi > Sobeic > Wakde
+259,MODANG,MODANG,moda1244,0.92,115.4,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Kayan-Murik-Modang > Modang-Segai > Modang
+260,MOMA,MOMA,moma1242,-1.33,120.0,40,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Northern Kaili-Wolio > Greater Kaili > Kulawi > Moma
+261,MONGONDOW,MONGONDOW,mong1342,0.67,124.0,34,Austronesian > Malayo-Polynesian > Greater Central Philippine > Gorontalo-Mongondow > Mongondowic > Mongondow
+262,MOR,MOR,morm1235,-3.0,135.8,34,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Mor {Mor Islands}
+263,MORI_ATAS,MORI_ATAS,mori1269,-2.2,121.0,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Western Bungku-Tolaki > Interior Bungku-Tolaki > Mori Atas
+264,MORI_BAWAH_WATU,MORI_BAWAH_WATU,mori1268,-2.08,121.25,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Eastern Bungku-Tolaki > East Coast Bungku-Tolaki > Mori Bawah
+265,MORONENE,MORONENE,moro1287,-5.25,122.0,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Eastern Bungku-Tolaki > Moronene
+266,MORO_MAGINDANAU,MORO_MAGINDANAU,magu1243,6.83,124.5,38,Austronesian > Malayo-Polynesian > Greater Central Philippine > Danaw > Maguindanao
+267,MUALANG,MUALANG,mual1241,0.5,111.0,38,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Ibanic > Iban-Mualang-Seberuang > Mualang
+268,MUKAH_MELANAU,MUKAH_MELANAU,cent2101,2.5,111.5,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Melanau-Kajang > Melanau > Central Melanau
+269,MUNGGUI,MUNGGUI,mung1269,-1.67,135.85,35,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Yapen > Central-Western Yapen > Central Yapen > Munggui
+270,MURIK_BORNEO,MURIK_BORNEO,muri1259,3.75,114.43,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Kayan-Murik-Modang > Kayan-Murik > Murik {Malaysia}
+271,MURUNG_SIANG,MURUNG_SIANG,sian1254,-0.3,114.8,38,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > North West Greater Barito > Siang
+272,MURUT_KALABAKAN,MURUT_KALABAKAN,kala1391,4.53,117.31,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Murutic > Eastern Murutic > Kalabakan
+273,MURUT_KENINGAU,MURUT_KENINGAU,keni1249,5.42,116.19,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Murutic > Northern Murutic > Lowland Murut > Keningau Murut
+274,MURUT_PALUAN,MURUT_PALUAN,palu1253,5.02,116.34,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Murutic > Northern Murutic > Paluan
+275,MURUT_SEMBAKUNG,MURUT_SEMBAKUNG,semb1240,4.22,116.79,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Murutic > Eastern Murutic > Selungai-Sembakung Murut > Sembakung Murut
+276,MURUT_SERUDUNG,MURUT_SERUDUNG,seru1246,4.39,117.27,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Paitanic > Serudung Murut
+277,MURUT_TAHOL,MURUT_TAHOL,taga1273,4.42,116.17,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Murutic > Northern Murutic > Sumambu-Tagal > Tagal Murut
+278,MUSI,MUSI,musi1241,-2.93,103.94,38,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Central Sumatran Malay > Music > Musi
+279,NAPU,NAPU,napu1241,-1.43,120.33,40,Austronesian > Malayo-Polynesian > Greater South Sulawesi > Rampi-Seko-Badaic > Badaic-Limola > Badaic > Napu
+280,NAROM,NAROM,naro1251,4.42,114.0,35,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Berawan-Lower Baram > Lower Baram > Central Lower Baram B > Narom
+281,NASAL,NASAL,nasa1239,-4.86,103.58,36,Austronesian > Malayo-Polynesian > Sumatran > Nasal
+282,NGADHA,NGADHA,ngad1261,-8.83,121.0,35,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > West-Central Flores > Central Flores-Paluqe > Central Flores > Ngada > Ngad'a
+283,NIAS_SOUTHERN,NIAS_SOUTHERN,nias1242,1.0,97.75,39,Austronesian > Malayo-Polynesian > Sumatran > Central Barrier Islands > Nias
+284,NORTH_BABAR,NORTH_BABAR,nort2860,-7.83,129.8,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Babar > Peripheral Babar > North Babaric > North Babar
+285,OGAN,OGAN,cent2053,-3.25,105.0,33,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > South Sumatra Malay > South Barisan Malay
+286,OKOLOD,OKOLOD,okol1241,4.53,115.75,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Murutic > Eastern Murutic > Okolod
+287,ONIN,ONIN,onin1245,-2.75,132.41,39,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Tanimbar-Bomberai > Nuclear Tanimbar-Bomberai > Oninic > Onin
+288,ORANG_SELETAR,ORANG_SELETAR,oran1259,1.45,103.76,32,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Greater Riau-Johoric > Orang Seletar
+289,ORMU,ORMU,ormu1248,-2.42,140.58,36,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > Oceanic > Western Oceanic linkage > North New Guinea linkage > Sarmi-Jayapura Bay > Jayapura Bay > Ormu
+290,PADOE,PADOE,pado1242,-2.33,121.33,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Western Bungku-Tolaki > Interior Bungku-Tolaki > Padoe
+291,PAKU,PAKU,paku1239,-1.83,114.92,38,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Southeast Barito > Maanyan-Paku > Paku
+292,PALUE,PALUE,palu1252,-8.33,121.75,40,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > West-Central Flores > Central Flores-Paluqe > Palu'e
+293,PANASUAN,PANASUAN,pana1303,-2.25,119.58,36,Austronesian > Malayo-Polynesian > Greater South Sulawesi > Rampi-Seko-Badaic > Seko > Panasuanic > Panasuan
+294,PANGUTARAN_SAMA,PANGUTARAN_SAMA,pang1291,6.25,120.58,30,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Sama-Bajaw > Sulu-Borneo > Pangutaran Sama
+295,PAPAR,PAPAR,papa1268,5.57,115.58,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Papar
+296,PAPUMA,PAPUMA,papu1251,-1.72,135.83,36,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Yapen > Central-Western Yapen > Central Yapen > Papuma
+297,PEKAL,PEKAL,peka1242,-3.02,101.69,28,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Northern Sumatra Malay > Kerinci-Minangkabau > Minangkabauic > Pekal
+298,PENAN_EASTERN,PENAN_EASTERN,east2485,4.59,114.58,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Kenyahic > Lowland Kenyah > Western Lowland Kenyah-Penan > Penan > Eastern Penan
+299,PENDAU,PENDAU,pend1242,0.17,120.0,38,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Tominic > Southern Tomini > Pendau
+300,PERAI,PERAI,pera1257,-7.58,126.6,32,Austronesian > Malayo-Polynesian > Timor-Babar > Wetar-Atauro > Wetar-Galolen > Wetar > Perai-Tugun-Aputai > Perai-Aputai > Perai
+301,POM,POM,pomm1237,-1.63,135.67,36,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Yapen > Central-Western Yapen > Central Yapen > Pom
+302,PULO_ANNA,PULO_ANNA,sons1242,5.33,132.3,34,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > Oceanic > Micronesian > Central Micronesian > Western Micronesian > Chuukic-Ponapeic > Trukic > Western Trukic > Sonsorol-Tobi > Sonsorol
+303,PUNAN_APUT,PUNAN_APUT,puna1267,1.38,116.08,36,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Punan > Aput-Busang-Merah-Kohi > Punan Aput
+304,PUNAN_BAH_BIAU,PUNAN_BAH_BIAU,puna1275,2.27,113.15,37,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Punan > Punan Tubu-Bah > Punan Bah-Biau
+305,PUNAN_BATU,PUNAN_BATU,puna1278,2.65,113.93,31,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Punan > Aput-Busang-Merah-Kohi > Punan Batu 1
+306,PUNAN_TUBU,PUNAN_TUBU,puna1266,2.86,116.26,40,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Punan > Punan Tubu-Bah > Punan Tubu
+307,RAHAMBUU,RAHAMBUU,raha1237,-3.67,121.0,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Western Bungku-Tolaki > West Coast Bungku-Tolaki > Rahambuu
+308,RAMPI,RAMPI,ramp1243,-2.08,120.33,39,Austronesian > Malayo-Polynesian > Greater South Sulawesi > Rampi-Seko-Badaic > Rampi
+309,RATAHAN,RATAHAN,rata1244,1.08,124.83,37,Austronesian > Malayo-Polynesian > Sangiric-Minahasan > Sangiric > Southern Sangiric > Ratahan
+310,REJANG,REJANG,reja1240,-3.42,102.5,34,Austronesian > Malayo-Polynesian > Rejang
+311,REJANG_KAYAN,REJANG_KAYAN,reja1241,2.66,114.32,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Kayan-Murik-Modang > Kayan-Murik > Kayanic > Rejang-Makaham Kayan > Rejang Kayan
+312,REMBONG,REMBONG,remb1250,-8.53,120.97,38,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > West-Central Flores > Manggaraiic > Rembong-Wangka
+313,REMUN,REMUN,remu1237,1.09,110.67,28,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Ibanic > Iban-Mualang-Seberuang > Iban-Seberuang > Northern Iban > Remun
+314,RIBUN,RIBUN,ribu1241,0.32,110.2,38,Austronesian > Malayo-Polynesian > Land Dayak > Bidayuh-Southern Land Dayak > Southern Land Dayak > Ribun
+315,RIKOU,RIKOU,ring1244,-10.55,123.31,39,Austronesian > Malayo-Polynesian > Timor-Babar > Rote-Meto > Nuclear Rote > Central East Rote > Ringgou
+316,ROMA,ROMA,roma1332,-7.58,127.4,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Luangic-Kisaric > Kisaric > Roma
+317,RON,RON,roon1237,-2.39,134.56,30,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Biakic > Biak-Roon > Roon
+318,RONGGA,RONGGA,rong1269,-8.84,120.7,39,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > West-Central Flores > Central Flores-Paluqe > Central Flores > Ngada > Rongga
+319,RUNGUS,RUNGUS,rung1259,6.83,116.74,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Dusunic > Rungus-Mangkaak-Labuk > Rungus
+320,SAABAN,SAABAN,saba1265,3.67,115.67,36,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Dayic > Sa'ban
+321,SADAN,SADAN,tora1261,-3.0,119.75,36,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Northern South Sulawesi > Toraja-Duri > Torajic > Toraja-Sa'dan
+322,SAJAU_BASAP,SAJAU_BASAP,saja1241,2.43,117.4,30,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Punan > Punan Tubu-Bah > Sajau-Latti
+323,SALAKO_BADAMEA,SALAKO_BADAMEA,kend1254,0.92,109.42,39,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Western Malayic Dayak > Kendayan-Belangin
+324,SALAWATI,SALAWATI,made1253,-1.05,130.83,31,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > Maya-Salawati-Matbat > Maya-Salawati > Salawati-Batta > Salawati
+325,SALUAN,SALUAN,salu1253,-2.74,121.3,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Saluan-Banggai > Western Saluan-Banggai > Saluanic > Batui-Saluan > Saluan
+326,SAMAL,SAMAL,cent2092,5.42,120.67,36,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Sama-Bajaw > Sulu-Borneo > Inner Sulu Sama > Central Sama
+327,SAMIHIM,SAMIHIM,maan1238,-2.08,115.08,37,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Southeast Barito > Maanyan-Paku > Ma'anyan
+328,SANGGAU,SANGGAU,sang1339,-0.13,110.4,38,Austronesian > Malayo-Polynesian > Land Dayak > Bidayuh-Southern Land Dayak > Southern Land Dayak > Sanggau
+329,SANGIL_SARANGANI_ISLANDS,SANGIL_SARANGANI_ISLANDS,sang1337,5.42,125.33,36,Austronesian > Malayo-Polynesian > Sangiric-Minahasan > Sangiric > Northern Sangiric > Sangil-Sangir > Sangil
+330,SANGIR,SANGIR,sang1336,3.5,125.5,36,Austronesian > Malayo-Polynesian > Sangiric-Minahasan > Sangiric > Northern Sangiric > Sangil-Sangir > Sangir
+331,SAPARUA_OUW,SAPARUA_OUW,sapa1251,-3.5,127.92,37,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Ambon-West Seram > Nuclear Ambon-West Seram > Piru Bay > East Piru Bay > Solehua > Seram Straits > Uliase > Hatuhaha > Saparuan > Saparua-Latu > Saparua
+332,SAPOLEWA_SOOW_KWELE_ULUI_SERAM,SAPOLEWA_SOOW_KWELE_ULUI_SERAM,alun1238,-3.0,128.33,38,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Ambon-West Seram > Northwest Seram > Ulat Inai > Alune
+333,SARUDU,SARUDU,saru1242,-1.67,119.33,39,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Northern Kaili-Wolio > Uma-Sarudu > Sarudu
+334,SASAK,SASAK,sasa1249,-8.67,116.5,34,Austronesian > Malayo-Polynesian > Bali-Sasak-Sumbawa > Sasak-Sumbawa > Sasak
+335,SAVU,SAVU,sabu1255,-11.5,121.9,34,Austronesian > Malayo-Polynesian > Bima-Lembata > Sumba-Hawu > Hawu-Dhao > Hawu
+336,SAWAI_UnnamedInSource,SAWAI_UnnamedInSource,sawa1247,0.5,128.0,36,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > South Halmahera > Gebeic > Central-Eastern South Halmahera > Gamrange > Sawai
+337,SEBERUANG,SEBERUANG,sebe1242,-0.02,111.21,38,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Ibanic > Iban-Mualang-Seberuang > Iban-Seberuang > Seberuang
+338,SEBOP_KENYAH,SEBOP_KENYAH,sebo1238,3.45,114.1,35,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Kenyahic > Lowland Kenyah > Western Lowland Kenyah-Penan > Penan > Western Penan-Sebop > Sebop
+339,SEBUYAU,SEBUYAU,sebu1243,1.42,110.5,33,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Ibanic > Iban-Mualang-Seberuang > Iban-Seberuang > Northern Iban > Iban > Sebuyau
+340,SEDOA,SEDOA,sedo1237,-1.33,120.42,40,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Northern Kaili-Wolio > Greater Kaili > Sedoa
+341,SEGAI,SEGAI,sega1243,1.92,116.6,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Kayan-Murik-Modang > Modang-Segai > Segai
+342,SEKAK,SEKAK,lonc1237,-0.02,103.54,39,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Northern Sumatra Malay > Bangka-Belitung Malay > Loncong
+343,SEKAPAN,SEKAPAN,seka1248,2.47,113.56,37,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Melanau-Kajang > Kajang > Sekapan
+344,SEKAR,SEKAR,seka1247,-2.68,132.37,34,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Tanimbar-Bomberai > Nuclear Tanimbar-Bomberai > Oninic > Sekar
+345,SEKOLA_LONTHOIR_BANDA,SEKOLA_LONTHOIR_BANDA,band1353,-4.54,129.87,36,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Vehicular Malay > Eastern Indonesia Trade Malay > Ambonic Malay > Banda Malay
+346,SELARU,SELARU,sela1259,-8.2,131.0,32,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > South Tanimbar > Selaru
+347,SELAYAR,SELAYAR,sela1260,-6.0,120.5,37,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Makassaric > Selayar
+348,SEPA_INDONESIA,SEPA_INDONESIA,sepa1242,-3.33,129.17,38,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Ambon-West Seram > Nuclear Ambon-West Seram > Piru Bay > East Piru Bay > Eastern Littoral Piru Bay > Sepa {Indonesia}
+349,SERILI,SERILI,seri1255,-8.17,129.9,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Babar > South Babar > Nuclear South Babar > Babar-Northeast Marsela > East Babar-North Marsela > Serili
+350,SERUI_LAUT,SERUI_LAUT,seru1244,-1.9,136.23,37,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Yapen > Central-Western Yapen > Central Yapen > Serui-Busami > Serui-Laut
+351,SIBUTU_SOUTHERN_SAMA,SIBUTU_SOUTHERN_SAMA,sout2918,4.5,118.5,31,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Sama-Bajaw > Sulu-Borneo > Inner Sulu Sama > Southern Sama
+352,SICHULE,SICHULE,siku1242,2.67,96.0,30,Austronesian > Malayo-Polynesian > Sumatran > Central Barrier Islands > Sikule
+353,SIHAN_BORNEO,SIHAN_BORNEO,sian1255,2.66,113.84,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Punan > Aput-Busang-Merah-Kohi > Sihan
+354,SIKA,SIKA,sika1262,-8.7,122.25,33,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > Flores-Lembata > Sika
+355,SIMALUR,SIMALUR,sime1241,2.5,96.25,40,Austronesian > Malayo-Polynesian > Sumatran > Simeulue
+356,SINDUE_TAWAILI,SINDUE_TAWAILI,ledo1238,-1.17,120.0,40,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Northern Kaili-Wolio > Greater Kaili > Common Kaili > Ledo Kaili
+357,SOA,SOA,cent2074,-8.7,121.25,34,Austronesian > Malayo-Polynesian > Bima-Lembata > Flores > West-Central Flores > Central Flores-Paluqe > Central Flores > Ngada > Ngad'a > Central Ngada
+358,SOBEI,SOBEI,sobe1238,-1.92,138.8,34,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > Oceanic > Western Oceanic linkage > North New Guinea linkage > Sarmi-Jayapura Bay > Sarmi > Sobeic > Sobei-Liki > Sobei
+359,SOBOYO,SOBOYO,tali1262,-1.62,124.55,34,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Saluan-Banggai > Taliaboic > Taliabu
+360,SOUTHEAST_BABAR,SOUTHEAST_BABAR,sout2883,-8.0,129.8,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Babar > South Babar > Nuclear South Babar > Babar-Northeast Marsela > East Babar-North Marsela > Southeast Babar
+361,SOU_UPAA,SOU_UPAA,manu1258,-3.11,129.42,36,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Patakai-Manusela > Manusela-Huaulu > Manusela
+362,SULA,SULA,sula1248,-2.3,125.96,31,Austronesian > Malayo-Polynesian > West Central Maluku > Sula-Buru > Sula
+363,SUMBAWA,SUMBAWA,sumb1241,-8.58,117.5,33,Austronesian > Malayo-Polynesian > Bali-Sasak-Sumbawa > Sasak-Sumbawa > Sumbawa
+364,SUNDANESE,SUNDANESE,sund1252,-7.0,107.0,36,Austronesian > Malayo-Polynesian > Sundanese
+365,SUWAWA,SUWAWA,suwa1241,0.49,123.36,38,Austronesian > Malayo-Polynesian > Greater Central Philippine > Gorontalo-Mongondow > Gorontalic > Suwawa
+366,TADO,TADO,lind1248,-1.35,120.06,34,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Northern Kaili-Wolio > Greater Kaili > Kulawi > Tado-Lindu
+367,TAGABAWA,TAGABAWA,taga1272,7.0,125.08,29,Austronesian > Malayo-Polynesian > Greater Central Philippine > Manobo > Central and Southern Manobo > South Manobo > Tagabawa
+368,TAGABILI,TAGABILI,tbol1240,6.17,124.5,36,Austronesian > Malayo-Polynesian > Bilic > Tboli-Blaan > Tboli
+369,TAJE_PETAPA,TAJE_PETAPA,taje1237,-0.58,120.0,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Tominic > Southern Tomini > Taje
+370,TAJIO,TAJIO,taji1246,-0.17,120.0,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Tominic > Southern Tomini > Tajio
+371,TALAUD,TALAUD,tala1285,4.25,126.75,30,Austronesian > Malayo-Polynesian > Sangiric-Minahasan > Sangiric > Northern Sangiric > Talaud
+372,TALOKI,TALOKI,talo1252,-4.67,122.83,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Eastern Bungku-Tolaki > East Coast Bungku-Tolaki > Taloki
+373,TALUR,TALUR,galo1243,-8.0,126.3,33,Austronesian > Malayo-Polynesian > Timor-Babar > Wetar-Atauro > Wetar-Galolen > Galoli-Talur
+374,TALUTI_LAIMU,TALUTI_LAIMU,telu1263,-3.42,129.42,39,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Ambon-West Seram > Nuclear Ambon-West Seram > Piru Bay > East Piru Bay > Eastern Littoral Piru Bay > Teluti
+375,TAMAN,TAMAN,tama1335,1.0,112.97,36,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Tamanic-Bugis > Tamanic > Taman {Indonesia}
+376,TANJONG,TANJONG,kano1244,1.95,112.23,36,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Melanau-Kajang > Melanau > Sibu-Kanowit-Tanjong > Kanowit-Tanjong Melanau
+377,TARANGAN_BARAT_FERUNI,TARANGAN_BARAT_FERUNI,west2538,-6.5,134.17,34,Austronesian > Malayo-Polynesian > Aru > Nuclear Aru > South Aru > Tarangan > West Tarangan
+378,TARINDING,TARINDING,kalu1247,-2.42,119.33,30,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Northern South Sulawesi > Toraja-Duri > Torajic > Kalumpangic > Kalumpang
+379,TARPIA,TARPIA,tarp1240,-2.33,140.0,34,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > Oceanic > Western Oceanic linkage > North New Guinea linkage > Sarmi-Jayapura Bay > Sarmi > Kaptiau-Tarpia > Tarpia
+380,TATANA_2,TATANA_2,tata1257,5.5,115.5,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Tatana
+381,TAUSUG,TAUSUG,taus1251,6.0,121.0,36,Austronesian > Malayo-Polynesian > Greater Central Philippine > Central Philippine > Bisayan > South Bisayan > Butuan-Tausug > Tausug
+382,TAWOYAN,TAWOYAN,tawo1243,-1.25,115.33,38,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > North East Greater Barito > Tawoyan
+383,TELA_MASBUAR,TELA_MASBUAR,tela1241,-8.0,129.7,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Babar > South Babar > Nuclear South Babar > Babar-Northeast Marsela > Southwest Babar > Tela-Masbuar
+384,TEMUAN,TEMUAN,temu1239,3.0,101.8,35,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Greater Riau-Johoric > Temuan
+385,TENGGER_NGADAS,TENGGER_NGADAS,teng1272,-7.92,112.5,38,Austronesian > Malayo-Polynesian > Javanesic > Modern Javanese > Tengger
+386,TERMANU,TERMANU,term1237,-10.67,123.3,34,Austronesian > Malayo-Polynesian > Timor-Babar > Rote-Meto > Nuclear Rote > Central East Rote > Termanu
+387,TERNATE_PASAR,TERNATE_PASAR,nort2828,-1.0,128.33,32,Austronesian > Malayo-Polynesian > Malayo-Chamic > Malayic > Nuclear Malayic > Vehicular Malay > Eastern Indonesia Trade Malay > Manadoic Malay > North Moluccan Malay
+388,TETUN,TETUN,tetu1245,-9.0,126.0,29,Austronesian > Malayo-Polynesian > Timor-Babar > Eastern Timor > Tetunic > Tetum
+389,TETUN_DILI,TETUN_DILI,tetu1246,-8.58,125.7,34,Austronesian > Malayo-Polynesian > Timor-Babar > Eastern Timor > Tetunic > Tetun Dili
+390,TIDONG,TIDONG,sout3241,4.0,117.75,30,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Murutic > Northern Murutic > Sumambu-Tagal > Tidung-Bulusu > Tidung > Southern Tidung
+391,TIDUNG_NORTHERN,TIDUNG_NORTHERN,nort3262,5.86,117.54,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Murutic > Northern Murutic > Sumambu-Tagal > Tidung-Bulusu > Tidung > Northern Tidung
+392,TIMUGON_MURUT,TIMUGON_MURUT,timu1262,5.0,116.1,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Murutic > Murutic > Northern Murutic > Lowland Murut > Timugon Murut
+393,TIRURAY,TIRURAY,tiru1241,6.75,124.17,39,Austronesian > Malayo-Polynesian > Bilic > Tiruray
+394,TOALA,TOALA,taee1237,-3.0,120.33,38,Austronesian > Malayo-Polynesian > Greater South Sulawesi > South Sulawesi > Northern South Sulawesi > Toraja-Duri > Torajic > Tae'
+395,TOBATI,TOBATI,toba1266,-2.58,140.67,35,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > Oceanic > Western Oceanic linkage > North New Guinea linkage > Sarmi-Jayapura Bay > Jayapura Bay > Eastern Jayapura Bay > Tobati
+396,TOBA_BATAK,TOBA_BATAK,bata1289,2.5,99.0,33,Austronesian > Malayo-Polynesian > Sumatran > Batakic > Central-Southern Batak > Southern Batak > Batak Toba
+397,TOBIAN,TOBIAN,tobi1238,3.0,131.17,38,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > Oceanic > Micronesian > Central Micronesian > Western Micronesian > Chuukic-Ponapeic > Trukic > Western Trukic > Sonsorol-Tobi > Tobian
+398,TOLAKI_ASERA,TOLAKI_ASERA,tola1247,-4.0,122.0,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Western Bungku-Tolaki > West Coast Bungku-Tolaki > Tolaki
+399,TOMADINO,TOMADINO,toma1248,-2.67,122.0,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Western Bungku-Tolaki > Interior Bungku-Tolaki > Tomadino
+400,TOMBONUO,TOMBONUO,tomb1244,6.28,117.32,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Sabahan > Southwest Sabahan > Greater Dusunic > Paitanic > Tombonuo
+401,TOMBULU,TOMBULU,tomb1243,1.42,124.75,33,Austronesian > Malayo-Polynesian > Sangiric-Minahasan > Minahasan > North Minahasan > Northeast Minahasan > Tombulu
+402,TOMINI,TOMINI,tomi1243,0.58,120.83,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Tominic > Northern Tomini > Tomini
+403,TONDANO,TONDANO,tond1251,1.25,125.0,31,Austronesian > Malayo-Polynesian > Sangiric-Minahasan > Minahasan > North Minahasan > Northeast Minahasan > Tondano
+404,TONSAWANG,TONSAWANG,tons1239,1.0,124.58,28,Austronesian > Malayo-Polynesian > Sangiric-Minahasan > Minahasan > Tonsawang
+405,TONSEA,TONSEA,tons1240,1.5,125.08,32,Austronesian > Malayo-Polynesian > Sangiric-Minahasan > Minahasan > North Minahasan > Northeast Minahasan > Tonsea
+406,TONTEMBOAN,TONTEMBOAN,tont1239,1.08,124.5,32,Austronesian > Malayo-Polynesian > Sangiric-Minahasan > Minahasan > North Minahasan > Tontemboan
+407,TOPOIYO,TOPOIYO,topo1243,-2.08,119.33,38,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Northern Kaili-Wolio > Topoiyo
+408,TOTOLI,TOTOLI,toto1304,1.17,120.83,40,Austronesian > Malayo-Polynesian > Tolitoli > Totoli
+409,TRING,TRING,trin1273,4.0,114.6,35,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Dayic > Tring
+410,TUGUN,TUGUN,tugu1245,-7.72,126.8,31,Austronesian > Malayo-Polynesian > Timor-Babar > Wetar-Atauro > Wetar-Galolen > Wetar > Perai-Tugun-Aputai > Tugun
+411,TUKANG_BESI_NORTHERN,TUKANG_BESI_NORTHERN,tuka1248,-5.5,123.5,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Tukangbesi-Bonerate > Tukang Besi > Tukang Besi North
+412,TUKANG_BESI_SOUTHERN,TUKANG_BESI_SOUTHERN,tuka1249,-5.75,123.75,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Muna-Buton > Tukangbesi-Bonerate > Tukang Besi > Tukang Besi South
+413,TUKUDEDE,TUKUDEDE,tuku1254,-8.67,125.33,36,Austronesian > Malayo-Polynesian > Central Timor > Nuclear Central Timor > Kemak-Tukudede > Tukudede
+414,TULEHU,TULEHU,tule1244,-3.5,128.3,33,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Ambon-West Seram > Nuclear Ambon-West Seram > Piru Bay > East Piru Bay > Solehua > Seram Straits > Ambonic > Northeast Ambon > Tulehu
+415,TUNJUNG,TUNJUNG,tunj1244,-1.0,115.83,35,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Barito-Mahakam > Tunjung
+416,TUTONG_2,TUTONG_2,tuto1241,4.8,114.6,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Berawan-Lower Baram > Lower Baram > Central Lower Baram A > Tutong
+417,UAB_METO,UAB_METO,uabm1237,-9.4,124.3,38,Austronesian > Malayo-Polynesian > Timor-Babar > Rote-Meto > West Rote > Dengka-Meto > Meto > Central Meto > Uab Meto
+418,UJIR,UJIR,ujir1237,-5.58,134.3,34,Austronesian > Malayo-Polynesian > Aru > Ujir
+419,UKIT,UKIT,ukit1237,1.56,114.57,38,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > Central Sarawak > Punan-Muller-Schwaner > Punan > Bukat-Ukit-Beketan-Lugat-Lisum > Ukit
+420,UMA,UMA,umaa1242,-1.83,120.0,39,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Northern Kaili-Wolio > Uma-Sarudu > Uma
+421,UMA_LUNG,UMA_LUNG,umal1238,3.25,116.5,35,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Kenyahic > Highland Kenyah > Upper Pujungan > Uma' Lung
+422,URUANGNIRIN,URUANGNIRIN,urua1244,-3.5,132.75,36,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Tanimbar-Bomberai > Nuclear Tanimbar-Bomberai > Oninic > Uruangnirin
+423,WABO,WABO,wabo1240,-1.82,136.76,35,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Yapen > Eastern Yapen > Wabo
+424,WANDAMEN,WANDAMEN,wand1267,-2.67,134.0,34,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Yapen > Central-Western Yapen > Ansus-Ambai > Wandamen
+425,WAREMBORI,WAREMBORI,ware1253,-1.67,137.58,37,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Lower Mamberamo > Warembori
+426,WAROPEN,WAROPEN,waro1242,-2.33,136.58,34,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Waropen
+427,WARU,WARU,waru1266,-3.08,121.83,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Western Bungku-Tolaki > West Coast Bungku-Tolaki > Waru
+428,WARU_SERAM,WARU_SERAM,gese1240,-3.39,130.64,35,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Seran Laut > Nuclear Seran Laut > Geser-Gorom-Bati > Geser-Gorom
+429,WATUBELA,WATUBELA,watu1247,-4.5,131.6,32,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Seran Laut > Nuclear Seran Laut > Watubela
+430,WAUYAI,WAUYAI,wauy1237,-0.47,130.53,38,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Raja Ampat-South Halmahera > Maya-Salawati-Matbat > Maya-Salawati > Raja Ampat Maya > Waigeo Maya > Wauyai
+431,WAWONII,WAWONII,wawo1239,-4.08,123.17,40,Austronesian > Malayo-Polynesian > Celebic > Greater Eastern Celebic > Eastern Celebic > Southeastern Celebic > Bungku-Tolaki > Eastern Bungku-Tolaki > East Coast Bungku-Tolaki > Wawonii
+432,WEJEWA,WEJEWA,weje1237,-9.58,119.33,34,Austronesian > Malayo-Polynesian > Bima-Lembata > Sumba-Hawu > Sumba > Wewewa-Laboya > Wewewa
+433,WELAUN,WELAUN,wela1235,-9.09,125.23,36,Austronesian > Malayo-Polynesian > Central Timor > Welaun
+434,WESTERN_PENAN,WESTERN_PENAN,west2563,2.5,114.2,34,Austronesian > Malayo-Polynesian > North Borneo Malayo-Polynesian > North Sarawakan > Kenyahic > Lowland Kenyah > Western Lowland Kenyah-Penan > Penan > Western Penan-Sebop > Western Penan
+435,WEST_DAMAR,WEST_DAMAR,west2548,-7.17,128.6,33,Austronesian > Malayo-Polynesian > Timor-Babar > Southwest Maluku > Babar > Peripheral Babar > West Damar
+436,WOI,WOI,woii1237,-1.67,135.5,35,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Yapen > Central-Western Yapen > Ansus-Ambai > Woi
+437,WOLIO,WOLIO,woli1241,-5.5,122.75,33,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Southern Kaili-Wolio > Island Kaili-Wolio > Wolio-Kamaru > Wolio
+438,WOTU,WOTU,wotu1240,-2.67,120.92,39,Austronesian > Malayo-Polynesian > Celebic > Kaili-Wolio > Southern Kaili-Wolio > Wotu
+439,YAKAN,YAKAN,yaka1277,6.5,122.0,33,Austronesian > Malayo-Polynesian > Basap-Greater Barito > Greater Barito linkage > Sama-Bajaw > Yakan
+440,YALAHATAN,YALAHATAN,yala1266,-3.36,129.31,37,Austronesian > Malayo-Polynesian > Nunusaku > Nuclear Nunusaku > Yalahatan-Haruru-Awaiya
+441,YAMDENA,YAMDENA,yamd1240,-7.5,131.5,32,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Tanimbar-Bomberai > Yamdena
+442,YARIK,YARIK,bedo1237,-2.75,132.58,37,Austronesian > Malayo-Polynesian > Seram-Tanimbar-Bomberai > Seran Laut > Nuta > Mbaruan
+443,YAUR,YAUR,yaur1239,-3.17,134.83,36,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Southwest Cenderawasih Bay > Yaur-Yerisiam > Yaur
+444,YERETUAR,YERETUAR,yere1243,-3.08,134.67,37,Austronesian > Malayo-Polynesian > Eastern Malayo-Polynesian > South Halmahera-West New Guinea > Cenderawasih Bay > Southwest Cenderawasih Bay > Yeretuar

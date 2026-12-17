@@ -1,0 +1,18 @@
+{
+  "variant": "main",
+  "model": "Lexical",
+  "seed": 0,
+  "phase": "train",
+  "seconds": 0.04292189999250695,
+  "rss_bytes": 169639936,
+  "selected": null,
+  "variance": 0.7189636112854596,
+  "mean_cosine": 0.2794171013017352,
+  "neighbor_cosine": 0.5396309024561724,
+  "degree_local_rho": 0.11402225128323486,
+  "effective_rank": 445,
+  "auc": 0.9144947416552355,
+  "ap": 0.9201368807702236,
+  "n_positive": 243,
+  "n_negative": 243
+}
