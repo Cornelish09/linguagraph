@@ -6,11 +6,18 @@ const earth = `
 varying vec2 point;
 uniform sampler2D terrain;
 uniform vec2 center,scale,angles;
-uniform float alpha,tilt,loaded,detail;
+uniform float alpha,tilt,loaded,detail,reading;
 float grit(vec2 x){return fract(52.982*fract(dot(x,vec2(.06711056,.00583715))));}
 vec3 backdrop(vec2 xy) {
   vec2 v=xy-vec2(.02,.07);
   float light=exp(-2.45*dot(v,v));
+  if(reading>.5){
+    vec2 g=xy*vec2(7.,5.)*(1.-.12*dot(xy,xy));
+    vec2 d=abs(fract(g+.5)-.5)/max(fwidth(g),vec2(.0001));
+    float grid=1.-smoothstep(.0,1.,min(d.x,d.y));
+    return vec3(.009,.022,.055)+vec3(.025,.075,.188)*light+
+      grid*vec3(.012,.03,.055)+(grit(gl_FragCoord.xy)-.5)*.019;
+  }
   vec3 col=vec3(.007,.018,.043)+vec3(.024,.084,.18)*light;
   // Perspective grid below the graph. Keep the whole framebuffer opaque.
   float depth=max(.22,1.-xy.y*1.45);
@@ -59,6 +66,20 @@ varying float extent;
 uniform float ratio;
 void main(){gl_Position=vec4(position.xy,0.,1.);gl_PointSize=abs(position.z)*ratio;extent=position.z;v=ink;}
 `;
+const pearl = `
+varying vec4 v;
+void main(){
+ vec2 p=(gl_PointCoord*2.-1.)*2.55;
+ float r=length(p);
+ if(r>2.55) discard;
+ float z=sqrt(max(0.,1.-dot(p,p)));
+ float highlight=pow(max(0.,dot(vec3(p,z),normalize(vec3(-.32,-.65,.78)))),10.);
+ float rim=pow(1.-z,1.6);
+ vec3 c=v.rgb*(.84+.16*z-.16*p.y)+vec3(.6,.65,.55)*highlight+vec3(.52,.48,.32)*rim;
+ float halo=.55*exp(-max(0.,r-1.)*2.6);
+ float mask=1.-smoothstep(.96,1.02,r);
+ gl_FragColor=vec4(mix(v.rgb,c,mask),v.a*mix(halo,1.,mask));
+}`;
 const dot = `
 varying vec4 v;
 varying float extent;
@@ -192,6 +213,7 @@ export function renderer(canvas, level, wake, lost) {
     angles: { value: new T.Vector2() },
     tilt: { value: 0 },
     alpha: { value: 1 },
+    reading: { value: 0 },
     terrain: { value: null },
     loaded: { value: 0 },
     detail: { value: level === "Low" ? 0 : 1 },
@@ -223,14 +245,16 @@ export function renderer(canvas, level, wake, lost) {
   let w, h, dpr;
   const edges = batch(scene, T.LineSegments, line, 1, "add"),
     markers = batch(scene, T.Points, marker, 2, "alpha"),
-    nodes = batch(scene, T.Points, dot, 3, "add");
+    nodes = batch(scene, T.Points, dot, 3, "add"),
+    pearls = batch(scene, T.Points, pearl, 4, "alpha");
   const drawLine = (x, y, X, Y, c, a) => {
     edges.add((x * 2) / w - 1, 1 - (y * 2) / h, 1, c, a);
     edges.add((X * 2) / w - 1, 1 - (Y * 2) / h, 1, c, a);
   };
   return {
     steps,
-    begin(W, H, g, total, n) {
+    begin(W, H, g, total, n, reading) {
+      u.reading.value = reading;
       if (w !== W || h !== H) {
         w = W;
         h = H;
@@ -262,6 +286,7 @@ export function renderer(canvas, level, wake, lost) {
       u.angles.value.set(g.lon, g.lat);
       u.tilt.value = g.tilt;
       u.alpha.value = g.a;
+      pearls.begin(reading ? n : 1, dpr);
       markers.begin(n * 2, dpr);
       nodes.begin(n * 3 + total * 3 + 256, dpr);
       edges.begin(total * Math.max(steps, 9) * 2 + 4096, dpr);
@@ -270,7 +295,7 @@ export function renderer(canvas, level, wake, lost) {
       nodes.add((x * 2) / w - 1, 1 - (y * 2) / h, Math.abs(s), c, a);
     },
     sphere(x, y, s, c, a) {
-      nodes.add((x * 2) / w - 1, 1 - (y * 2) / h, -Math.abs(s), c, a);
+      (u.reading.value ? pearls : nodes).add((x * 2) / w - 1, 1 - (y * 2) / h, -Math.abs(s), c, a);
     },
     marker(x, y, s, c, a) {
       markers.add((x * 2) / w - 1, 1 - (y * 2) / h, s, c, a);
@@ -296,6 +321,7 @@ export function renderer(canvas, level, wake, lost) {
     end() {
       markers.end();
       nodes.end();
+      pearls.end();
       edges.end();
       renderer.render(scene, camera);
     },
@@ -321,12 +347,17 @@ function flat(canvas, wake) {
   img.src = "./terrain-4096.webp";
   return {
     steps: 4,
-    begin(w, h, g) {
+    begin(w, h, g, total, n, reading) {
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
       }
       ctx.clearRect(0, 0, w, h);
+      if (reading) {
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#050d1f";
+        ctx.fillRect(0, 0, w, h);
+      }
       if (g.a > 0.001 && img.naturalWidth) {
         ctx.globalAlpha = g.a;
         ctx.filter = "brightness(.8) sepia(1) hue-rotate(175deg) saturate(5)";
@@ -363,7 +394,7 @@ function flat(canvas, wake) {
       );
       grad.addColorStop(0, "#d8f0ff");
       grad.addColorStop(0.55, rgb(c));
-      grad.addColorStop(1, "#09348a");
+      grad.addColorStop(1, c[1] > .7 ? rgb(c) : "#09348a");
       ctx.globalAlpha = Math.min(1, a);
       ctx.fillStyle = grad;
       ctx.beginPath();

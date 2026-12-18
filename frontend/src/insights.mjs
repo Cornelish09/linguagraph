@@ -131,7 +131,7 @@ export function overviewInsight(core, metrics, guided = true) {
       "Seluruh model dilatih tanpa label rumpun bahasa. Metadata Glottolog hanya dipakai untuk memilih sampel kawasan dan evaluasi eksternal setelah prediksi dibekukan.",
     limitation:
       "Hasil menunjukkan pola kemiripan kosakata, bukan pembuktian silsilah, migrasi, atau kontak historis antarbahasa.",
-    action: { label: "Cari bahasa yang kamu kenal", href: "languages" },
+    action: { label: "Cari bahasa yang Anda kenal", href: "languages" },
     source: `${m.experiment_id} · skema v${m.schema_version}`,
   };
 }
@@ -149,7 +149,7 @@ export function languageInsight(core, rows, i, model, seed, guided = true) {
 
   return {
     takeaway: guided
-      ? `${name} tercatat memiliki ${n.coverage} dari ${m.counts.concepts} kosakata dasar dan terhubung dengan ${nbrs.length} tetangga di graf riset${nearest ? `, dengan tetangga graf terdekat ${clean(nearest.id)}` : ""}.`
+      ? `Daftar ${name} mencakup ${n.coverage} dari ${m.counts.concepts} arti. Ada ${nbrs.length} ragam yang terhubung langsung${nearest ? `, termasuk ${clean(nearest.id)}` : ""}.`
       : `${name} (${n.gc}) memiliki cakupan ${n.coverage}/${m.counts.concepts} (${fmt(covPct, 1)}%), derajat graf ${nbrs.length}, klaster #${p.cluster} pada ${model} seed ${seed}${p.lof_rank ? `, dan peringkat LOF ${p.lof_rank}/${nodes.length}` : ""}.`,
     evidence: [
       `Lokasi tercatat di ASJP: ${n.lat}°, ${n.lon}° (titik representatif, bukan batas wilayah penutur).`,
@@ -270,7 +270,7 @@ export function atlasInsight(
 
   return {
     takeaway: guided
-      ? `${name} tercatat pada koordinat ${n.lat}°, ${n.lon}°.${paint ? ` Warna titiknya menandai Kelompok #${rows[i].cluster} menurut ${model}.` : ""}${only ? ` Peta sedang menyaring ${m.top} kandidat LOF teratas.` : ""}`
+      ? `Titik ${name} dicatat di lintang ${n.lat}° dan bujur ${n.lon}°. Angka ini menunjukkan letak contoh di peta.${paint ? ` Warna titiknya menandai Kelompok #${rows[i].cluster} menurut ${model}.` : ""}${only ? ` Peta sedang menyaring ${m.top} kandidat LOF teratas.` : ""}`
       : `${name} (${n.gc}) · ${n.lat}°, ${n.lon}° · ${fmt(shownCount, 0)}/${nodes.length} varietas tampil · klaster #${rows[i].cluster} (${model} seed ${seed}).`,
     evidence: [
       `Garis lengkung dari ${name} memperlihatkan ${nbrs.length} tetangga graf leksikal${nearest ? ` (terdekat: ${clean(nearest.id)}, LDND ${fmt(nbrs[0].distance, 4)})` : ""}.`,
@@ -454,7 +454,7 @@ export function knnInsight(core, alt, k, mode, i, guided = true) {
   return {
     takeaway: guided
       ? isBaseline
-        ? `Ini adalah konfigurasi graf riset utama (${base.mode} k = ${base.k}): menghasilkan ${fmt(alt.edges.length, 0)} hubungan utuh dalam 1 komponen tanpa bahasa yang terisolasi.`
+        ? `Saat tiap ragam memilih ${base.k} tetangga, ada ${fmt(alt.edges.length, 0)} garis. Kita bisa berpindah dari titik mana pun ke semua titik lain dengan mengikuti garis.`
         : `Pada aturan ${mode === "union" ? "Union" : "Mutual"} k = ${k}, graf memiliki ${fmt(alt.edges.length, 0)} hubungan (${deltaStr}).${fragmentNote}`
       : `${mode} k=${k}: ${fmt(alt.edges.length, 0)} edge (${edgeDelta >= 0 ? "+" : ""}${edgeDelta} vs union k=${base.k}), densitas ${fmt(density, 4)}, ${alt.components} komponen, ${alt.isolates} isolat, derajat ${name} = ${alt.degree[i]}.`,
     evidence: [
@@ -551,7 +551,7 @@ export function gnnInsight(
   if (!lab) {
     return {
       takeaway: guided
-        ? `Pada mode riset aktual, GraphSAGE seed ${seed} merangkum ${name} bersama ${deg} tetangganya menjadi vektor ${act.length} angka setelah berhenti di epoch ${neural.history.train.selected}.`
+        ? `GraphSAGE menggabungkan catatan ${name} dengan ringkasan dari ${deg} tetangga. Hasilnya berupa ${act.length} angka yang menggambarkan pola ${name}. Nomor ulangan ${seed} menandai salah satu percobaan.`
         : `GraphSAGE Mean (seed ${seed}, 1 lapis, ${x[i].length} → ${act.length}D): epoch validasi terpilih ${neural.history.train.selected}, norma L2 unit, dilatih dengan BCE tanpa label Glottolog.`,
       evidence: [
         `Riwayat latih memilih epoch ${neural.history.train.selected} dari ${neural.history.train.history.length} epoch berdasarkan loss validasi.`,
@@ -637,9 +637,9 @@ export function embeddingInsight(
           .map((v, idx) => `PC${idx + 1} ${fmt(v * 100, 1)}%`)
           .join(", ")}). ${name} berada di klaster #${clusterId} (${sameClusterCount} anggota).`,
     evidence: [
-      `${name} termasuk Kelompok #${clusterId} bersama ${sameClusterCount - 1} varietas lain pada run ini.`,
+      `${name} termasuk Kelompok #${clusterId} bersama ${sameClusterCount - 1} varietas lain pada percobaan ini.`,
       `Garis yang tampak dari ${name} adalah tetangga graf riset (kNN), bukan tetangga jarak terdekat di layar PCA.`,
-      "Saat kamu mengganti model, bentuk sebaran berubah karena setiap metode mempelajari representasi berbeda.",
+      "Saat Anda mengganti model, bentuk sebaran berubah karena setiap metode mempelajari representasi berbeda.",
     ],
     context:
       "Klaster dihitung dari vektor embedding berdimensi penuh sebelum diproyeksikan ke 2D/3D.",
@@ -695,7 +695,7 @@ export function clusterInsight(
 
   return {
     takeaway: guided
-      ? `${name} masuk Kelompok #${clusterId} bersama ${members.length - 1} bahasa lain (dari total ${totalClusters} kelompok pada ${model} seed ${seed})${examples.length ? `, seperti ${examples.slice(0, 3).join(", ")}` : ""}.`
+      ? `${model} membagi data menjadi ${totalClusters} kelompok. ${name} ada di Kelompok #${clusterId} bersama ${members.length - 1} ragam lain${examples.length ? `, seperti ${examples.slice(0, 3).join(", ")}` : ""}.`
       : `Klaster #${clusterId} (${model} seed ${seed}): ${members.length} anggota dari ${totalClusters} klaster, Silhouette ${fmt(rowMetric?.silhouette)}, ARI d3 ${fmt(rowMetric?.ari)}, tumpang tindih dengan ${refLabel} sebesar ${same}/${members.length} (Jaccard ${fmt(jaccard)}).`,
     evidence: [
       modeInfo && modeInfo.words.length
@@ -761,7 +761,7 @@ export function anomalyInsight(
   return {
     takeaway: guided
       ? inTop
-        ? `${name} masuk ${m.top} teratas (peringkat ${rank} dari ${nodes.length}) menurut ${detName}. Ini berarti polanya relatif kurang umum di ruang ${model}, sehingga layak ditinjau kosakatanya — bukan berarti bahasanya salah atau kurang asli.`
+        ? `${name} masuk ${m.top} teratas (peringkat ${rank} dari ${nodes.length}) menurut ${detName}. Polanya menonjol dalam perhitungan ${model}. Mari periksa contoh kata dan kelengkapan datanya.`
         : `${name} berada di peringkat ${rank} dari ${nodes.length} menurut ${detName}, jadi tidak masuk prioritas ${m.top} teratas pada run ini.`
       : `${name} · ${detName} peringkat ${rank}/${nodes.length} (skor ${fmt(score, 5)}), masuk top-${m.top} pada ${hits}/${ranks.length} seed (${ranks.join(" · ")}), cakupan ${n.coverage}/${m.counts.concepts} (${fmt(covPct, 1)}%).`,
     evidence: [

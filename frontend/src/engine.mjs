@@ -6,6 +6,8 @@ const PI = Math.PI,
   clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(x, b)),
   lerp = (a, b, t) => a + (b - a) * t;
 const ease = (x) => x * x * x * (x * (x * 6 - 15) + 10);
+const selectedBlue = [0.24, 0.78, 1],
+  neighborBlue = [0.11, 0.37, 1];
 const blue = [0.041, 0.31, 1],
   bright = [0.12, 0.64, 1],
   ice = [0.57, 0.84, 1],
@@ -231,6 +233,20 @@ export function engine(host, canvas, level, data, lost) {
       tilt: flat ? 0 : hero ? 0.045 : 0.035,
       a: geo ? 1 : 0,
     };
+    // Frame the same geographic projection across the introductory spread.
+    // The responsive layout stacks the map under the text on small screens.
+    const wideMap = S.opening && getComputedStyle(host).position === "absolute";
+    if (S.opening) {
+      const wide = wideMap;
+      target.r = Math.min(w * (wide ? 0.59 : 1), h * 1.61) * zoom;
+      target.x = w * (wide ? 0.745 : 0.5) + dx;
+      target.y = h * 0.52 + dy;
+      if (!flat) {
+        target.y += target.r * 0.71;
+        target.lat = clamp(-48 * rad + pitch, -1.47, 1.47);
+        target.tilt = 0.09;
+      }
+    }
     if (flat && hero) {
       target.x = cx;
       target.lat = -2 * rad;
@@ -261,7 +277,8 @@ export function engine(host, canvas, level, data, lost) {
       sa = Math.sin(ry),
       cb = Math.cos(rx),
       sb = Math.sin(rx);
-    if (focus && !story) cy = h * (S.lab ? 0.455 : 0.48);
+    if (S.reading && focus) cy = h * 0.5 + (w <= 455 ? 39 : 12);
+    else if (focus && !story) cy = h * (S.lab ? 0.455 : 0.48);
     let size =
       Math.min(
         w * (story && !mobile ? 0.31 : 0.49),
@@ -290,8 +307,8 @@ export function engine(host, canvas, level, data, lost) {
       }
       if (Number.isFinite(x0)) {
         const compact = w < 520;
-        const top = compact ? 74 : 42,
-          bottom = compact ? 82 : 106;
+        const top = S.reading ? (w <= 455 ? 123 : 80) : compact ? 74 : 42,
+          bottom = S.reading ? 65 : compact ? 82 : 106;
         const left = compact ? 20 : 84,
           right = compact ? 20 : 46;
         size =
@@ -306,7 +323,7 @@ export function engine(host, canvas, level, data, lost) {
         cx = frameBox.cx - (size * (x0 + x1)) / 2;
         cy = frameBox.cy + (size * (y0 + y1)) / 2;
       }
-    } else if (S.network) {
+    } else if (S.network && !S.reading) {
       cy = h * 0.46;
       frameBox.cy = cy;
     }
@@ -335,7 +352,7 @@ export function engine(host, canvas, level, data, lost) {
       } else {
         let [a, b, c] = space[j];
         const local = focus && (adj.has(j) || j === i);
-        if (local) {
+        if (local && !S.reading) {
           const angle = 2 * PI * (ring / Math.max(1, adj.size)) + 0.25;
           const dist =
             j === i
@@ -346,7 +363,11 @@ export function engine(host, canvas, level, data, lost) {
           b = Math.sin(angle) * dist * focusYScale;
           c = j === i ? 0 : 0.24 * Math.sin(angle * 3);
           if (j !== i) ring++;
-        } else if (focus) {
+        } else if (focus && S.reading && !local) {
+          alpha *= 0.24;
+          a *= 2.45;
+          b *= 2.55;
+        } else if (focus && !local) {
           alpha *= S.network ? 0.085 : 0.4;
           a *= 1.38;
           b *= 1.38;
@@ -358,6 +379,19 @@ export function engine(host, canvas, level, data, lost) {
         const s = size * (1 + 0.18 * z);
         x = cx + dx + xx * s;
         y = cy + dy - yy * s;
+        if (local && S.reading) {
+          const angle = PI / 2 + (2 * PI * ring) / Math.max(1, adj.size) + ry;
+          const radius = j === i ? 0 : zoom;
+          x = cx + dx + Math.cos(angle) * radius * w * 0.31;
+          y =
+            cy +
+            dy -
+            Math.sin(angle) *
+              radius *
+              Math.max(43, (h - (w <= 455 ? 258 : 203)) * 0.435) *
+              Math.max(0.68, Math.cos(0.65 * rx));
+          if (j !== i) ring++;
+        }
       }
       if (S.lab && S.step === 0 && j !== i) alpha *= 0.18;
       if (t < 1) {
@@ -372,7 +406,7 @@ export function engine(host, canvas, level, data, lost) {
       p.a = alpha * clamp((birth - (0.34 * (node.lon - 94)) / 50) * 3);
       if (network) p.a *= clamp(reveal * 3 - (j % 13) / 13);
     }
-    draw.begin(w, h, globe, edges.length, n);
+    draw.begin(w, h, globe, edges.length, n, S.reading ? 1 : 0);
     const localView = S.network && focus;
     const active = hover >= 0 ? hover : i;
     const age = still ? 1 : clamp((now - seedTime) / 910);
@@ -394,22 +428,53 @@ export function engine(host, canvas, level, data, lost) {
         b = tmp;
       }
       const opacity =
-        (hot && !hero
-          ? 0.99
-          : focus
-            ? 0.4
-            : geo
-              ? 0.13 + e.weight * 0.16
-              : network
-                ? hover >= 0 || hoverEdge
-                  ? 0.08
-                  : 0.24 + 0.38 * e.weight
-                : 0.17 + 0.39 * e.weight) *
+        (S.opening && !hot
+          ? 0.26 + 0.38 * e.weight
+          : hot && !hero
+            ? 0.99
+            : focus
+              ? 0.4
+              : geo
+                ? 0.13 + e.weight * 0.16
+                : network
+                  ? hover >= 0 || hoverEdge
+                    ? 0.08
+                    : 0.24 + 0.38 * e.weight
+                  : 0.17 + 0.39 * e.weight) *
         (focus && !central ? 0.85 : 1) *
         Math.min(a.a, b.a);
       const dx = b.x - a.x,
         dy = b.y - a.y;
       const length = Math.sqrt(dx * dx + dy * dy);
+      if (S.reading) {
+        const lit = central || e === S.selectedEdge || e === hoverEdge;
+        const ink =
+          e === hoverEdge || e === S.selectedEdge ? white : lit ? bright : blue;
+        const strength = Math.min(a.a, b.a);
+        draw.line(
+          a.x,
+          a.y,
+          b.x,
+          b.y,
+          ink,
+          (lit ? 0.98 : focus ? 0.29 : 0.26) * strength,
+        );
+        if (lit && length > 0) {
+          for (const offset of [-2, -1, -0.5, 0.5, 1, 2]) {
+            const u = (offset * dy) / length,
+              v = (-offset * dx) / length;
+            draw.line(
+              a.x + u,
+              a.y + v,
+              b.x + u,
+              b.y + v,
+              ink,
+              (strength * 0.26) / Math.abs(offset),
+            );
+          }
+        }
+        continue;
+      }
       const lift = Math.min(length * 0.183, small * 0.17) * g.a;
       const segments = g.a > 0.01 && length > 13 ? draw.steps : 1;
       const life = still
@@ -652,9 +717,32 @@ export function engine(host, canvas, level, data, lost) {
       if (p.a <= 0.001) continue;
       const chosen = j === i && !hero,
         marked = marks?.has(j);
+      if (S.reading) {
+        const near = adj.has(j);
+        if (chosen || hover === j || (near && focus)) {
+          const s = chosen
+            ? focus
+              ? clamp(small * 0.32, 124, 213)
+              : 66
+            : hover === j
+              ? 82
+              : clamp(small * 0.11, 47, 72);
+          draw.sphere(p.x, p.y, s, chosen ? selectedBlue : neighborBlue, p.a);
+        } else {
+          draw.dot(
+            p.x,
+            p.y,
+            focus ? 14 : near ? 32 : 20,
+            blue,
+            p.a * (focus ? 0.66 : 0.93),
+          );
+        }
+        continue;
+      }
       if (groups && !focus && !hero) {
         const ink = color(groups[j]);
-        const baseMarker = (geo ? 16 : 19) * compactScale + (geo ? 0 : 2.5 * p.z);
+        const baseMarker =
+          (geo ? 16 : 19) * compactScale + (geo ? 0 : 2.5 * p.z);
         const ms = chosen
           ? baseMarker * 1.45
           : marked
@@ -670,42 +758,49 @@ export function engine(host, canvas, level, data, lost) {
               : 0.84 + 0.14 * p.z
             : 0.96);
         draw.marker(p.x, p.y, ms, ink, na);
-        if (marked && geo)
-          draw.ring(p.x, p.y, ms * 0.62, ice, 0.76 * p.a, 18);
+        if (marked && geo) draw.ring(p.x, p.y, ms * 0.62, ice, 0.76 * p.a, 18);
         if (chosen || hover === j)
           draw.dot(p.x, p.y, ms * 2.15, ink, 0.56 * p.a);
         continue;
       }
-      const s = hero
-        ? intro.includes(j)
-          ? mobile
-            ? 35
-            : 72
-          : (mobile ? 5 : 10) +
-            Math.min(19, data.by[j].length * (mobile ? 0.76 : 1.14))
-        : chosen
-          ? focus
-            ? w < 420
-              ? 84
-              : w < 540
-                ? 106
-                : 168
-            : 60
-          : marked
+      const s = S.opening
+        ? chosen
+          ? 52
+          : hover === j
             ? 40
-            : focus && adj.has(j)
+            : w < 860
+              ? 13
+              : 17
+        : hero
+          ? intro.includes(j)
+            ? mobile
+              ? 35
+              : 72
+            : (mobile ? 5 : 10) +
+              Math.min(19, data.by[j].length * (mobile ? 0.76 : 1.14))
+          : chosen
+            ? focus
               ? w < 420
-                ? 48
+                ? 84
                 : w < 540
-                  ? 56
-                  : 78
-              : groups
-                ? 24 * compactScale
-                : network
-                  ? adj.has(j)
-                    ? 36
-                    : 16 + Math.min(12, data.by[j].length * 0.85) + 6 * p.z
-                  : 23 + 7 * p.z;
+                  ? 106
+                  : 168
+              : 60
+            : marked
+              ? 40
+              : focus && adj.has(j)
+                ? w < 420
+                  ? 48
+                  : w < 540
+                    ? 56
+                    : 78
+                : groups
+                  ? 24 * compactScale
+                  : network
+                    ? adj.has(j)
+                      ? 36
+                      : 16 + Math.min(12, data.by[j].length * 0.85) + 6 * p.z
+                    : 23 + 7 * p.z;
       const ink = groups
         ? color(groups[j])
         : marked
@@ -775,12 +870,25 @@ export function engine(host, canvas, level, data, lost) {
         p = coords[j];
       const hide =
         !p ||
+        (wideMap && p.x < w * 0.47) ||
+        (S.reading &&
+          focus &&
+          k > 0 &&
+          (p.y < (w <= 455 ? 141 : 91) ||
+            p.y > h - 84 ||
+            p.x < w * 0.15 ||
+            p.x > w * 0.85 ||
+            (adj.size > 6 && w < 610))) ||
         p.a < 0.42 ||
         p.y < 26 ||
         p.y > h - 55 ||
         p.x < 12 ||
         p.x > w - 12 ||
-        (w < 530 && k > 0 && !hero && !S.pairCompare) ||
+        (w < 530 &&
+          k > 0 &&
+          !hero &&
+          !S.pairCompare &&
+          !(S.reading && adj.size <= 6)) ||
         (k > 0 && !hero && !network && !S.pairCompare && adj.size > 9) ||
         S.noLabels ||
         (mobile && hero && k === 1);
@@ -806,6 +914,19 @@ export function engine(host, canvas, level, data, lost) {
               ? "down"
               : "up";
       el.dataset.dir = dir;
+      if (S.reading && focus) {
+        const centered =
+          k === 0 &&
+          title.length <= 4 &&
+          small >= 425 &&
+          small > Math.min(640, w * 0.55) &&
+          !flat;
+        el.dataset.dir = centered
+          ? "center"
+          : k > 0 && p.y < coords[i].y
+            ? "above"
+            : "below";
+      }
       el.classList.toggle("landmark", !!network && k > 0);
       el.classList.toggle("mainTag", k === 0 && focus);
       el.style.transform = "translate3d(" + p.x + "px," + p.y + "px,0)";
@@ -895,7 +1016,9 @@ export function engine(host, canvas, level, data, lost) {
       goal = {
         ...initial(),
         yaw: (nodes[i].lon - baseLon) * rad,
-        pitch: (nodes[i].lat - baseLat) * rad,
+        pitch:
+          (nodes[i].lat - baseLat) * rad +
+          (S.opening && !flat ? 45 * rad - Math.asin(0.71) : 0),
         zoom: Math.max(cam.zoom, 2.25),
       };
     } else {
@@ -956,21 +1079,28 @@ export function engine(host, canvas, level, data, lost) {
       tooltip.hidden = hover < 0 && !hoverEdge;
       canvas.style.cursor = hover >= 0 || hoverEdge ? "pointer" : "grab";
       if (hover >= 0 || hoverEdge) {
-        tooltip.textContent = hoverEdge
-          ? clean(nodes[hoverEdge.source].id) +
-            " ↔ " +
-            clean(nodes[hoverEdge.target].id) +
-            " · LDND " +
-            fmt(hoverEdge.distance, 4) +
-            " · bobot " +
-            fmt(hoverEdge.weight, 4)
-          : clean(nodes[hover].name) +
-            " (" +
-            nodes[hover].gc +
-            ")" +
-            (S.groups
-              ? " · Klaster #" + S.groups[hover]
-              : " · " + data.by[hover].length + " tetangga");
+        tooltip.textContent =
+          S.reading || S.opening
+            ? hoverEdge
+              ? clean(nodes[hoverEdge.source].id) +
+                " ↔ " +
+                clean(nodes[hoverEdge.target].id)
+              : clean(nodes[hover].name)
+            : hoverEdge
+              ? clean(nodes[hoverEdge.source].id) +
+                " ↔ " +
+                clean(nodes[hoverEdge.target].id) +
+                " · LDND " +
+                fmt(hoverEdge.distance, 4) +
+                " · bobot " +
+                fmt(hoverEdge.weight, 4)
+              : clean(nodes[hover].name) +
+                " (" +
+                nodes[hover].gc +
+                ")" +
+                (S.groups
+                  ? " · Klaster #" + S.groups[hover]
+                  : " · " + data.by[hover].length + " tetangga");
         const tw = tooltip.offsetWidth || 190,
           th = tooltip.offsetHeight || 38;
         tooltip.style.left =

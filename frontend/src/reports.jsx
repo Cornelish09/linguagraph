@@ -1,5 +1,16 @@
-import React, { useState, useMemo } from "react";
-import { ArrowUpRight, Download } from "lucide-react";
+import React, { useState, useMemo, useEffect } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Compass,
+  Download,
+  Languages as LanguagesIcon,
+  Network,
+  Search,
+} from "lucide-react";
+import { examples, nameOf } from "./reading";
+import { TourLaunchButton, useDirector } from "./director.jsx";
 import { useApp, useResource, Loading } from "./store";
 import {
   Stat,
@@ -14,11 +25,7 @@ import {
 } from "./ui";
 import { Profile, Neighbors } from "./visual";
 import { clean, fmt, matchVarieties, path } from "./science.mjs";
-import {
-  glossary,
-  moduleMeta,
-  benchmarkQuestions,
-} from "./glossary.mjs";
+import { glossary, moduleMeta, benchmarkQuestions } from "./glossary.mjs";
 import {
   overviewInsight,
   languageInsight,
@@ -66,7 +73,14 @@ export function History({ history }) {
             stroke={j ? "#d2e6ff" : "#237bff"}
           />
         ))}
-        <circle cx={selX} cy={selY} r="4.2" fill="#fff" stroke="#146aff" strokeWidth="1.5" />
+        <circle
+          cx={selX}
+          cy={selY}
+          r="4.2"
+          fill="#fff"
+          stroke="#146aff"
+          strokeWidth="1.5"
+        />
         <text x="298" y="10" textAnchor="end" fill="#89a1bf" fontSize="8">
           {fmt(hi, 3)}
         </text>
@@ -100,15 +114,7 @@ export function History({ history }) {
   );
 }
 function Languages() {
-  const {
-    core,
-    guided,
-    model,
-    seed,
-    i,
-    pick,
-    rows,
-  } = useApp();
+  const { core, guided, model, seed, i, pick, rows } = useApp();
   const { m, nodes, by } = core;
   const [q, set] = useState(""),
     [min, threshold] = useState(0),
@@ -149,7 +155,7 @@ function Languages() {
           }
         >
           {guided
-            ? "Ketik nama bahasa daerah yang kamu kenal atau kode Glottocode-nya. Daftar ini memuat 445 varietas dari ASJP v21, bukan jumlah resmi bahasa di Indonesia."
+            ? "Ketik nama bahasa atau kode pengenalnya. Angka setelah tanda # menunjukkan kelompok. Daftar ini hanya mencakup ragam dalam sampel ASJP versi 21."
             : "Temukan varietas berdasarkan nama atau Glottocode. Sampel terdiri atas 445 varietas Austronesia dalam jendela geografis eksperimen."}
         </Intro>
         <input
@@ -246,8 +252,22 @@ const measures = {
   lof_j5: "Jaccard LOF",
   iforest_j5: "Jaccard IF",
 };
+const chartKey = {
+  auc: "AUC menunjukkan seberapa sering komputer memberi nilai lebih tinggi pada pasangan yang terhubung daripada pasangan yang tidak terhubung. Nilai 0,5 setara tebakan acak, dan 1 berarti urutannya selalu tepat.",
+  ap: "Average Precision merangkum seberapa sering tebakan di bagian atas daftar benar saat kita menelusuri pasangan yang terhubung. Makin dekat ke 1, makin baik.",
+  silhouette:
+    "Angka mendekati 1 menunjukkan kelompok yang terpisah jelas. Angka mendekati 0 menunjukkan kelompok yang saling berdekatan.",
+  nmi: "NMI menunjukkan seberapa banyak informasi yang sama antara pengelompokan komputer dan rujukan. Makin dekat ke 1, makin selaras.",
+  ari: "ARI membandingkan siapa yang masuk kelompok yang sama dengan pengelompokan rujukan. Nilai 1 berarti cocok sempurna dan 0 setara kecocokan acak.",
+  db: "Ukuran ini membandingkan lebar kelompok dengan jarak antar kelompok. Di sini batang yang lebih pendek lebih baik.",
+  ch: "Angka lebih besar berarti jarak antar kelompok lebih besar dibandingkan sebaran di dalamnya.",
+  pair: "ARI di sini membandingkan hasil antarulangan. Makin dekat ke 1, makin konsisten anggotanya.",
+  lof_j5:
+    "Jaccard membandingkan daftar pola menonjol antarulangan. Nilai 1 berarti daftar anggotanya sama dan 0 berarti tidak ada yang sama.",
+};
 function Chart({ metric, seed }) {
   const {
+    guided,
     metrics,
     core: { m },
   } = useApp();
@@ -312,6 +332,14 @@ function Chart({ metric, seed }) {
           </div>
         );
       })}
+      {guided && (
+        <p>
+          {chartKey[metric] || chartKey.lof_j5}{" "}
+          {!stability &&
+            seed === "mean" &&
+            "Tanda ± menunjukkan seberapa besar hasil biasanya berbeda dari rata-rata."}
+        </p>
+      )}
       <p className="small">
         {stability
           ? "Hanya model berulang. Jaccard memakai " +
@@ -328,15 +356,16 @@ function Chart({ metric, seed }) {
   );
 }
 function Benchmark() {
-  const {
-    metrics,
-    core,
-    guided,
-  } = useApp();
+  const { metrics, core, guided } = useApp();
+  const dir = useDirector();
   const { cfg, m } = core;
   const [metric, set] = useState("auc"),
     [s, change] = useState("mean"),
     [history, h] = useState(0);
+  useEffect(() => {
+    const cmd = dir?.cueCommand;
+    if (cmd?.benchMetric) set(cmd.benchMetric);
+  }, [dir?.cueCommand?.seq]);
   const neural = useResource("neural-" + history);
   const stable = ["pair", "lof_j5", "iforest_j5"].includes(metric),
     held = metrics.held;
@@ -366,11 +395,16 @@ function Benchmark() {
           ? "Pilih pertanyaan di bawah untuk melihat metode mana yang memimpin pada ukuran tertentu. Metode yang unggul di satu ukuran belum tentu unggul di ukuran lainnya."
           : "Bandingkan hasil per metrik. Model yang paling baik memulihkan edge belum tentu menghasilkan klaster paling stabil."}
       </Intro>
-      <div className="questionRow" role="group" aria-label="Pertanyaan perbandingan metode">
+      <div
+        className="questionRow"
+        role="group"
+        aria-label="Pertanyaan perbandingan metode"
+      >
         {benchmarkQuestions.map((item) => (
           <button
             type="button"
             key={item.id}
+            data-tour={"bench-q-" + item.id}
             aria-pressed={metric === item.metric}
             onClick={() => set(item.metric)}
           >
@@ -499,13 +533,134 @@ function Benchmark() {
     </main>
   );
 }
-function Overview() {
+function ReadingOverview() {
   const {
-    core,
-    guided,
-    metrics,
+    core: { m, nodes, edges, by },
     i,
+    compare,
   } = useApp();
+  const forms = useResource("forms");
+  const peer = by[i][0]?.to;
+  const shared = useMemo(
+    () => examples(forms?.grid, i, peer),
+    [forms, i, peer],
+  );
+  const word = shared[0];
+  const name = nameOf(nodes[i]);
+  const neighbor = peer == null ? null : nameOf(nodes[peer]);
+  return (
+    <>
+      <div className="overviewSpread">
+        <Stage
+          scene={{
+            key: "opening-map",
+            opening: true,
+            i,
+            geo: true,
+            hideEdges: false,
+          }}
+        />
+        <section className="openingCopy">
+          <div className="openingLabel">
+            <Compass size={18} /> Jelajah Nusantara
+          </div>
+          <h1>
+            Seberapa mirip
+            <br />
+            <em>bahasa kita?</em>
+          </h1>
+          <p>
+            Bagaimana orang menyebut “air” atau “mata” di daerah lain? Pilih
+            titik di peta untuk melihat contoh kata dari dua ragam bahasa.
+          </p>
+          <div className="openingActions">
+            <TourLaunchButton variant="hero" />
+            <a className="outline" href="#graph">
+              Jelajahi jaringan <ArrowRight size={19} />
+            </a>
+            <a className="outline" href="#languages">
+              <Search size={18} /> Cari bahasa
+            </a>
+          </div>
+        </section>
+        <div className="mapCaption">
+          <span>Titik terpilih</span>
+          <b>{name}</b>
+        </div>
+      </div>
+      <dl className="mapFacts">
+        <div>
+          <dt>
+            <LanguagesIcon />
+            {fmt(nodes.length, 0)} ragam bahasa
+          </dt>
+          <dd>Satu titik menandai lokasi pencatatan satu ragam bahasa.</dd>
+        </div>
+        <div>
+          <dt>
+            <BookOpen />
+            {m.counts.concepts} arti kata
+          </dt>
+          <dd>
+            Kita membandingkan sebutan untuk arti yang sama di dua tempat.
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <Network />
+            {fmt(edges.length, 0)} hubungan
+          </dt>
+          <dd>
+            Garis menghubungkan ragam dengan kosakata yang mirip dalam sampel
+            ini.
+          </dd>
+        </div>
+      </dl>
+      <section className="wordPreview" aria-live="polite">
+        {word ? (
+          <>
+            <div>
+              <h2>Bagaimana menyebut “{word.term}”?</h2>
+              <p>
+                Dari {m.counts.concepts} arti, {shared.length} tercatat di kedua
+                daftar. Ini salah satu contoh yang paling mirip.
+              </p>
+            </div>
+            <div className="wordPair">
+              <div>
+                {name}
+                <b>{word.left}</b>
+              </div>
+              <div>
+                {neighbor}
+                <b>{word.right}</b>
+              </div>
+            </div>
+            <button
+              className="outline"
+              onClick={() => compare(i, peer, word.index)}
+            >
+              Bandingkan kata <ArrowRight size={18} />
+            </button>
+            <small>
+              Huruf di sini mewakili bunyi dalam sistem ASJP. Huruf besar dan
+              kecil bisa melambangkan bunyi yang berbeda.
+            </small>
+          </>
+        ) : (
+          <p>
+            {forms
+              ? "Belum ada contoh bersama untuk pilihan ini. Pilih titik lain di peta."
+              : "Memuat contoh kata…"}
+          </p>
+        )}
+      </section>
+    </>
+  );
+}
+
+function Overview() {
+  const { core, guided, metrics, i } = useApp();
   const { m, nodes, edges } = core;
   const win = (k) =>
     metrics.benchmark
@@ -518,58 +673,64 @@ function Overview() {
   );
   return (
     <main className="sheet overview">
-      <div className="columns overviewHero">
-        <section>
-          <small className="mono">
-            {m.experiment_id} · {m.status}
-          </small>
-          <h1>
-            {guided ? (
-              <>
-                Peta kemiripan bahasa <em>Nusantara.</em>
-              </>
-            ) : (
-              <>
-                Jaringan bahasa <em>Nusantara.</em>
-              </>
-            )}
-          </h1>
-          <p>
-            {guided
-              ? `Dari ${nodes.length} varietas bahasa dan ${m.counts.concepts} kosakata dasar ASJP, LinguaGraph menyusun ${fmt(edges.length, 0)} hubungan leksikal tanpa label untuk menguji pengelompokan dan pola tidak biasa.`
-              : `${nodes.length} varietas Austronesia, ${m.counts.concepts} konsep ASJP dan ${fmt(edges.length, 0)} hubungan berdasarkan kemiripan kosakata.`}
-          </p>
-          <div className="overviewKpis">
-            <Stat label="Varietas" value={fmt(nodes.length, 0)} />
-            <Stat label="Edge kNN" value={fmt(edges.length, 0)} />
-            <Stat label="GraphSAGE AUC" value={fmt(sage.auc_mean, 4)} />
-            <Stat
-              label={win("auc_mean").model + " AUC"}
-              value={fmt(win("auc_mean").auc_mean, 4)}
-            />
-          </div>
-          <a className="primary" href="#graph">
-            Telusuri graf <ArrowUpRight size={18} />
-          </a>
-        </section>
-        <Stage scene={{ key: "overview", i, geo: true, hideEdges: false }} />
-      </div>
+      {guided ? (
+        <ReadingOverview />
+      ) : (
+        <div className="columns overviewHero">
+          <section>
+            <small className="mono">
+              {m.experiment_id} · {m.status}
+            </small>
+            <h1>
+              Jaringan bahasa <em>Nusantara.</em>
+            </h1>
+            <p>
+              {nodes.length} varietas Austronesia, {m.counts.concepts} konsep
+              ASJP dan {fmt(edges.length, 0)} hubungan berdasarkan kemiripan
+              kosakata.
+            </p>
+            <div className="overviewKpis">
+              <Stat label="Varietas" value={fmt(nodes.length, 0)} />
+              <Stat label="Edge kNN" value={fmt(edges.length, 0)} />
+              <Stat label="GraphSAGE AUC" value={fmt(sage.auc_mean, 4)} />
+              <Stat
+                label={win("auc_mean").model + " AUC"}
+                value={fmt(win("auc_mean").auc_mean, 4)}
+              />
+            </div>
+            <a className="primary" href="#graph">
+              Telusuri graf <ArrowUpRight size={18} />
+            </a>
+          </section>
+          <Stage scene={{ key: "overview", i, geo: true, hideEdges: false }} />
+        </div>
+      )}
       <InsightBox insight={ovInsight} />
       <div className="columns">
         <section>
           <h2>Apakah belajar dari tetangga membantu?</h2>
-          <p>
-            GraphSAGE mencapai <Term id="auc">AUC</Term> {fmt(sage.auc_mean, 4)}{" "}
-            — lebih tinggi daripada model tanpa pesan tetangga (FeatureOnly).
-            Namun {win("auc_mean").model} unggul untuk rekonstruksi edge, dan{" "}
-            {win("ari_mean").model} unggul untuk <Term id="ari">ARI</Term>{" "}
-            eksternal. Keduanya penting sebagai pembanding jujur.
-          </p>
+          {guided ? (
+            <p>
+              Sebagian garis sengaja disembunyikan. Komputer lalu mencoba
+              menemukan kembali pasangan yang terhubung. GraphSAGE mendapat
+              nilai AUC {fmt(sage.auc_mean, 4)}. Lihat batang di bawah untuk
+              membandingkan hasilnya.
+            </p>
+          ) : (
+            <p>
+              GraphSAGE mencapai <Term id="auc">AUC</Term>{" "}
+              {fmt(sage.auc_mean, 4)} — lebih tinggi daripada model tanpa pesan
+              tetangga (FeatureOnly). Namun {win("auc_mean").model} unggul untuk
+              rekonstruksi edge, dan {win("ari_mean").model} unggul untuk{" "}
+              <Term id="ari">ARI</Term> eksternal. Keduanya penting sebagai
+              pembanding jujur.
+            </p>
+          )}
           <Chart metric="auc" seed="mean" />
         </section>
         <section>
           <h2>Mulai eksplorasi</h2>
-          <Next href="languages">Cari bahasa dari daerahmu</Next>
+          <Next href="languages">Cari bahasa dari daerah Anda</Next>
           <Next href="lexical">Bandingkan dua daftar kata</Next>
           <Next href="gnn">Ikuti pesan GraphSAGE</Next>
           <Next href="anomaly">Periksa kandidat pencilan</Next>
@@ -586,10 +747,7 @@ function Overview() {
   );
 }
 function Method() {
-  const {
-    core,
-    guided,
-  } = useApp();
+  const { core, guided } = useApp();
   const { m, cfg } = core;
   const { asjp, glottolog, historical_id } = m.provenance,
     choice = m.selection.choice;
@@ -690,7 +848,7 @@ function Method() {
               : moduleMeta.method.researchTitle
           }
         >
-          Panduan membaca riset {m.experiment_id} · skema v{m.schema_version} ·{" "}
+          Data percobaan {m.experiment_id} · skema v{m.schema_version} ·{" "}
           {m.status}
         </Intro>
         <button type="button" className="outline" onClick={toggleAll}>

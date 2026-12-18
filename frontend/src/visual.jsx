@@ -49,6 +49,8 @@ import {
   clusterInsight,
   anomalyInsight,
 } from "./insights.mjs";
+import { Lesson, GraphReading, nameOf } from "./reading";
+import { useDirector } from "./director.jsx";
 import { History } from "./reports";
 const steps = [
   "Pilih pusat",
@@ -95,13 +97,33 @@ function useKnn(pairs, n, k, mode) {
       ready.current = true;
     }
   }, [pairs, k, mode]);
-  return value;
+  return value?.error || (value?.k === k && value?.mode === mode)
+    ? value
+    : null;
 }
-export function Neighbors({ list, caption = "Tetangga graf" }) {
+function GraphOptions({ reading, children }) {
+  if (!reading) return children;
+  return (
+    <details className="advanced">
+      <summary>Penyaring dan angka</summary>
+      <div className="optionsBody">
+        <p>
+          Model adalah cara komputer mencari pola. Nomor ulangan membedakan
+          percobaan dan nomor kelompok membedakan kumpulan bahasa. Naikkan batas
+          bobot atau turunkan batas LDND untuk menyisakan hubungan yang lebih
+          kuat.
+        </p>
+        {children}
+      </div>
+    </details>
+  );
+}
+export function Neighbors({ list, caption = "Tetangga graf", onPick }) {
   const {
     core: { nodes },
     pick,
     compare,
+    guided,
     i,
   } = useApp();
   return (
@@ -109,15 +131,25 @@ export function Neighbors({ list, caption = "Tetangga graf" }) {
       <summary>
         {caption} ({list.length})
       </summary>
+      {guided && (
+        <p>
+          Urutan dimulai dari pasangan dengan perbedaan kata terkecil (LDND).
+          Bobot makin besar jika kata makin mirip. Pilih nama untuk berpindah
+          atau dua panah untuk membandingkan kata.
+        </p>
+      )}
       <div className="trow muted">
-        <span>Varietas</span>
+        <span>{guided ? "Bahasa" : "Varietas"}</span>
         <span>LDND</span>
         <span>Bobot</span>
         <span />
       </div>
       {list.map((e) => (
         <div className="trow" key={e.to}>
-          <button onClick={() => pick(e.to)} title={clean(nodes[e.to].id)}>
+          <button
+            onClick={() => (onPick || pick)(e.to)}
+            title={clean(nodes[e.to].id)}
+          >
             {clean(nodes[e.to].id)}
           </button>
           <span title={String(e.distance)}>{fmt(e.distance)}</span>
@@ -136,6 +168,7 @@ export function Neighbors({ list, caption = "Tetangga graf" }) {
 export function Profile() {
   const {
       core: { nodes, m },
+      guided,
       model,
       rows,
       i,
@@ -149,7 +182,7 @@ export function Profile() {
         <small>{n.gc}</small>
       </div>
       <Stat
-        label="Cakupan konsep"
+        label={guided ? "Arti yang tercatat" : "Cakupan konsep"}
         value={n.coverage + " / " + m.counts.concepts}
       />
       <Stat label={model + " · Klaster"} value={p.cluster} />
@@ -159,8 +192,20 @@ export function Profile() {
           value={p.lof_rank + " / " + p.iforest_rank}
         />
       )}
+      {guided && (
+        <details className="explainMetrics">
+          <summary>Cara membaca angka</summary>
+          <p>
+            Klaster adalah nomor kelompok. LOF dan IF adalah dua cara mencari
+            pola yang menonjol. Misalnya, 2 / 8 berarti urutan kedua menurut LOF
+            dan kedelapan menurut IF.
+          </p>
+        </details>
+      )}
       <details>
-        <summary>Metadata Glottolog</summary>
+        <summary>
+          {guided ? "Asal data dan lokasi" : "Metadata Glottolog"}
+        </summary>
         <p>{n.path.join(" › ")}</p>
         <p>
           {n.lat}°, {n.lon}°
@@ -220,18 +265,37 @@ function Instrument() {
     [play, setPlay] = useState(false);
   const [self, ws] = useState(1),
     [neighbor, wn] = useState(1);
-  const [spot, setSpot] = useState(false);
+  const dir = useDirector();
+  useEffect(() => {
+    const cmd = dir?.cueCommand;
+    if (!cmd) return;
+    if (knn && cmd.knnMode !== undefined) setMode(cmd.knnMode);
+    if (knn && cmd.knnK !== undefined) setK(cmd.knnK);
+    if (gnn && cmd.gnnLab !== undefined) {
+      setLab(Boolean(cmd.gnnLab));
+      setPlay(false);
+    }
+    if (gnn && cmd.gnnStep !== undefined) {
+      to(cmd.gnnStep);
+      setPlay(false);
+    }
+    if (outlier && cmd.det !== undefined) setDet(cmd.det);
+  }, [dir?.cueCommand?.seq, knn, gnn, outlier]);
+  const reading = graph && guided;
+  const [near, setSpot] = useState(true);
+  const [technicalFocus, setTechnicalFocus] = useState(false);
+  const spot = graph && (guided ? near : technicalFocus);
   const [edge, inspect] = useState(null);
+  const panel = useRef();
+  useEffect(() => {
+    if (reading) panel.current?.scrollTo({ top: 0 });
+  }, [i, reading, edge]);
   const pairs = useResource(knn ? "pairs" : null);
   const alt = useKnn(pairs, nodes.length, k, mode);
   const projection = useResource(
     embed || (cluster && catalog.runs[run]) ? run : null,
   );
-  const lastProj = useRef(null);
-  if (projection) lastProj.current = projection;
-  else if (!embed && !(cluster && catalog.runs[run])) lastProj.current = null;
-  const activeProjection =
-    projection || (embed || (cluster && catalog.runs[run]) ? lastProj.current : null);
+  const activeProjection = projection;
   const loadingProj = (embed || (cluster && catalog.runs[run])) && !projection;
   const neural = useResource(gnn ? "neural-" + seed : null),
     x = useResource(gnn ? "features" : null);
@@ -324,6 +388,7 @@ function Instrument() {
   const focus = gnn || knn || outlier || spot;
   const scene = {
     network: graph,
+    reading,
     selectedEdge: currentEdge,
     pick(j) {
       inspect(null);
@@ -334,7 +399,7 @@ function Instrument() {
     alpha: lab ? self : 1,
     beta: lab ? neighbor : 1,
     inspect: graph ? inspect : null,
-    key: page + (focus ? "-focus" : ""),
+    key: page + (reading ? "-reading" : "") + (focus ? "-focus" : ""),
     i,
     edges: shownEdges,
     groups,
@@ -380,7 +445,7 @@ function Instrument() {
   }
   const selector = (
     <label>
-      Klaster · {model}
+      {guided ? "Kelompok" : "Klaster"} · {model}
       <select
         value={cluster ? rows[i].cluster : present}
         onChange={(e) => selectClass(e.target.value)}
@@ -403,18 +468,20 @@ function Instrument() {
   const controls = (
     <div className="controls">
       {gnn ? (
-        <Bands
-          value={lab}
-          set={(v) => {
-            setLab(v);
-            to(0);
-            setPlay(false);
-          }}
-          items={[
-            [false, "Riset aktual"],
-            [true, "Simulasi"],
-          ]}
-        />
+        <div data-tour="gnn-tabs">
+          <Bands
+            value={lab}
+            set={(v) => {
+              setLab(v);
+              to(0);
+              setPlay(false);
+            }}
+            items={[
+              [false, guided ? "Hasil belajar" : "Hasil aktual"],
+              [true, "Simulasi"],
+            ]}
+          />
+        </div>
       ) : embed ? (
         <Bands
           value={plane || quality === "2D" || failed}
@@ -431,18 +498,26 @@ function Instrument() {
       ) : outlier ? (
         <Bands value={det} set={setDet} items={detectors} />
       ) : knn ? (
-        <Bands
-          value={mode}
-          set={setMode}
-          items={[
-            ["union", "Union"],
-            ["mutual", "Mutual"],
-          ]}
-        />
+        <div data-tour="knn-mode">
+          <Bands
+            value={mode}
+            set={setMode}
+            items={[
+              ["union", "Union"],
+              ["mutual", "Mutual"],
+            ]}
+          />
+        </div>
       ) : (
         <span className="muted">
-          {fmt(show?.size ?? nodes.length, 0)} varietas ·{" "}
-          {fmt(shownEdges.length, 0)} edge{" "}
+          {fmt(show?.size ?? nodes.length, 0)}{" "}
+          {guided ? "ragam bahasa" : "varietas"}{" "}
+          {!(guided && (atlas || cluster)) && "· "}
+          {!(guided && (atlas || cluster)) && (
+            <>
+              {fmt(shownEdges.length, 0)} {guided ? "garis" : "edge"}{" "}
+            </>
+          )}
           {atlas || cluster ? "dalam pilihan" : ""}
         </span>
       )}
@@ -524,16 +599,32 @@ function Instrument() {
       <div className="view">
         <div className="viewTitle">
           <div>
-            <h1>{pageTitle}</h1>
-            {controls}
+            <h1>
+              {reading ? (
+                <>Bahasa apa yang mirip dengan {nameOf(selection)}?</>
+              ) : (
+                pageTitle
+              )}
+            </h1>
+            {reading ? (
+              <p>
+                Tiap titik mewakili satu ragam bahasa. Garis menghubungkan ragam
+                dengan kosakata yang mirip.
+              </p>
+            ) : (
+              controls
+            )}
           </div>
-          {graph && (
+          {graph && !guided && (
             <div
               className="perspectives"
               role="group"
               aria-label="Tampilan graf"
             >
-              <button aria-pressed={!spot} onClick={() => setSpot(false)}>
+              <button
+                aria-pressed={!spot}
+                onClick={() => setTechnicalFocus(false)}
+              >
                 <Network size={16} />
                 Jaringan
               </button>
@@ -541,7 +632,7 @@ function Instrument() {
                 aria-pressed={spot}
                 onClick={() => {
                   inspect(null);
-                  setSpot(true);
+                  setTechnicalFocus(true);
                 }}
               >
                 <GitFork size={16} />
@@ -551,7 +642,35 @@ function Instrument() {
           )}
         </div>
         <Stage scene={scene}>
-          {graph && (
+          {reading && (
+            <>
+              <div
+                className="scopeSwitch"
+                role="group"
+                aria-label="Tampilan jaringan"
+              >
+                <button
+                  aria-pressed={spot}
+                  onClick={() => {
+                    inspect(null);
+                    setSpot(true);
+                  }}
+                >
+                  {nameOf(selection).length > 10
+                    ? "Sekitar pilihan"
+                    : "Sekitar " + nameOf(selection)}
+                </button>
+                <button aria-pressed={!spot} onClick={() => setSpot(false)}>
+                  {filtered ? "Hasil saringan" : "Semua bahasa"}
+                </button>
+              </div>
+              <div className="networkKey">
+                <span>Pilihan Anda</span>
+                <span>{spot ? "Terhubung langsung" : "Ragam lain"}</span>
+              </div>
+            </>
+          )}
+          {graph && !guided && (
             <div className="graphReadout" aria-live="polite">
               {currentEdge ? (
                 <>
@@ -590,7 +709,7 @@ function Instrument() {
                   </div>
                   <button
                     className="graphAction"
-                    onClick={() => setSpot(!spot)}
+                    onClick={() => setTechnicalFocus(!spot)}
                   >
                     {spot ? "Lihat seluruh graf" : "Fokus tetangga"}{" "}
                     <ArrowUpRight size={16} />
@@ -606,7 +725,19 @@ function Instrument() {
                 {rows[i].cluster} · {model} / {seed}
               </span>
             )}
-            <div>{hint}</div>
+            <div>
+              {guided
+                ? atlas
+                  ? "Garis menunjukkan kemiripan kata"
+                  : knn
+                    ? "Ubah jumlah pilihan untuk melihat perubahan"
+                    : gnn
+                      ? "Informasi mengalir menuju pusat"
+                      : outlier
+                        ? "Lingkaran menandai titik pilihan"
+                        : "Posisi titik merangkum banyak angka"
+                : hint}
+            </div>
             {quality === "2D" || failed ? (
               <div>Proyeksi datar · seret untuk menggeser</div>
             ) : (
@@ -686,61 +817,77 @@ function Instrument() {
           )}
         </Stage>
       </div>
-      <aside className="inspector" key={page}>
+      <aside ref={panel} className="inspector" key={page}>
         <div className="handle" />
         {nav}
-        {activeInsight && <InsightBox insight={activeInsight} compact />}
-        {graph && (
-          <div className="filterTitle">
-            <h2>Filter graf</h2>
-            <button
-              className="link"
-              onClick={resetFilters}
-              disabled={!filtered}
-            >
-              <RotateCcw size={13} /> Atur ulang
-            </button>
-          </div>
+        <Lesson />
+        {reading ? (
+          <GraphReading
+            list={list}
+            edge={currentEdge}
+            spot={spot}
+            filtered={filtered}
+            reset={resetFilters}
+            dismiss={() => inspect(null)}
+            total={show?.size ?? nodes.length}
+            count={shownEdges.length}
+          />
+        ) : (
+          activeInsight && <InsightBox insight={activeInsight} compact />
         )}
-        {!knn && <Models only={gnn} upgma={cluster} />}
-        {(atlas || graph || embed || cluster) && selector}
-        {(graph || atlas || embed) && (
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={paint}
-              onChange={() => setPaint(!paint)}
-            />
-            Warna klaster
-          </label>
-        )}
-        {graph && (
-          <>
-            <Slider
-              value={weight}
-              set={(v) => {
-                inspect(null);
-                setW(v);
-              }}
-              name="Bobot minimum"
-            />
-            <Slider
-              value={distance}
-              set={(v) => {
-                inspect(null);
-                setD(v);
-              }}
-              name="LDND maksimum"
-              max={maxDistance}
-            />
-            {filtered && !shownEdges.length && (
-              <p role="status">
-                Tidak ada koneksi yang lolos filter. Atur ulang untuk melihat
-                semua koneksi.
-              </p>
-            )}
-          </>
-        )}
+        <GraphOptions reading={reading}>
+          {graph && (
+            <div className="filterTitle">
+              <h2>{reading ? "Saring hubungan" : "Filter graf"}</h2>
+              <button
+                className="link"
+                onClick={resetFilters}
+                disabled={!filtered}
+              >
+                <RotateCcw size={13} /> Atur ulang
+              </button>
+            </div>
+          )}
+          {!knn && <Models only={gnn} upgma={cluster} />}
+          {(atlas || graph || embed || cluster) && selector}
+          {((graph && !guided) || atlas || embed) && (
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={paint}
+                onChange={() => setPaint(!paint)}
+              />
+              {guided ? "Bedakan kelompok dengan warna" : "Warna klaster"}
+            </label>
+          )}
+          {graph && (
+            <>
+              <Slider
+                value={weight}
+                set={(v) => {
+                  inspect(null);
+                  setW(v);
+                }}
+                name="Bobot minimum"
+              />
+              <Slider
+                value={distance}
+                set={(v) => {
+                  inspect(null);
+                  setD(v);
+                }}
+                name="LDND maksimum"
+                max={maxDistance}
+              />
+              {filtered && !shownEdges.length && (
+                <p role="status">
+                  Tidak ada koneksi yang lolos filter. Atur ulang untuk melihat
+                  semua koneksi.
+                </p>
+              )}
+            </>
+          )}
+        </GraphOptions>
         {atlas && (
           <>
             <label className="check">
@@ -763,7 +910,10 @@ function Instrument() {
         )}
         {embed && activeProjection && (
           <>
-            <Stat label="Dimensi embedding" value={activeProjection.dimensions} />
+            <Stat
+              label="Dimensi embedding"
+              value={activeProjection.dimensions}
+            />
             <Stat
               label="Varians PCA ditampilkan"
               value={
@@ -839,16 +989,23 @@ function Instrument() {
           ))}
         {outlier && <Anomalies {...{ ranking, det }} />}
         {cluster && <Cluster />}
-        {!gnn && !knn && !outlier && <Profile />}
+        {!gnn && !knn && !outlier && !reading && <Profile />}
         {!cluster && (
           <Neighbors
+            onPick={search}
             list={list}
-            caption={knn ? "Tetangga simulasi" : "Tetangga graf"}
+            caption={
+              reading
+                ? "Semua hubungan langsung"
+                : knn
+                  ? "Tetangga simulasi"
+                  : "Tetangga graf"
+            }
           />
         )}
-        <Next href="lexical">Bandingkan kosakata</Next>
+        {!reading && <Next href="lexical">Bandingkan kosakata</Next>}
         {page !== "graph" && <Next href="graph">Buka graf utama</Next>}
-        <Next href="languages">Lihat daftar varietas</Next>
+        <Next href="languages">Lihat daftar bahasa</Next>
       </aside>
     </main>
   );
@@ -859,7 +1016,7 @@ function KnnStats({ graph: g }) {
   g.degree.forEach((d) => bins[d]++);
   const { i } = useApp();
   return (
-    <section>
+    <section data-tour="knn-stats">
       <h3>
         {g.mode === "union" ? "Union" : "Mutual"} · k = {g.k}
       </h3>
@@ -896,15 +1053,7 @@ function KnnStats({ graph: g }) {
   );
 }
 function Studio({ neural, x, lab, step, to, setPlay, self, neighbor, ws, wn }) {
-  const {
-    core,
-    guided,
-    i,
-    metrics,
-    run,
-    seed,
-    reduced,
-  } = useApp();
+  const { core, guided, i, metrics, run, seed, reduced } = useApp();
   const { cfg, by, nodes } = core;
   const { mean, z } = aggregate(
     x,
@@ -916,7 +1065,17 @@ function Studio({ neural, x, lab, step, to, setPlay, self, neighbor, ws, wn }) {
   );
   const act = neural.embedding[i],
     history = neural.history;
-  const stepInfo = gnnStepContent(core, x, i, step, mean, z, act, self, neighbor);
+  const stepInfo = gnnStepContent(
+    core,
+    x,
+    i,
+    step,
+    mean,
+    z,
+    act,
+    self,
+    neighbor,
+  );
   const studioIns = gnnInsight(
     core,
     neural,
@@ -983,8 +1142,8 @@ function Studio({ neural, x, lab, step, to, setPlay, self, neighbor, ws, wn }) {
       </div>
       {guided && (
         <p className="small">
-          Coba ubah seberapa besar pengaruh ciri bahasa ini sendiri (α) dibanding
-          pesan tetangganya (β) — ini{" "}
+          Coba ubah seberapa besar pengaruh ciri bahasa ini sendiri (α)
+          dibanding pesan tetangganya (β) — ini{" "}
           <Term id="counterfactual">simulasi counterfactual</Term>.
         </p>
       )}
@@ -1004,9 +1163,7 @@ function Studio({ neural, x, lab, step, to, setPlay, self, neighbor, ws, wn }) {
         value={neighbor}
         set={wn}
       />
-      {counterfactual && (
-        <InsightBox insight={studioIns} compact />
-      )}
+      {counterfactual && <InsightBox insight={studioIns} compact />}
       {!counterfactual && (
         <p>
           Simulasi memakai fitur dan bobot terlatih pada graf penuh. α = β = 1
@@ -1023,7 +1180,9 @@ function Studio({ neural, x, lab, step, to, setPlay, self, neighbor, ws, wn }) {
             ? "Rerata pesan tetangga (128D)"
             : "Representasi hasil (64D)"}
       </b>
-      <Bars data={step < 3 ? x[i] : step < 5 ? mean : z} />
+      <div data-tour="gnn-bars">
+        <Bars data={step < 3 ? x[i] : step < 5 ? mean : z} />
+      </div>
       <Stat label="z₁ simulasi" value={fmt(z[0], 6)} />
       <Stat label="z₁ tersimpan" value={fmt(act[0], 6)} />
       <Stat
@@ -1134,7 +1293,20 @@ function Cluster() {
         c,
         guided,
       ),
-    [core, rows, predictions, metrics, forms, i, run, compare, model, seed, c, guided],
+    [
+      core,
+      rows,
+      predictions,
+      metrics,
+      forms,
+      i,
+      run,
+      compare,
+      model,
+      seed,
+      c,
+      guided,
+    ],
   );
   return (
     <>
@@ -1189,7 +1361,7 @@ function Cluster() {
           {members.length - mode.observed} kosong.
         </p>
       )}
-      <div className="list">
+      <div className="list" data-tour="cluster-members">
         {members.map((r) => (
           <button
             className={r.index === i ? "chosen" : ""}
@@ -1248,7 +1420,21 @@ function Anomalies({ ranking, det }) {
         run,
         guided,
       ),
-    [core, rows, predictions, metrics, forms, reference, cards, i, det, model, seed, run, guided],
+    [
+      core,
+      rows,
+      predictions,
+      metrics,
+      forms,
+      reference,
+      cards,
+      i,
+      det,
+      model,
+      seed,
+      run,
+      guided,
+    ],
   );
   const row = rows[i],
     card = cards?.find((c) => c.index === i);

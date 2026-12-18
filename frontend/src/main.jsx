@@ -19,9 +19,12 @@ import {
 import { pages, Header, Nav, GuidedTrail } from "./ui";
 import { runName } from "./science.mjs";
 import { moduleMeta } from "./glossary.mjs";
+import { DirectorProvider, StoryOverlay } from "./director.jsx";
 import Discover from "./story";
 import "./base.css";
 import "./work.css";
+import "./reading.css";
+import "./director.css";
 const Workspace = lazy(() => import("./workspace"));
 function route() {
   return location.hash.slice(1).split("/")[0] || "discover";
@@ -48,8 +51,15 @@ function App({ core }) {
       : "guided",
   );
   const [trailOpen, setTrailState] = useState(
-    () => readPref("linguagraph:trail", "1") !== "0",
+    () => readPref("linguagraph:trail", "0") !== "0",
   );
+  const [large, setLarge] = useState(
+    () => readPref("linguagraph:large", "0") === "1",
+  );
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("largeReading", large);
+    writePref("linguagraph:large", large ? "1" : "0");
+  }, [large]);
   const [visited, setVisited] = useState(() => new Set([route()]));
   const guided = viewMode === "guided";
   const setViewMode = (next) => {
@@ -88,7 +98,9 @@ function App({ core }) {
     if (j === other) setOther(i);
     setI(j);
   };
-  const compare = (a, b) => {
+  const [firstConcept, setFirstConcept] = useState(0);
+  const compare = (a, b, concept = 0) => {
+    setFirstConcept(concept);
     setI(a);
     setOther(b);
     location.hash = "lexical";
@@ -126,6 +138,8 @@ function App({ core }) {
     viewMode,
     setViewMode,
     guided,
+    large,
+    setLarge,
     trailOpen,
     setTrailOpen,
     visited,
@@ -144,6 +158,7 @@ function App({ core }) {
     other,
     setOther,
     compare,
+    firstConcept,
     run,
     seed,
     model,
@@ -154,24 +169,27 @@ function App({ core }) {
   };
   return (
     <Context.Provider value={state}>
-      <a className="skip" href="#overview">
-        Lewati cerita
-      </a>
-      <Header />
-      <div className="shutter" key={page} aria-hidden="true" />
-      {story ? (
-        <Discover />
-      ) : (
-        <div className="workspace">
-          <Nav />
-          <div className="workBody">
-            {guided && trailOpen && <GuidedTrail />}
-            <Suspense fallback={<Loading />}>
-              {metrics && predictions ? <Workspace /> : <Loading />}
-            </Suspense>
+      <DirectorProvider>
+        <a className="skip" href="#overview">
+          Lewati cerita
+        </a>
+        <Header />
+        <div className="shutter" key={page} aria-hidden="true" />
+        {story ? (
+          <Discover />
+        ) : (
+          <div className="workspace">
+            <Nav />
+            <div className="workBody">
+              {guided && trailOpen && <GuidedTrail />}
+              <Suspense fallback={<Loading />}>
+                {metrics && predictions ? <Workspace /> : <Loading />}
+              </Suspense>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+        <StoryOverlay />
+      </DirectorProvider>
     </Context.Provider>
   );
 }

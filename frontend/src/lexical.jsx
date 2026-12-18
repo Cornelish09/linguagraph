@@ -1,6 +1,7 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import { ArrowLeftRight } from "lucide-react";
 import { useApp, useResource, Loading } from "./store";
+import { useDirector } from "./director.jsx";
 import {
   NodeSelect,
   Intro,
@@ -24,6 +25,7 @@ export default function Lexical() {
     pick,
     other,
     setOther,
+    firstConcept,
   } = useApp();
   const { nodes, by } = core;
   const forms = useResource("forms"),
@@ -31,14 +33,31 @@ export default function Lexical() {
     ldn = useResource("ldn");
   const [wide, setWide] = useState(false),
     [q, search] = useState(""),
-    [c, set] = useState(0),
+    [c, set] = useState(firstConcept),
     [type, filter] = useState("all");
+  const dir = useDirector();
+  const drawerRef = useRef(null);
+  const [replayNonce, setReplayNonce] = useState(0);
   const [la, l] = useState(0),
     [rb, r] = useState(0);
   useEffect(() => {
     l(0);
     r(0);
   }, [i, other]);
+  useEffect(() => {
+    const cmd = dir?.cueCommand;
+    if (!cmd) return;
+    if (cmd.concept !== undefined) {
+      setWide(false);
+      set(cmd.concept);
+      l(0);
+      r(0);
+    }
+    if (cmd.replayAlign) setReplayNonce((n) => n + 1);
+    if (cmd.drawerOpen !== undefined && drawerRef.current) {
+      drawerRef.current.open = Boolean(cmd.drawerOpen);
+    }
+  }, [dir?.cueCommand?.seq]);
   const list = useMemo(() => {
     if (!forms) return [];
     const { grid, mapping } = forms;
@@ -232,12 +251,12 @@ export default function Lexical() {
           )}
 
           {guided ? (
-            <details className="techDrawer">
+            <details className="techDrawer" ref={drawerRef}>
               <summary>
-                Lihat metrik jarak lengkap ·{" "}
+                Lihat cara menghitung perbedaan ·{" "}
                 {pairs.shared[position]}/{mapping.length} konsep · LDND{" "}
                 {fmt(dist, 3)}
-                {edge ? ` · Bobot ${fmt(edge.weight, 3)}` : " · Tanpa edge"}
+                {edge ? ` · Bobot ${fmt(edge.weight, 3)}` : " · Tanpa garis"}
               </summary>
               <div className="figures">
                 <Stat
@@ -253,7 +272,7 @@ export default function Lexical() {
                   value={fmt(dist, 5)}
                 />
                 <Stat
-                  label={<Term id="bobot">Bobot edge</Term>}
+                  label={<Term id="bobot">Kekuatan hubungan</Term>}
                   value={edge ? fmt(edge.weight, 5) : "Tanpa edge"}
                 />
               </div>
@@ -335,6 +354,7 @@ export default function Lexical() {
               {A && B ? (
                 <>
                   <Alignment
+                    key={A.id + "-" + B.id + "-" + replayNonce}
                     a={A}
                     b={B}
                     labelA={clean(nodes[i].id)}
@@ -402,6 +422,7 @@ export default function Lexical() {
                   .map(({ a, b, j, ld }) => (
                     <button
                       key={j}
+                      data-tour={"concept-" + terms[j]}
                       className={"wordrow " + (c === j ? "chosen" : "")}
                       onClick={() => select(j)}
                     >

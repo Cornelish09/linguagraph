@@ -37,6 +37,8 @@ import {
   Compass,
   Info,
 } from "lucide-react";
+import { Lesson } from "./reading";
+import { TourLaunchButton } from "./director.jsx";
 import { useApp } from "./store";
 import { unique, clean, fmt, matchVarieties } from "./science.mjs";
 import { glossary, moduleMeta, explorationSteps } from "./glossary.mjs";
@@ -67,18 +69,18 @@ export function ModeSwitch({ full = false }) {
       <button
         type="button"
         aria-pressed={viewMode === "guided"}
-        title="Mode Panduan: visual lebih dulu dengan penjelasan natural"
+        title="Cerita menjelaskan gambar lewat contoh sehari-hari"
         onClick={() => setViewMode("guided")}
       >
-        {full ? "Mode Panduan" : "Panduan"}
+        <BookOpen size={18} aria-hidden="true" /> Cerita
       </button>
       <button
         type="button"
         aria-pressed={viewMode === "research"}
-        title="Mode Riset: metrik penuh, rumus, dan metadata eksperimen"
+        title="Analisis menampilkan ukuran, rumus, dan rincian percobaan"
         onClick={() => setViewMode("research")}
       >
-        {full ? "Mode Riset" : "Riset"}
+        <ChartNoAxesColumn size={18} aria-hidden="true" /> Analisis
       </button>
     </div>
   );
@@ -167,7 +169,7 @@ export function InsightBox({ insight, compact = false }) {
                 className="link inlineSwitch"
                 onClick={() => setViewMode("research")}
               >
-                Buka Mode Riset
+                Buka Analisis
               </button>
             )}
           </div>
@@ -195,7 +197,7 @@ export function GuidedTrail() {
   const promptText =
     idx >= 0
       ? explorationSteps[idx].prompt
-      : "Alur panduan 8 langkah — pilih nomor atau lanjutkan ke tahap berikutnya.";
+      : "Ikuti cerita 8 langkah — pilih nomor atau lanjutkan ke tahap berikutnya.";
   const nextStep =
     idx >= 0
       ? idx < explorationSteps.length - 1
@@ -204,13 +206,21 @@ export function GuidedTrail() {
       : firstUnseen;
   const nextPrefix = idx >= 0 || visited.size > 0 ? "Lanjut: " : "Mulai: ";
   return (
-    <div className="guidedTrail" role="region" aria-label="Alur eksplorasi panduan">
+    <div
+      className="guidedTrail"
+      role="region"
+      aria-label="Alur eksplorasi cerita"
+    >
       <div className="trailInfo">
         <Compass size={16} aria-hidden="true" />
         <span className="trailVar">{clean(nodes[i].id)}</span>
         <span className="trailPrompt">{promptText}</span>
       </div>
-      <div className="trailSteps" role="navigation" aria-label="Langkah eksplorasi">
+      <div
+        className="trailSteps"
+        role="navigation"
+        aria-label="Langkah eksplorasi"
+      >
         {explorationSteps.map((s, k) => (
           <a
             key={s.id}
@@ -232,7 +242,7 @@ export function GuidedTrail() {
           </a>
         )}
         <Icon
-          title="Sembunyikan panduan eksplorasi"
+          title="Sembunyikan alur cerita"
           icon={X}
           onClick={() => setTrailOpen(false)}
         />
@@ -258,6 +268,11 @@ export function Nav({ close }) {
   const { page, guided, trailOpen, setTrailOpen } = useApp();
   return (
     <nav aria-label="Modul" className="side">
+      {guided && (
+        <div onClick={close}>
+          <TourLaunchButton variant="sidebar" />
+        </div>
+      )}
       {Object.entries(pages).map(([id, [fallback, Glyph]]) => {
         const label =
           moduleMeta[id]?.[guided ? "guidedLabel" : "researchLabel"] ||
@@ -265,6 +280,7 @@ export function Nav({ close }) {
         return (
           <a
             href={"#" + id}
+            data-tour={"nav-" + id}
             aria-current={page === id ? "page" : undefined}
             key={id}
             onClick={close}
@@ -274,13 +290,16 @@ export function Nav({ close }) {
           </a>
         );
       })}
-      {guided && !trailOpen && !close && (
+      {guided && !trailOpen && (
         <button
           type="button"
           className="trailRestore"
-          onClick={() => setTrailOpen(true)}
+          onClick={() => {
+            setTrailOpen(true);
+            close?.();
+          }}
         >
-          <Compass size={15} /> Alur panduan
+          <Compass size={15} /> Ikuti cerita
         </button>
       )}
     </nav>
@@ -289,6 +308,9 @@ export function Nav({ close }) {
 export function Header() {
   const {
     page,
+    guided,
+    large,
+    setLarge,
     quality,
     setQuality,
     reduced,
@@ -335,16 +357,16 @@ export function Header() {
             className={story ? "active" : ""}
             href="#discover/1"
           >
-            Discover
+            {guided ? "Beranda" : "Discover"}
           </a>
           <a
             className={!story && page !== "method" ? "active" : ""}
             href="#overview"
           >
-            Explore
+            {guided ? "Jelajahi" : "Explore"}
           </a>
           <a className={page === "method" ? "active" : ""} href="#method">
-            Metodologi
+            {guided ? "Tentang data" : "Metodologi"}
           </a>
         </nav>
         <div className="row">
@@ -360,7 +382,7 @@ export function Header() {
             className="outline open"
             href={story ? "#overview" : "#discover/1"}
           >
-            {story ? "Ruang riset" : "Discover"} <ArrowUpRight size={17} />
+            {story ? "Jelajahi" : "Beranda"} <ArrowUpRight size={17} />
           </a>
           <span className="mobile">
             <Icon title="Menu" icon={Menu} onClick={() => show(true)} />
@@ -382,7 +404,7 @@ export function Header() {
             <>
               <ModeSwitch full />
               <a className="outline" href="#discover/1" onClick={close}>
-                Discover
+                {guided ? "Beranda" : "Discover"}
               </a>
               <Nav close={close} />
             </>
@@ -392,6 +414,22 @@ export function Header() {
                 <label>Mode penyajian</label>
                 <ModeSwitch full />
               </div>
+              {guided && (
+                <section className="readerOptions">
+                  <p>
+                    Cerita menjelaskan gambar lewat contoh kata. Analisis
+                    menyajikan perhitungan dan hasil percobaan.
+                  </p>
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={large}
+                      onChange={(event) => setLarge(event.target.checked)}
+                    />
+                    Perbesar teks Cerita
+                  </label>
+                </section>
+              )}
               <label>
                 Kualitas render
                 <select
@@ -582,7 +620,11 @@ export function Stage({ scene, extra, children }) {
     <section
       ref={host}
       className={
-        "stage " + (full ? "full " : "") + (scene.geo ? "earth" : "space")
+        "stage " +
+        (full ? "full " : "") +
+        (scene.geo ? "earth" : "space") +
+        (scene.reading ? " atlasGraph" : "") +
+        (scene.opening ? " openingMap" : "")
       }
       aria-label="Visualisasi interaktif"
     >
@@ -724,7 +766,7 @@ export function Finder({ onPick, outside }) {
   return (
     <div className="varietySearch">
       <div className="searchLabel">
-        <label htmlFor={id}>Varietas</label>
+        <label htmlFor={id}>Cari bahasa</label>
         <small>{current.gc}</small>
       </div>
       <div className="finder">
@@ -738,7 +780,7 @@ export function Finder({ onPick, outside }) {
           aria-activedescendant={
             open && active >= 0 ? id + "-" + active : undefined
           }
-          aria-label="Cari varietas"
+          aria-label="Cari bahasa atau varietas"
           autoComplete="off"
           spellCheck={false}
           ref={field}
@@ -753,7 +795,7 @@ export function Finder({ onPick, outside }) {
           <div className="searchPop">
             <div role="status">
               {!hits.length
-                ? "Bahasa yang kamu cari belum ditemukan. Coba nama lain atau Glottocode."
+                ? "Nama belum ditemukan. Coba nama lain atau kode bahasa."
                 : prompt
                   ? "Pilih salah satu hasil di bawah"
                   : hits.length + " hasil · ↑ ↓ pilih · Enter konfirmasi"}
@@ -806,6 +848,7 @@ export function Bands({ items, value, set }) {
 export function Models({ only, upgma = false }) {
   const {
     core: { catalog },
+    guided,
     metrics,
     model,
     seed,
@@ -823,8 +866,9 @@ export function Models({ only, upgma = false }) {
     <div className="models">
       {!only && (
         <label>
-          Model
+          {guided ? "Cara menghitung" : "Model"}
           <select
+            aria-label={guided ? "Cara menghitung (Model)" : "Model"}
             value={model}
             onChange={(e) => switchModel(e.target.value, 0)}
           >
@@ -835,14 +879,17 @@ export function Models({ only, upgma = false }) {
         </label>
       )}
       <label>
-        Seed
+        {guided ? "Ulangan" : "Seed"}
         <select
+          aria-label={guided ? "Ulangan (Seed)" : "Seed"}
           value={seed}
           disabled={seeds.length <= 1}
           onChange={(e) => switchModel(model, +e.target.value)}
         >
           {seeds.map((r) => (
-            <option key={r.seed}>{r.seed}</option>
+            <option key={r.seed} value={r.seed}>
+              {r.seed}
+            </option>
           ))}
         </select>
       </label>
@@ -869,6 +916,7 @@ export function Intro({ title, children }) {
   return (
     <div className="intro">
       <h1>{title}</h1>
+      <Lesson />
       {children && <p>{children}</p>}
     </div>
   );

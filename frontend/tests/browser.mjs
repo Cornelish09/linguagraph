@@ -282,7 +282,11 @@ async function walkthrough(p) {
       if (c === 6) await shot("chapter-7");
       if (c === 4 || c === 2) await shot("chapter-" + (c + 1));
     }
-    await p.getByText("Masuk ruang riset").click();
+    await p
+      .getByText("Jelajahi data", { exact: true })
+      .filter({ visible: true })
+      .last()
+      .click();
     await sel(".overview").waitFor();
     await wait(710);
     await shot("overview");
@@ -341,6 +345,39 @@ async function explore(p) {
   await sel(".finder input").fill("achi1257");
   await sel(".finder input").press("Enter");
   await wait(950);
+  await sel(".reading tbody tr").first().waitFor();
+  assert.match(await sel(".reading").innerText(), /5 ragam bahasa/);
+  await graphPixels(p, "ACEH / Cerita");
+  await shot("cerita");
+  await button("Pengaturan tampilan").click();
+  assert.equal(
+    await sel('.readerOptions [aria-label="Tema Cerita"]').count(),
+    0,
+  );
+  await p.getByLabel("Perbesar teks Cerita").check();
+  await button("Selesai").click();
+  await p.reload();
+  await sel(".reading tbody tr").first().waitFor();
+  assert.equal(await sel("html.largeReading[data-mode=guided]").count(), 1);
+  await button("Pengaturan tampilan").click();
+  assert.equal(
+    await sel("header .logo").evaluate((el) =>
+      getComputedStyle(el).fontFamily.includes("Manrope"),
+    ),
+    true,
+  );
+  await p.getByLabel("Perbesar teks Cerita").uncheck();
+  await button("Selesai").click();
+  const example = await sel(".reading tbody th").first().innerText();
+  await button("Bandingkan kata").click();
+  await sel(".alignment").waitFor();
+  assert.equal(await sel(".compareGrid h2").first().innerText(), example);
+  await go("graph", 1000);
+  await sel(".scopeSwitch button").last().click();
+  await wait(1100);
+  await graphPixels(p, "ACEH / Cerita lengkap");
+  await sel("header .modeSwitch button").nth(1).click();
+  await wait(1100);
   await graphPixels(p, "ACEH / network");
   await shot("graph");
   const canvas = sel("canvas");
@@ -436,6 +473,7 @@ async function explore(p) {
   await sel(".profile h2").filter({ hasText: "GAYO" }).waitFor();
   await sel("input[type=range]").first().press("ArrowRight");
   await sel(".neighbors .icon").first().click();
+  await sel("header .modeSwitch button").nth(0).click();
   await sel(".alignment").waitFor();
   await sel(".insightBox").waitFor();
   await sel(".lexHighlights").waitFor();
@@ -452,6 +490,7 @@ async function explore(p) {
     await p.evaluate(() => document.documentElement.dataset.mode),
     "guided",
   );
+  await sel(".trailRestore").click();
   await sel(".guidedTrail").waitFor();
   await sel("header .modeSwitch button").nth(1).click();
   assert.equal(
@@ -489,10 +528,7 @@ async function explore(p) {
   await shot("knn");
   await sel(".simBanner button").click();
   await wait(500);
-  assert.equal(
-    await sel(".inspector .stat b").first().textContent(),
-    initial,
-  );
+  assert.equal(await sel(".inspector .stat b").first().textContent(), initial);
   await go("gnn");
   await sel(".history").waitFor();
   await button("Simulasi").click();
@@ -550,7 +586,7 @@ async function explore(p) {
   await p.getByLabel("Model").selectOption("GraphSAGE");
   await wait(400);
   await sel(".inspector label")
-    .filter({ hasText: "Klaster ·" })
+    .filter({ hasText: "Kelompok ·" })
     .locator("select")
     .selectOption({ index: 1 });
   await wait(940);
@@ -660,8 +696,32 @@ async function devices() {
         "knn",
         "embedding",
         "atlas",
-      ])
-        await go(route, 180);
+      ]) {
+        await go(route, 250);
+        if (route === "overview") {
+          await wait(650);
+          const view = await sel(".overviewSpread").evaluate((el) => {
+            const title = el.querySelector("h1").getBoundingClientRect();
+            const label = el
+              .querySelector(".tag:not([hidden]) span")
+              ?.getBoundingClientRect();
+            return {
+              labelClear: Boolean(
+                label && (label.left > title.right || label.top > title.bottom),
+              ),
+              theme: getComputedStyle(el).backgroundColor,
+            };
+          });
+          assert.ok(view.labelClear, "Title and map label at " + width);
+          assert.equal(view.theme, "rgb(4, 8, 17)");
+          if (width === 375 || width === 1024) await shot("ringkasan-" + width);
+        }
+        if (route === "graph" && width <= 375) {
+          await wait(1050);
+          assert.equal(await sel(".atlasGraph .tag:not([hidden])").count(), 6);
+          await shot("cerita-" + width);
+        }
+      }
       if (width === 375) await shot("mobile-atlas");
     }
     log("6 viewports, 12 modules and Discover");

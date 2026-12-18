@@ -2,11 +2,11 @@
 
 Situs statis v2.2 (*Human Intelligence Experience*) dalam bahasa Indonesia — peningkatan inkremental dari v2.0 dan v2.1 tanpa membangun ulang aplikasi. [Progres dan bukti QA](PROGRESS.md) mencatat baseline v2.0, penyempurnaan v2.1, peningkatan komunikasi ilmiah v2.2, bukti sebelum–sesudah, protokol pengujian pengguna (`qa/v2.2/USABILITY_PROTOCOL.md`), dan batas verifikasi. Backend v1.0 tetap sepenuhnya read-only dan dapat digunakan tanpa frontend.
 
-## Mode Panduan & Mode Riset
+## Cerita dan Analisis
 
-- **Mode Panduan** (bawaan pengguna baru): menyajikan penjelasan bahasa Indonesia yang natural dan visual-first lebih dahulu, label menu yang dekat dengan tujuan eksplorasi, alur panduan 8 langkah yang opsional dan dapat disembunyikan, contoh kosakata sorotan (identik / paling dekat / paling berbeda / kosong), serta rincian teknis yang tetap dapat dibuka langsung dari halaman tanpa berpindah mode.
-- **Mode Riset**: menampilkan seluruh angka eksak, konfigurasi model, rumus GraphSAGE terbuka, tabel metrik lengkap, cakupan, dan provenans sejak awal.
-- Perpindahan mode tersedia di header (`Panduan` / `Riset`) dan menu perangkat kecil, tersimpan di `localStorage` (`linguagraph:viewMode`), dan tidak memuat ulang halaman maupun membangun ulang kanvas 3D — pilihan varietas, pasangan pembanding, model, seed, filter, klaster, detektor, kamera, dan tahap simulasi tetap terjaga.
+- **Cerita** menjadi tampilan awal. Di Jaringan, pilih bahasa, titik atau garis. Panel menerangkan hubungan langsung dan memilih dua contoh dengan jarak edit terkecil dari bentuk pertama yang tersedia untuk tiap arti bersama. Klik **Bandingkan kata** untuk membuka pasangan dan contoh pertama. Pemilihan contoh ini hanya untuk ilustrasi. Hitungan LDND tetap berasal dari ekspor backend.
+- **Analisis** menampilkan metrik, parameter percobaan, rumus dan sumber data. Keduanya memakai artefak yang sama.
+- Gunakan sakelar di bagian atas atau menu ponsel. Saat beralih, pilihan bahasa dan model tetap tersedia. Kamera menyesuaikan tampilan jaringan masing-masing mode. **Ikuti cerita** membuka alur delapan langkah. Kedua mode menggunakan warna gelap dan biru LinguaGraph. Pengaturan menyediakan pilihan memperbesar teks Cerita di Jelajahi. Preferensi tersimpan di peramban.
 - **Scientific Insight Engine** (`src/insights.mjs`): mesin interpretasi deterministik berbasis aturan murni (tanpa LLM atau API eksternal) yang menghitung penjelasan dinamis dari artefak riset aktual dan state aktif di 12 modul Explore, disertai glosarium bersama (`src/glossary.mjs`) dengan tooltip definisi langsung di istilah kunci.
 
 ## Menjalankan
@@ -18,7 +18,7 @@ npm ci
 npm run dev -- --host 127.0.0.1
 ```
 
-Buka [halaman awal](http://127.0.0.1:5173/). Di Discover, gulir atau pilih garis bab. Seret globe untuk memutar dan klik titik untuk membuka identitas varietas. Tombol jeda menghentikan gerakan otomatis. Ikon pengaturan memilih kualitas dan preferensi gerakan. Jika ingin langsung ke data, pilih Explore atau Jelajahi jaringan.
+Buka [halaman awal](http://127.0.0.1:5173/). Di Discover, gulir atau pilih garis bab. Seret globe untuk memutar dan klik titik untuk membuka identitas varietas. Tombol jeda menghentikan gerakan otomatis. Ikon pengaturan memilih kualitas dan preferensi gerakan. Jika ingin langsung ke data, pilih Jelajahi atau Explore.
 
 Di Explore, pilih varietas melalui pencarian atau Glottocode. Pada graf gunakan seret untuk orbit, Shift + seret untuk pan, roda untuk zoom, dan klik titik atau garis (tersedia baik di mode Jaringan maupun Tetangga). Gunakan panah kiri/kanan saat kanvas terfokus, tombol +/−, tombol `0` untuk atur ulang kamera, kontrol kamera, atau daftar varietas sebagai alternatif. Panel di bawah kanvas dapat digulir pada perangkat kecil. Kontrol kamera ada di tepi kanvas. ID pilihan dibagikan selama sesi, URL hash membuka modul dan bab. Memuat ulang mengembalikan pilihan default.
 

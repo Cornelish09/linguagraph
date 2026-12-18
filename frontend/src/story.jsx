@@ -23,7 +23,7 @@ export const chapters = [
   "Pesan tetangga",
   "Pola klaster",
   "Pencilan leksikal",
-  "Ruang riset",
+  "Jelajahi data",
 ];
 function chapter() {
   return Math.min(
@@ -515,7 +515,7 @@ export default function Discover() {
                 </a>
               </div>
               <CTA to="overview" onClick={() => open()}>
-                Masuk ruang riset
+                Jelajahi data
               </CTA>
             </>
           )}

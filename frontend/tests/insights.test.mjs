@@ -7,8 +7,19 @@ import {
   aggregate,
   align,
   pairIndex,
+  terms,
 } from "../src/science.mjs";
 import { glossary, moduleMeta, explorationSteps } from "../src/glossary.mjs";
+import {
+  STORY_DURATION,
+  storyChapters,
+  storySubtitles,
+  storyCues,
+  activeChapterAt,
+  activeSubtitleAt,
+  activeCueIndexAt,
+  formatClock,
+} from "../src/director.mjs";
 import {
   pairDistribution,
   percentileCloser,
@@ -344,4 +355,31 @@ test("all remaining module insight functions produce valid data-grounded explana
 
   const met = methodInsight(core, true);
   assert.ok(met.takeaway.includes("445"));
+});
+
+test("Ghost Director cue sheet, chapters, subtitles, and variety references align with real data", () => {
+  assert.equal(storyChapters.length, 8);
+  assert.ok(storySubtitles.length >= 20);
+  assert.ok(storyCues.length >= 25);
+
+  // Monotonic chapter and cue ordering within STORY_DURATION
+  for (let k = 0; k < storyChapters.length; k++) {
+    const ch = storyChapters[k];
+    assert.ok(ch.start >= 0 && ch.end > ch.start && ch.end <= STORY_DURATION + 0.01);
+    if (k > 0) assert.equal(ch.start, storyChapters[k - 1].end);
+  }
+  for (let k = 0; k < storyCues.length; k++) {
+    const c = storyCues[k];
+    assert.ok(c.at >= 0 && c.at <= STORY_DURATION);
+    if (k > 0) assert.ok(c.at >= storyCues[k - 1].at, `Cue ${c.id} out of order`);
+    if (c.variety) assert.ok(core.index(c.variety) >= 0, `Unknown variety ${c.variety}`);
+    if (c.other) assert.ok(core.index(c.other) >= 0, `Unknown other ${c.other}`);
+    if (c.concept) assert.ok(terms.includes(c.concept), `Unknown concept ${c.concept}`);
+  }
+  assert.equal(activeChapterAt(0), 0);
+  assert.equal(activeChapterAt(100), 4);
+  assert.equal(activeChapterAt(176), 7);
+  assert.ok(activeSubtitleAt(100).text.includes("pulsa cahaya"));
+  assert.equal(storyCues[activeCueIndexAt(100)].id, "s5-pulse");
+  assert.equal(formatClock(185), "03:05");
 });
