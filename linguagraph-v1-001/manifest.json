@@ -1,0 +1,145 @@
+{
+  "experiment_id": "linguagraph-v1-001",
+  "status": "local_research",
+  "schema_version": 2,
+  "counts": {
+    "nodes": 445,
+    "edges": 1623,
+    "concepts": 40,
+    "valid_pairs": 98754
+  },
+  "provenance": {
+    "experiment_id": "linguagraph-v1-001",
+    "checked": "2026-12-17",
+    "asjp": {
+      "version": "v21",
+      "editors": "Wichmann, Holman, Brown, Dryer & Ran (2025)",
+      "license": "CC BY 4.0",
+      "url": "https://github.com/lexibank/asjp/tree/v21",
+      "doi": "10.5281/zenodo.16736409",
+      "commit": "012795349540ba0dabfdcf2be16f2e77622f62d6",
+      "files": {
+        "forms": {
+          "sha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+          "git_blob_lf": "fdbf78a6b8a336585b48461b40c2fe9836fa221a"
+        },
+        "languages": {
+          "sha256": "83930e61a244052e74ebc864a8f2d549801874f636b15a531fb2fd26e1c6fbb3",
+          "git_blob_lf": "59bfa9f4ca4999fd86f647e762d0db790892321d"
+        },
+        "parameters": {
+          "sha256": "f1379101d93aba2f2a2e211ea6978b840bc83ae89f06bc146bbc80b487464e9f",
+          "git_blob_lf": "26a784b19561857014b5b933986e22102455f506"
+        }
+      }
+    },
+    "glottolog": {
+      "version": "5.4",
+      "license": "CC BY 4.0",
+      "citation": "Hammarström, Forkel, Haspelmath & Bank, Glottolog 5.4",
+      "url": "https://zenodo.org/records/24104033/files/tree_glottolog_newick.txt?download=1",
+      "sha256": "c790f06e107a1283c3d398bfe653512e013351fbcb052a095e681b29b44a7ae9",
+      "status": "public reconstruction candidate, not authenticated as historical original"
+    },
+    "historical_id": "devika-legacy-38-concepts",
+    "legacy_manifest": "bebf025dcfbb9f3d20acf90cd2c8ec4b0a0171893234773acd1f96e9237af199"
+  },
+  "model_runs": [
+    "alt_k-GraphSAGE-0",
+    "ldn-GraphSAGE-0",
+    "main-FeatureOnly-0",
+    "main-FeatureOnly-1",
+    "main-FeatureOnly-2",
+    "main-FixedMean-0",
+    "main-GraRep-0",
+    "main-GraRep-1",
+    "main-GraRep-2",
+    "main-GraphSAGE-0",
+    "main-GraphSAGE-1",
+    "main-GraphSAGE-2",
+    "main-Lexical-0",
+    "main-Node2Vec-0",
+    "main-Node2Vec-1",
+    "main-Node2Vec-2",
+    "main-SDNE-0",
+    "main-SDNE-1",
+    "main-SDNE-2",
+    "main-UPGMA-0",
+    "omit-GraphSAGE-0",
+    "subset-GraphSAGE-0",
+    "two_layers-GraphSAGE-0"
+  ],
+  "models": [
+    "AdamicAdar",
+    "CommonNeighbors",
+    "FeatureOnly",
+    "FixedMean",
+    "GraRep",
+    "GraphSAGE",
+    "Lexical",
+    "Node2Vec",
+    "SDNE",
+    "UPGMA"
+  ],
+  "primary": "main-GraphSAGE-0",
+  "top": 23,
+  "selection": {
+    "rule": "Connected before bridges, min degree >= 5, density <= 0.06. Maximize observed edge Jaccard under drop every fifth concept, ties prefer fewer edges then smaller k. Fallback minimum bridges then isolates then stability.",
+    "choice": {
+      "k": 5,
+      "mode": "union",
+      "bridge": false,
+      "sigma": 0.5729997116649471,
+      "n": 445,
+      "edges": 1623,
+      "components": 1,
+      "isolates": 0,
+      "density": 0.0164287883389007,
+      "min_degree": 5,
+      "median": 6.0,
+      "mean": 7.29438202247191,
+      "p95": 14.0,
+      "max_degree": 32,
+      "hub_ratio": 4.386937769562539,
+      "added": 0,
+      "stability": 0.7121052631578947
+    }
+  },
+  "limitations": [
+    "Kandidat rekonstruksi Glottolog 5.4.",
+    "Jarak leksikal tidak membuktikan kekerabatan atau kontak.",
+    "Peringkat pencilan terpisah tanpa ground truth. Isolation Forest sensitif terhadap seed.",
+    "LDND dapat melebihi satu. Bobot Gaussian bukan persentase.",
+    "ID klaster lokal per run. K lexical mencapai batas."
+  ],
+  "resources": {
+    "nodes": {
+      "path": "nodes.json",
+      "sha256": "15f3002bf31e6f8bb231112228f2768da8da9761c15d1ef0733bce7b08dc8740"
+    },
+    "edges": {
+      "path": "edges.json",
+      "sha256": "3da74c4016145c11520d054be1c1c4cbbb3f264c3c025a6912b935e92b572a81"
+    },
+    "pairs": {
+      "path": "pairs.json",
+      "sha256": "80d6f6897b66c6e0e6cb551f3af918b99120fbc0d7ee546f85fe1784c97f03dd"
+    },
+    "forms": {
+      "path": "forms.json",
+      "sha256": "b1d29db4338ea38e6b87b7e552fb03ae232e7c6f9c552068aa019a1e4c7b7426"
+    },
+    "evidence": {
+      "path": "evidence.json",
+      "sha256": "cf7369f9155696c9bb581e1d506fcb0bff9b50f2f441262b55c87fc5bbdd08d2"
+    },
+    "predictions": {
+      "path": "predictions.json",
+      "sha256": "c1fe64ada544522d5bf7aac0563fb6b30f5a32b82bd1864814bac1dd8ba6a5d2"
+    },
+    "metrics": {
+      "path": "metrics.json",
+      "sha256": "30d5ed9ed3ac8bcd5a7c1cd4faddfbbe737e840df4c5611b9678eb2fdd836641"
+    }
+  }
+}
