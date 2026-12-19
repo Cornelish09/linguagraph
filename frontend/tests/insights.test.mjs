@@ -18,6 +18,7 @@ import {
   activeChapterAt,
   activeSubtitleAt,
   activeCueIndexAt,
+  stateAtTime,
   formatClock,
 } from "../src/director.mjs";
 import {
@@ -382,4 +383,51 @@ test("Ghost Director cue sheet, chapters, subtitles, and variety references alig
   assert.ok(activeSubtitleAt(100).text.includes("pulsa cahaya"));
   assert.equal(storyCues[activeCueIndexAt(100)].id, "s5-pulse");
   assert.equal(formatClock(185), "03:05");
+
+  // Single-pass stateAtTime accumulation guarantees exact audio-synced visual states
+  const sMapContrast = stateAtTime(33);
+  assert.equal(sMapContrast.chapter, 1);
+  assert.equal(sMapContrast.mapMode, "contrast");
+  assert.equal(sMapContrast.variety, "MENTAWAI");
+
+  const sMapBridge = stateAtTime(40);
+  assert.equal(sMapBridge.chapter, 1);
+  assert.equal(sMapBridge.mapMode, "bridge");
+  assert.equal(sMapBridge.variety, "MALAY");
+  assert.equal(sMapBridge.other, "MALAY_PAPUAN");
+
+  const sKnnFull = stateAtTime(75);
+  assert.equal(sKnnFull.chapter, 3);
+  assert.equal(sKnnFull.knnView, "network");
+  assert.equal(sKnnFull.knnMode, "union");
+
+  const sMidKnn = stateAtTime(82);
+  assert.equal(sMidKnn.chapter, 3);
+  assert.equal(sMidKnn.knnView, "network");
+  assert.equal(sMidKnn.knnMode, "mutual");
+  assert.equal(sMidKnn.knnK, 3);
+
+  const sMidGnn = stateAtTime(100);
+  assert.equal(sMidGnn.chapter, 4);
+  assert.equal(sMidGnn.gnnStep, 3);
+  assert.equal(sMidGnn.variety, "MINANGKABAU");
+
+  const sClusterAll = stateAtTime(113);
+  assert.equal(sClusterAll.chapter, 5);
+  assert.equal(sClusterAll.clusterView, "all");
+
+  const sClusterFocus = stateAtTime(121);
+  assert.equal(sClusterFocus.chapter, 5);
+  assert.equal(sClusterFocus.clusterView, "focus");
+  assert.equal(sClusterFocus.variety, "MALAY");
+
+  const sMidLex = stateAtTime(60);
+  assert.equal(sMidLex.chapter, 2);
+  assert.equal(sMidLex.concept, "hidung");
+  assert.equal(sMidLex.showLdnd, true);
+
+  const sFinale = stateAtTime(182);
+  assert.equal(sFinale.chapter, 7);
+  assert.equal(sFinale.finale, true);
+  assert.equal(sFinale.benchMetric, "pair");
 });

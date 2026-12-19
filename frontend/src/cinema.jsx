@@ -1,40 +1,28 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import {
-  Sparkles,
-  MapPin,
-  Network,
-  Cpu,
-  Layers,
-  ScanSearch,
-  BarChart3,
-  ArrowRight,
-  AlertTriangle,
-  CheckCircle2,
-  Compass,
-} from "lucide-react";
+import { ArrowRight, RotateCcw, X } from "lucide-react";
 import { useApp, useResource } from "./store";
 import { Stage, Bars, Finder } from "./ui";
 import { Alignment } from "./story";
 import { nameOf } from "./reading";
+import { fmt, terms, tint, aggregate, pairIndex } from "./science.mjs";
 import {
-  clean,
-  fmt,
-  terms,
-  tint,
-  aggregate,
-  pairIndex,
-} from "./science.mjs";
+  pairDistribution,
+  percentileCloser,
+  corpusMeanCoverage,
+} from "./insights.mjs";
 import { storyChapters } from "./director.mjs";
 
 const gnnStepMeta = [
-  { name: "Pilih pusat", desc: "Fokus pada satu bahasa beserta 128 ciri kata miliknya." },
+  { name: "Pilih pusat", desc: "Fokus satu bahasa beserta 128 ciri kata miliknya." },
   { name: "Kenali tetangga", desc: "Sorot semua bahasa yang terhubung langsung di graf." },
   { name: "Baca fitur", desc: "Setiap tetangga menyiapkan vektor ciri kosakatanya." },
-  { name: "Kirim pesan", desc: "Pulsa informasi mengalir dari seluruh tetangga ke pusat!" },
+  { name: "Kirim pesan", desc: "Pulsa cahaya mengalir dari seluruh tetangga ke pusat." },
   { name: "Rata-rata", desc: "Pesan tetangga dirata-ratakan tanpa bobot (Mean)." },
-  { name: "Transformasi", desc: "Gabungkan ciri diri + pesan tetangga lewat bobot terlatih." },
-  { name: "64 angka baru", desc: "Hasil akhir: vektor 64 angka ternormalisasi L2." },
+  { name: "Transformasi", desc: "Gabungkan ciri diri dan tetangga lewat bobot terlatih." },
+  { name: "Vektor 64D", desc: "Hasil akhir berupa 64 angka ternormalisasi L2." },
 ];
+
+const sampleWords = ["air", "mata", "hidung"];
 
 function useLiveKnn(pairs, n, k, mode) {
   const [val, setVal] = useState(null);
@@ -72,61 +60,72 @@ function useLiveKnn(pairs, n, k, mode) {
   return val;
 }
 
-export default function StoryCinema({ director }) {
-  const {
-    core,
-    i,
-    pick,
-    other,
-    setOther,
-    metrics,
-    predictions,
-  } = useApp();
+const StoryCinema = React.memo(function StoryCinema({
+  chapterIndex,
+  cueCommand,
+  playing,
+  pauseTour,
+  stopTour,
+  startTour,
+}) {
+  const { core, i, pick, metrics, predictions } = useApp();
   const { m, nodes, edges, by } = core;
-  const { chapterIndex, cueCommand, stopTour, pauseTour } = director;
 
-  // Live scene states controlled by both Ghost Director AND user clicks
+  // Live scene states driven synchronously by Ghost Director AND manual clicks
+  const [s1Beat, setS1Beat] = useState(0);
+  const [mapMode, setMapMode] = useState("corpus");
+  const [wordBeat, setWordBeat] = useState(-1);
   const [concept, setConcept] = useState(terms.indexOf("mata"));
   const [replayNonce, setReplayNonce] = useState(0);
   const [showLdnd, setShowLdnd] = useState(false);
+  const [knnView, setKnnView] = useState("star");
   const [knnMode, setKnnMode] = useState("union");
   const [knnK, setKnnK] = useState(m.selection.choice.k);
   const [gnnStep, setGnnStep] = useState(0);
+  const [clusterView, setClusterView] = useState("all");
+  const [anomBeat, setAnomBeat] = useState(0);
   const [benchMetric, setBenchMetric] = useState("auc");
+  const [benchFocus, setBenchFocus] = useState(null);
   const [finale, setFinale] = useState(false);
 
-  // Sync Ghost Director commands into live Cinema state
   useEffect(() => {
     const cmd = cueCommand;
     if (!cmd) return;
+    if (cmd.s1Beat !== undefined) setS1Beat(cmd.s1Beat);
+    if (cmd.mapMode !== undefined) setMapMode(cmd.mapMode);
+    if (cmd.wordBeat !== undefined) setWordBeat(cmd.wordBeat);
     if (cmd.concept !== undefined) setConcept(cmd.concept);
     if (cmd.replayAlign) setReplayNonce((n) => n + 1);
     if (cmd.showLdnd !== undefined) setShowLdnd(Boolean(cmd.showLdnd));
+    if (cmd.knnView !== undefined) setKnnView(cmd.knnView);
     if (cmd.knnMode !== undefined) setKnnMode(cmd.knnMode);
     if (cmd.knnK !== undefined) setKnnK(cmd.knnK);
     if (cmd.gnnStep !== undefined) setGnnStep(cmd.gnnStep);
+    if (cmd.clusterView !== undefined) setClusterView(cmd.clusterView);
+    if (cmd.anomBeat !== undefined) setAnomBeat(cmd.anomBeat);
     if (cmd.benchMetric !== undefined) setBenchMetric(cmd.benchMetric);
+    if (cmd.benchFocus !== undefined) setBenchFocus(cmd.benchFocus);
     if (cmd.finale !== undefined) setFinale(Boolean(cmd.finale));
   }, [cueCommand?.seq]);
 
-  // Reset finale flag when jumping away from chapter 7
   useEffect(() => {
     if (chapterIndex !== 7 && finale) setFinale(false);
   }, [chapterIndex, finale]);
 
-  // Lazily load real artifacts cleanly as scenes approach
-  const forms = useResource(chapterIndex >= 1 ? "forms" : null);
-  const pairs = useResource(chapterIndex === 2 || chapterIndex === 3 ? "pairs" : null);
-  const neural = useResource(chapterIndex === 4 ? "neural-0" : null);
-  const feats = useResource(chapterIndex === 4 ? "features" : null);
-  const proj = useResource(chapterIndex === 5 ? m.primary : null);
+  // Preload real artifacts ahead of time so every scene transitions cleanly with zero blank frame
+  const forms = useResource("forms");
+  const pairs = useResource(chapterIndex >= 1 && chapterIndex <= 4 ? "pairs" : null);
+  const neural = useResource(chapterIndex >= 3 && chapterIndex <= 5 ? "neural-0" : null);
+  const feats = useResource(chapterIndex >= 3 && chapterIndex <= 5 ? "features" : null);
+  const proj = useResource(chapterIndex >= 4 && chapterIndex <= 6 ? m.primary : null);
 
   const primaryRows = predictions?.[m.primary];
   const minangIdx = core.index("MINANGKABAU");
   const malayIdx = core.index("MALAY");
   const mentawaiIdx = core.index("MENTAWAI");
+  const papuanMalayIdx = core.index("MALAY_PAPUAN");
 
-  // Live Web Worker kNN graph for Chapter 4
+  // Live Web Worker kNN graph for Scene 4
   const knnGraph = useLiveKnn(
     chapterIndex === 3 ? pairs : null,
     nodes.length,
@@ -134,13 +133,18 @@ export default function StoryCinema({ director }) {
     knnMode,
   );
 
-  // Live GraphSAGE real weights calculation for Chapter 5
+  // Live GraphSAGE real learned weights for Scene 5
   const gnnVec = useMemo(() => {
     if (chapterIndex !== 4 || !neural || !feats) return null;
-    return aggregate(feats, neural, i, by[i], 1, 1);
-  }, [chapterIndex, neural, feats, i, by]);
+    return aggregate(feats, neural, minangIdx, by[minangIdx], 1, 1);
+  }, [chapterIndex, neural, feats, minangIdx, by]);
 
-  // Real cluster members for Chapter 6 (Kelompok #1 around Minangkabau)
+  // Real cluster members & count for Scene 6
+  const totalClusters = useMemo(() => {
+    if (!primaryRows) return 0;
+    return new Set(primaryRows.map((r) => r.cluster)).size;
+  }, [primaryRows]);
+
   const clusterShow = useMemo(() => {
     if (chapterIndex !== 5 || !primaryRows) return null;
     const cid = primaryRows[minangIdx]?.cluster;
@@ -150,13 +154,18 @@ export default function StoryCinema({ director }) {
   }, [chapterIndex, primaryRows, minangIdx]);
 
   const featuredPeers = useMemo(() => {
-    const ids = ["MINANGKABAU", "MALAY", "BANJARESE_MALAY", "AMBON_MALEIS", "ACEH", "BALI"];
-    return ids
-      .map((id) => core.index(id))
-      .filter((idx) => idx >= 0);
+    const ids = [
+      "MINANGKABAU",
+      "MALAY",
+      "BANJARESE_MALAY",
+      "AMBON_MALEIS",
+      "ACEH",
+      "BALI",
+    ];
+    return ids.map((id) => core.index(id)).filter((idx) => idx >= 0);
   }, [core]);
 
-  // Real LOF top 23 markers for Chapter 2 & 7
+  // Real LOF top 23 markers for Scene 7
   const lofTop = useMemo(() => {
     if (!primaryRows) return null;
     return new Set(
@@ -167,7 +176,7 @@ export default function StoryCinema({ director }) {
     );
   }, [primaryRows, m.top]);
 
-  // Real lexical evidence for Mentawai vs Ternate Pasar in Chapter 7
+  // Real lexical evidence for Mentawai vs nearest graph peer (Scene 7)
   const mentawaiPeer = by[mentawaiIdx]?.[0]?.to;
   const mentawaiDiffs = useMemo(() => {
     if (!forms || mentawaiPeer == null) return [];
@@ -182,7 +191,22 @@ export default function StoryCinema({ director }) {
       .slice(0, 3);
   }, [forms, mentawaiIdx, mentawaiPeer]);
 
-  // Real benchmark bars for Chapter 8
+  // Real edges for Scene 2 Contrast (Minangkabau <-> Mentawai) & Ocean Bridge (Malay <-> Malay Papuan)
+  const findEdge = (a, b) =>
+    edges.find(
+      (e) =>
+        (e.source === a && e.target === b) ||
+        (e.source === b && e.target === a),
+    );
+  const contrastEdge = useMemo(() => findEdge(minangIdx, mentawaiIdx), [edges, minangIdx, mentawaiIdx]);
+  const bridgeEdge = useMemo(() => findEdge(malayIdx, papuanMalayIdx), [edges, malayIdx, papuanMalayIdx]);
+  const lexPairEdge = useMemo(() => findEdge(minangIdx, malayIdx), [edges, minangIdx, malayIdx]);
+
+  const airIdx = terms.indexOf("air");
+  const mataIdx = terms.indexOf("mata");
+  const formText = (nodeIdx, cIdx) => forms?.grid?.[nodeIdx]?.[cIdx]?.[0]?.form || "—";
+
+  // Real benchmark bars for Scene 8
   const benchRows = useMemo(() => {
     if (!metrics) return [];
     const isStab = benchMetric === "pair";
@@ -200,259 +224,399 @@ export default function StoryCinema({ director }) {
   }, [metrics, m.models, benchMetric]);
 
   const meanCoverage = useMemo(
-    () =>
-      (100 * nodes.reduce((s, n) => s + n.coverage, 0)) /
-      (nodes.length * m.counts.concepts),
+    () => 100 * corpusMeanCoverage(nodes, m.counts.concepts),
     [nodes, m.counts.concepts],
   );
 
-  // Pair data for Chapter 3 (Minangkabau <-> Malay)
+  // Pair stats for Scene 3 (Minangkabau <-> Malay)
   const pairPos = pairIndex(minangIdx, malayIdx, nodes.length);
-  const pairEdge = useMemo(
-    () =>
-      edges.find(
-        (e) =>
-          (e.source === minangIdx && e.target === malayIdx) ||
-          (e.source === malayIdx && e.target === minangIdx),
-      ),
-    [edges, minangIdx, malayIdx],
-  );
+  const pairDistVal = lexPairEdge?.distance ?? pairs?.distance?.[pairPos];
+  const pairRank = useMemo(() => {
+    if (!pairs || pairDistVal == null) return null;
+    const stats = pairDistribution(pairs);
+    return percentileCloser(stats, pairDistVal);
+  }, [pairs, pairDistVal]);
 
-  // Determine whether the current scene uses the full-bleed live 3D WebGL Stage
-  const is3DScene = chapterIndex !== 2 && chapterIndex !== 7;
+  const isBackdropDimmed = chapterIndex === 2 || chapterIndex === 7;
 
-  // Build unified live WebGL Scene configuration across all 3D chapters!
+  // Declarative zero-fight WebGL Scene & smooth camGoal choreography across ALL 8 chapters!
   const cinemaScene = useMemo(() => {
     const groups = primaryRows ? primaryRows.map((r) => r.cluster) : null;
+
     if (chapterIndex === 0) {
+      const camGoal =
+        s1Beat === 0
+          ? { yaw: -0.02, pitch: 0, zoom: 1.0 }
+          : s1Beat === 1
+            ? { yaw: 0.02, pitch: 0.01, zoom: 1.07 }
+            : { yaw: 0.04, pitch: 0.02, zoom: 1.12 };
       return {
         key: "cinema-intro",
+        cinema: true,
         opening: true,
         geo: true,
         hero: false,
         noLabels: true,
-        i,
+        camGoal,
+        i: minangIdx,
         edges,
         hideEdges: false,
       };
     }
-    if (chapterIndex === 1) {
+
+    if (chapterIndex === 1 || chapterIndex === 2) {
+      const isContrast = mapMode === "contrast";
+      const isBridge = mapMode === "bridge";
+      const camGoal = isContrast
+        ? { yaw: -0.25, pitch: 0.02, zoom: 1.38 }
+        : isBridge
+          ? { yaw: 0.01, pitch: 0, zoom: 0.96 }
+          : { yaw: 0.0, pitch: 0, zoom: 0.94 };
       return {
         key: "cinema-atlas",
+        cinema: true,
         geo: true,
-        i,
+        paused: chapterIndex === 2 ? true : undefined,
+        noLabels: chapterIndex === 2 || mapMode === "corpus",
+        camGoal,
+        cinemaPair:
+          chapterIndex === 1 && isContrast
+            ? [minangIdx, mentawaiIdx]
+            : chapterIndex === 1 && isBridge
+              ? [malayIdx, papuanMalayIdx]
+              : null,
+        cinemaPairMode: isBridge ? "bridge" : isContrast ? "contrast" : null,
+        i: isContrast ? mentawaiIdx : isBridge ? malayIdx : minangIdx,
         edges,
-        groups,
-        marks: lofTop,
-        hideEdges: true,
+        hideEdges: false,
       };
     }
+
     if (chapterIndex === 3) {
+      const isStar = knnView === "star";
       return {
         key: "cinema-knn",
+        cinema: true,
         geo: false,
-        focus: true,
-        reveal: true,
+        focus: isStar,
+        network: !isStar,
+        reveal: isStar,
+        noLabels: !isStar,
+        camGoal: isStar
+          ? { yaw: 0.0, pitch: 0.0, zoom: 1.08 }
+          : { yaw: knnMode === "mutual" ? 0.14 : -0.06, pitch: 0.05, zoom: 0.96 },
         i: minangIdx,
         edges: knnGraph?.edges || edges,
       };
     }
+
     if (chapterIndex === 4) {
       return {
         key: "cinema-gnn",
+        cinema: true,
         geo: false,
         focus: true,
         lab: true,
         step: gnnStep,
         pulse: gnnStep === 3,
         hideEdges: gnnStep === 0,
+        camGoal: {
+          yaw: gnnStep >= 4 ? 0.08 : 0.0,
+          pitch: 0.02,
+          zoom: gnnStep === 0 ? 1.12 : gnnStep >= 4 ? 1.06 : 1.0,
+        },
         i: minangIdx,
         edges,
         alpha: 1,
         beta: 1,
       };
     }
+
     if (chapterIndex === 5) {
+      const isAll = clusterView === "all";
       return {
         key: "cinema-cluster",
+        cinema: true,
         geo: false,
         focus: false,
+        noLabels: isAll,
+        camGoal: isAll
+          ? { yaw: -0.1, pitch: 0.06, zoom: 0.96 }
+          : { yaw: 0.12, pitch: 0.02, zoom: 1.06 },
         i,
         edges,
         groups,
-        show: clusterShow,
+        show: isAll ? null : clusterShow,
         points: proj?.points,
-        hideEdges: true,
+        hideEdges: isAll,
       };
     }
-    // Chapter 6: Anomaly Spotlight
+
+    // Scene 7 (Anomaly Spotlight) & Scene 8 (dimmed ambient backdrop)
     return {
       key: "cinema-anomaly",
+      cinema: true,
       geo: false,
       focus: true,
       spotlight: true,
+      paused: chapterIndex === 7 ? true : undefined,
+      noLabels: chapterIndex === 7,
+      camGoal: {
+        yaw: anomBeat >= 1 ? 0.14 : 0.0,
+        pitch: 0.03,
+        zoom: anomBeat === 2 ? 1.06 : 1.0,
+      },
       i: mentawaiIdx,
       edges,
       marks: lofTop,
     };
   }, [
     chapterIndex,
+    s1Beat,
+    mapMode,
+    knnView,
+    knnMode,
+    gnnStep,
+    clusterView,
+    anomBeat,
     i,
     edges,
     primaryRows,
     lofTop,
     minangIdx,
+    malayIdx,
+    mentawaiIdx,
+    papuanMalayIdx,
     knnGraph,
-    gnnStep,
     clusterShow,
     proj,
-    mentawaiIdx,
   ]);
 
   const curChapter = storyChapters[chapterIndex] || storyChapters[0];
-  const activeNode = nodes[i];
-  const activePred = primaryRows?.[i];
+  const mentawaiCovPct = (100 * nodes[mentawaiIdx].coverage) / m.counts.concepts;
 
-  // Helper so manual user clicks inside Cinema politely pause the ghost while staying live!
   const manual = (fn) => () => {
-    if (director.playing) pauseTour(true);
+    if (playing) pauseTour(true);
     fn();
   };
 
   return (
     <section
       className={"cinemaRoot chScene-" + chapterIndex}
-      aria-label="Mode Cinema Tur Cerita Interaktif"
+      aria-label="Presentasi Cerita LinguaGraph"
     >
-      {/* Top minimal Cinema Header Strip */}
+      {/* Minimal Architectural Top Bar */}
       <div className="cinemaTopBar">
-        <div className="cinemaBrand">
-          <span className="cinemaDot" aria-hidden="true" />
-          <span className="mono">
-            BAB 0{curChapter.num} / 08 · {curChapter.title.toUpperCase()}
+        <div className="cinemaIndex mono">
+          <i className="cinemaTick" aria-hidden="true" />
+          <span>
+            0{curChapter.num} / 08 · {curChapter.title.toUpperCase()}
           </span>
         </div>
-        <div className="cinemaTopRight">
-          <span className="cinemaLiveHint">
-            {director.playing
-              ? "Demo otomatis berjalan · klik apa saja untuk eksplorasi bebas"
-              : "Dijeda · kamu bebas memutar & menekan elemen di layar"}
-          </span>
-        </div>
+        <button
+          type="button"
+          className="cinemaTopExit"
+          aria-label="Keluar dari Cerita"
+          title="Keluar ke eksplorasi bebas (Esc)"
+          onClick={stopTour}
+        >
+          <X size={14} aria-hidden="true" />
+          <span>Keluar</span>
+          <kbd className="mono">Esc</kbd>
+        </button>
       </div>
 
-      {/* Persistent Live 3D WebGL Background Stage for 3D Scenes */}
-      {is3DScene && (
-        <div className="cinemaStage">
-          <Stage scene={cinemaScene} />
-        </div>
-      )}
+      {/* Permanently Mounted Live 3D WebGL Stage — dims smoothly on 2D scenes */}
+      <div className={"cinemaStage" + (isBackdropDimmed ? " dimmed" : "")}>
+        <Stage scene={cinemaScene} />
+      </div>
 
       {/* ============ SCENE 1: PEMBUKA ============ */}
       {chapterIndex === 0 && (
-        <div className="cinemaHud splitLeft">
-          <div className="cinemaHeroPanel">
-            <div className="cinemaEyebrow">
-              <Compass size={14} /> LINGUAGRAPH · DATA NYATA ASJP v21
-            </div>
+        <div className="cinemaHeroStage">
+          <div className="cHeroCopy">
+            <span className={"cMetaTag mono" + (s1Beat >= 1 ? " lit" : "")}>
+              LINGUAGRAPH · ASJP v21
+            </span>
             <h1>
               Ratusan bahasa.
               <br />
               <em>Satu jaringan kata.</em>
             </h1>
-            <p className="cinemaLead">
-              Menghubungkan bahasa daerah di Nusantara murni dari kemiripan
-              bunyi kosakata dasarnya.
-            </p>
-            <div className="cinemaKpiRow" data-cinema="s1-kpis">
-              <div className="cKpi">
-                <b>{fmt(nodes.length, 0)}</b>
-                <span>Ragam bahasa</span>
-              </div>
-              <div className="cKpi">
-                <b>{m.counts.concepts}</b>
-                <span>Kata dasar</span>
-              </div>
-              <div className="cKpi">
-                <b>{fmt(edges.length, 0)}</b>
-                <span>Garis hubungan</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              className="cinemaPillBtn active"
-              data-cinema="s1-focus"
-              onClick={manual(() => pick(minangIdx))}
+            <div className="cRule" aria-hidden="true" />
+            <div
+              className={"cHeroMetrics" + (s1Beat >= 2 ? " lit" : "")}
+              data-cinema="s1-kpis"
             >
-              <MapPin size={14} /> Fokus aktif: {nameOf(activeNode)} (
-              {by[i].length} tetangga)
-            </button>
+              <div>
+                <b className="mono">{fmt(nodes.length, 0)}</b>
+                <span>Varietas</span>
+              </div>
+              <div>
+                <b className="mono">{m.counts.concepts}</b>
+                <span>Konsep</span>
+              </div>
+              <div>
+                <b className="mono">{fmt(edges.length, 0)}</b>
+                <span>Garis</span>
+              </div>
+            </div>
           </div>
         </div>
       )}
 
-      {/* ============ SCENE 2: PETA ============ */}
+      {/* ============ SCENE 2: PETA ASJP (CORPUS → CONTRAST → OCEAN BRIDGE) ============ */}
       {chapterIndex === 1 && (
-        <div className="cinemaHud topRightCard">
-          <div className="cinemaGlassCard" data-cinema="s2-card">
-            <div className="cinemaCardTag">
-              <MapPin size={14} /> SEBARAN GEOGRAFIS · ASJP
-            </div>
-            <h2>{nameOf(activeNode)}</h2>
-            <p className="cinemaCardSub">
-              Lintang {activeNode.lat}° · Bujur {activeNode.lon}° ·{" "}
-              {activeNode.coverage}/{m.counts.concepts} kata tercatat
-            </p>
-            <div className="cinemaChipRow" data-cinema="s2-concepts">
-              <span>air</span>
-              <span>mata</span>
-              <span>hidung</span>
-              <span>+37 kata lain</span>
-            </div>
-            <div className="cinemaSwitchRow">
+        <aside className="cRail" aria-label="Perbandingan sebaran geografis">
+          <div className="cRailInner">
+            <span className="cMetaTag mono">
+              {mapMode === "corpus"
+                ? "BASIS DATA TERBUKA · ASJP v21"
+                : mapMode === "contrast"
+                  ? "DEKAT DI PETA · KATA BEDA"
+                  : "DIPISAH LAUT · KATA NYAMBUNG"}
+            </span>
+
+            {mapMode === "corpus" && (
+              <div className="cBeatPanel" key="s2-corpus">
+                <h2 className="cRailTitle">40 Kata Dasar</h2>
+                <p className="cRailNote">
+                  445 varietas Nusantara dibandingkan lewat kosakata sehari-hari.
+                </p>
+                <div className="cWordSeq">
+                  {sampleWords.map((w, idx) => (
+                    <span
+                      key={w}
+                      className={
+                        "cWordBeat" +
+                        (wordBeat === idx ? " active" : "") +
+                        (wordBeat > idx ? " done" : "")
+                      }
+                    >
+                      <em className="mono">0{idx + 1}</em>
+                      <b>{w}</b>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {mapMode === "contrast" && (
+              <div className="cBeatPanel" key="s2-contrast">
+                <h2 className="cRailTitle">Minangkabau — Mentawai</h2>
+                <div className="cDataLine mono">
+                  <span>~195 km · Sumatra Barat</span>
+                  <span className="cAmber">
+                    LDND {fmt(contrastEdge?.distance, 3)}
+                  </span>
+                </div>
+                <dl className="cMiniCompare">
+                  <div>
+                    <dt>air</dt>
+                    <dd className="mono">
+                      {formText(minangIdx, airIdx)} <i>≠</i>{" "}
+                      <span className="cAmber">{formText(mentawaiIdx, airIdx)}</span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>ikan</dt>
+                    <dd className="mono">
+                      {formText(minangIdx, terms.indexOf("ikan"))} <i>≠</i>{" "}
+                      <span className="cAmber">
+                        {formText(mentawaiIdx, terms.indexOf("ikan"))}
+                      </span>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            )}
+
+            {mapMode === "bridge" && (
+              <div className="cBeatPanel" key="s2-bridge">
+                <h2 className="cRailTitle">Malay — Malay Papuan</h2>
+                <div className="cDataLine mono">
+                  <span>~4.100 km · lintas lautan</span>
+                  <span className="cIce">
+                    LDND {fmt(bridgeEdge?.distance, 3)}
+                  </span>
+                </div>
+                <dl className="cMiniCompare">
+                  <div>
+                    <dt>air</dt>
+                    <dd className="mono">
+                      {formText(malayIdx, airIdx)} <i>=</i>{" "}
+                      <span className="cIce">{formText(papuanMalayIdx, airIdx)}</span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>mata</dt>
+                    <dd className="mono">
+                      {formText(malayIdx, mataIdx)} <i>=</i>{" "}
+                      <span className="cIce">{formText(papuanMalayIdx, mataIdx)}</span>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            )}
+
+            <div className="cHairline" />
+
+            <div className="cSegControl cSeg3" role="group" aria-label="Pilih sudut peta">
               <button
                 type="button"
-                className={i === minangIdx ? "active" : ""}
-                data-cinema="s2-minang"
-                onClick={manual(() => pick(minangIdx))}
+                className={mapMode === "corpus" ? "active" : ""}
+                data-cinema="s2-corpus"
+                onClick={manual(() => {
+                  setMapMode("corpus");
+                  pick(minangIdx);
+                })}
               >
-                Minangkabau · Lintas laut
+                40 Kata
               </button>
               <button
                 type="button"
-                className={i === mentawaiIdx ? "active" : ""}
-                data-cinema="s2-mentawai"
-                onClick={manual(() => pick(mentawaiIdx))}
+                className={mapMode === "contrast" ? "active" : ""}
+                data-cinema="s2-contrast"
+                onClick={manual(() => {
+                  setMapMode("contrast");
+                  pick(mentawaiIdx);
+                })}
               >
-                Mentawai · Pulau sebelah
+                Sebelahan
+              </button>
+              <button
+                type="button"
+                className={mapMode === "bridge" ? "active" : ""}
+                data-cinema="s2-bridge"
+                onClick={manual(() => {
+                  setMapMode("bridge");
+                  pick(malayIdx);
+                })}
+              >
+                Lintas Laut
               </button>
             </div>
-            <p className="cinemaMicroNote">
-              {i === mentawaiIdx
-                ? "Letaknya tepat di lepas pantai Sumatra Barat, namun pola kosakatanya sangat berbeda dari Minangkabau."
-                : `Kelompok #${activePred?.cluster ?? "—"} · terhubung langsung dengan ${by[i].length} bahasa termasuk lintas pulau.`}
-            </p>
           </div>
-        </div>
+        </aside>
       )}
 
-      {/* ============ SCENE 3: KOSAKATA (FULL MOTION-GRAPHICS ARENA) ============ */}
+      {/* ============ SCENE 3: KOSAKATA ============ */}
       {chapterIndex === 2 && (
-        <div className="cinemaCenterArena">
-          <div className="cinemaArenaHeader">
-            <div className="cinemaEyebrow">
-              <Sparkles size={14} /> PENYELARASAN BUNYI ASJPCODE
-            </div>
+        <div className="cEditorialArena">
+          <div className="cArenaTop">
+            <span className="cMetaTag mono">PENYELARASAN BUNYI · ASJPCODE</span>
             <h2>
-              Minangkabau <em>↔</em> Melayu
+              Minangkabau <span className="cDash">—</span> Melayu
             </h2>
-            <div className="cinemaConceptTabs">
+            <div className="cUnderlineTabs" role="tablist" aria-label="Pilih konsep kata">
               {["mata", "hidung", "air"].map((word) => {
                 const cIdx = terms.indexOf(word);
                 return (
                   <button
                     key={word}
                     type="button"
+                    role="tab"
+                    aria-selected={concept === cIdx}
                     data-cinema={"s3-" + word}
                     className={concept === cIdx ? "active" : ""}
                     onClick={manual(() => {
@@ -467,11 +631,11 @@ export default function StoryCinema({ director }) {
             </div>
           </div>
 
-          <div className="cinemaLexGrid">
-            <div className="cinemaGlassCard bigBoard" data-cinema="s3-board">
-              <div className="boardHead">
-                <strong>Konsep: “{terms[concept]}”</strong>
-                <span className="mono">ASJPcode · peka huruf besar/kecil</span>
+          <div className="cLexSplit">
+            <div className="cLexMain" data-cinema="s3-board">
+              <div className="cSectionLabel">
+                <strong>Konsep “{terms[concept]}”</strong>
+                <span className="mono">peka huruf besar/kecil</span>
               </div>
               {forms ? (
                 <Alignment
@@ -482,151 +646,165 @@ export default function StoryCinema({ director }) {
                   labelB="MELAYU"
                 />
               ) : (
-                <p>Memuat keping huruf…</p>
+                <p className="cMuted">Memuat penyelarasan…</p>
               )}
-              <div className="alignLegend">
-                <span>
-                  <i className="lgCocok" /> cocok
-                </span>
-                <span>
-                  <i className="lgGanti" /> ganti
-                </span>
-                <span>
-                  <i className="lgSisip" /> sisip
-                </span>
-                <span>
-                  <i className="lgHapus" /> hapus
-                </span>
+              <div className="cLegendStrip">
+                <span><i className="lgCocok" /> cocok</span>
+                <span><i className="lgGanti" /> ganti</span>
+                <span><i className="lgSisip" /> sisip</span>
+                <span><i className="lgHapus" /> hapus</span>
               </div>
             </div>
 
             <div
-              className={"cinemaGlassCard ldndCard" + (showLdnd ? " lit" : "")}
+              className={"cLexScore" + (showLdnd ? " lit" : "")}
               data-cinema="s3-ldnd"
             >
-              <div className="cinemaCardTag">SKOR JARAK KATA</div>
-              <div className="ldndHeroNum">
-                {fmt(pairEdge?.distance ?? pairs?.distance?.[pairPos], 3)}
-              </div>
-              <small className="ldndLabel">
-                LDND (makin kecil = makin mirip · bukan persentase)
+              <span className="cMetaTag mono">SKOR JARAK KATA · LDND</span>
+              <div className="cBigNum mono">{fmt(pairDistVal, 3)}</div>
+              <small className="cMuted">
+                Makin kecil makin mirip · bukan persentase
               </small>
-              <div className="ldndMetaList">
+              <div className="cHairline" />
+              <dl className="cKvList">
                 <div>
-                  <span>Konsep bersama</span>
-                  <b>{pairs ? `${pairs.shared[pairPos]} / 40` : "38 / 40"}</b>
+                  <dt>Konsep bersama</dt>
+                  <dd className="mono">
+                    {pairs ? `${pairs.shared[pairPos]} / ${m.counts.concepts}` : "33 / 40"}
+                  </dd>
                 </div>
                 <div>
-                  <span>Bobot garis graf</span>
-                  <b>{fmt(pairEdge?.weight, 3)}</b>
+                  <dt>Bobot garis graf</dt>
+                  <dd className="mono">{fmt(lexPairEdge?.weight, 3)}</dd>
                 </div>
-                <div>
-                  <span>Posisi di korpus</span>
-                  <b>Lebih dekat dari 99,5% pasangan</b>
-                </div>
-              </div>
+                {pairRank && (
+                  <div>
+                    <dt>Lebih dekat dari</dt>
+                    <dd className="mono">{fmt(pairRank.closerThanPct, 1)}% pasangan</dd>
+                  </div>
+                )}
+              </dl>
             </div>
           </div>
         </div>
       )}
 
-      {/* ============ SCENE 4: TETANGGA (LIVE WEB WORKER kNN) ============ */}
+      {/* ============ SCENE 4: TETANGGA (STAR 5 TETANGGA → FULL 1.623 → MUTUAL SHATTER!) ============ */}
       {chapterIndex === 3 && (
-        <div className="cinemaHud topRightCard">
-          <div className="cinemaGlassCard" data-cinema="s4-stats">
-            <div className="cinemaCardTag">
-              <Network size={14} /> LAB JARINGAN TETANGGA (kNN LIVE)
+        <aside className="cRail" aria-label="Pengaturan graf tetangga">
+          <div className="cRailInner">
+            <span className="cMetaTag mono">
+              {knnView === "star"
+                ? "LANGKAH 1 · PILIH 5 TETANGGA"
+                : knnMode === "mutual"
+                  ? "ATURAN KETAT · SALING PILIH"
+                  : "JARINGAN UTUH · 445 BAHASA"}
+            </span>
+            <div className="cGiantStat" data-cinema="s4-edges">
+              <b className="mono">
+                {knnView === "star"
+                  ? by[minangIdx].length
+                  : fmt(knnGraph?.edges?.length ?? edges.length, 0)}
+              </b>
+              <span>{knnView === "star" ? "tetangga langsung" : "garis jaringan"}</span>
             </div>
-            <h2>
-              {knnMode === "union" ? "Union" : "Mutual"} · k = {knnK}
-            </h2>
-            <div className="cinemaSwitchRow">
+
+            <div className="cInlineStats">
+              <div>
+                <b className="mono">
+                  {knnView === "star" ? 1 : (knnGraph?.components ?? 1)}
+                </b>
+                <span>Komponen</span>
+              </div>
+              <div>
+                <b className="mono">
+                  {knnView === "star" ? 0 : (knnGraph?.isolates ?? 0)}
+                </b>
+                <span>Terisolasi</span>
+              </div>
+            </div>
+
+            <div className="cHairline" />
+
+            <div className="cSegControl" role="group" aria-label="Aturan tetangga">
               <button
                 type="button"
                 data-cinema="s4-union"
                 className={knnMode === "union" && knnK === 5 ? "active" : ""}
                 onClick={manual(() => {
+                  setKnnView("network");
                   setKnnMode("union");
                   setKnnK(5);
                 })}
               >
-                Union · k = 5 (Riset)
+                Union k=5
               </button>
               <button
                 type="button"
                 data-cinema="s4-mutual"
                 className={knnMode === "mutual" ? "active" : ""}
                 onClick={manual(() => {
+                  setKnnView("network");
                   setKnnMode("mutual");
                   setKnnK(3);
                 })}
               >
-                Mutual · k = 3 (Ketat)
+                Mutual k=3
               </button>
             </div>
-            <div className="cinemaMiniStats">
-              <div data-cinema="s4-edges">
-                <b>{fmt(knnGraph?.edges?.length ?? edges.length, 0)}</b>
-                <span>Garis jaringan</span>
-              </div>
-              <div>
-                <b>{knnGraph?.components ?? 1}</b>
-                <span>Komponen</span>
-              </div>
-              <div>
-                <b>{knnGraph?.isolates ?? 0}</b>
-                <span>Terisolasi</span>
-              </div>
-            </div>
-            <p className="cinemaMicroNote">
-              {knnMode === "mutual"
-                ? "Wajib saling memilih: jaringan langsung terpecah menjadi banyak pulau terpisah!"
-                : "Cukup satu pihak memilih: seluruh 445 bahasa terhubung utuh dalam 1 jaringan besar."}
+
+            <p className="cRailNote">
+              {knnView === "star"
+                ? "Tiap bahasa memilih 5 tetangga dengan jarak kata terkecil (Union menyatukan dua arah)."
+                : knnMode === "mutual"
+                  ? "Harus saling pilih: jaringan langsung pecah menjadi ratusan pulau kecil terpisah."
+                  : "Seluruh 445 varietas tersambung dalam 1 jaringan besar berjumlah 1.623 garis."}
             </p>
           </div>
-        </div>
+        </aside>
       )}
 
       {/* ============ SCENE 5: GRAPHSAGE NEURAL PULSE ============ */}
       {chapterIndex === 4 && (
-        <div className="cinemaHud topRightCard">
-          <div className="cinemaGlassCard gnnCard">
-            <div className="cinemaCardTag">
-              <Cpu size={14} /> SPATIAL GNN · GRAPHSAGE MEAN
-            </div>
-            <div className="gnnActiveBanner" data-cinema="s5-stage-pill">
-              <span className="mono">0{gnnStep + 1}</span>
-              <div>
-                <strong>{gnnStepMeta[gnnStep].name}</strong>
-                <small>{gnnStepMeta[gnnStep].desc}</small>
-              </div>
-            </div>
-            <div className="gnnRail">
+        <aside className="cRail" aria-label="Tahapan GraphSAGE">
+          <div className="cRailInner cGnnRail">
+            <span className="cMetaTag mono">SPATIAL GNN · GRAPHSAGE MEAN</span>
+
+            <ol className="cStepList">
               {gnnStepMeta.map((st, idx) => (
-                <button
-                  key={st.name}
-                  type="button"
-                  data-cinema={"s5-step-" + idx}
-                  className={
-                    (idx === gnnStep ? "active " : "") +
-                    (idx < gnnStep ? "passed" : "")
-                  }
-                  onClick={manual(() => setGnnStep(idx))}
-                >
-                  <span>0{idx + 1}</span>
-                  <b>{st.name}</b>
-                </button>
+                <li key={st.name}>
+                  <button
+                    type="button"
+                    data-cinema={"s5-step-" + idx}
+                    className={
+                      (idx === gnnStep ? "active " : "") +
+                      (idx < gnnStep ? "passed" : "")
+                    }
+                    onClick={manual(() => setGnnStep(idx))}
+                  >
+                    <span className="mono">0{idx + 1}</span>
+                    <strong>{st.name}</strong>
+                  </button>
+                </li>
               ))}
-            </div>
+            </ol>
+
+            <p className="cRailNote" data-cinema="s5-stage-pill">
+              {gnnStepMeta[gnnStep].desc}
+            </p>
+
             {gnnVec && (
-              <div className="cinemaBarsWrap" data-cinema="s5-bars">
-                <small>
+              <div
+                className={"cVectorBlock" + (gnnStep === 6 ? " lit" : "")}
+                data-cinema="s5-bars"
+              >
+                <span className="mono">
                   {gnnStep < 3
-                    ? "Fitur masukan pusat (128D)"
+                    ? "FITUR PUSAT · 128D"
                     : gnnStep < 5
-                      ? "Rata-rata pesan 9 tetangga (128D)"
-                      : "Embedding hasil GraphSAGE (64 angka)"}
-                </small>
+                      ? `RATA-RATA ${by[minangIdx].length} TETANGGA · 128D`
+                      : "REPRESENTASI AKHIR · 64 ANGKA"}
+                </span>
                 <Bars
                   data={
                     gnnStep < 3
@@ -639,139 +817,215 @@ export default function StoryCinema({ director }) {
               </div>
             )}
           </div>
-        </div>
+        </aside>
       )}
 
-      {/* ============ SCENE 6: KELOMPOK ============ */}
+      {/* ============ SCENE 6: KELOMPOK (FULL 24-CLUSTER GALAXY → ISOLATE KELOMPOK #1) ============ */}
       {chapterIndex === 5 && (
-        <div className="cinemaHud topRightCard">
-          <div className="cinemaGlassCard" data-cinema="s6-members">
-            <div className="cinemaCardTag">
-              <Layers size={14} /> PENGELOMPOKAN OTOMATIS · GRAPHSAGE
+        <aside className="cRail" aria-label="Kelompok otomatis">
+          <div className="cRailInner">
+            <span className="cMetaTag mono">
+              {clusterView === "all"
+                ? "RUANG 64D · SELURUH KORPUS"
+                : "KLASIFIKASI WARD · 64D"}
+            </span>
+
+            {clusterView === "all" ? (
+              <div className="cBeatPanel" key="s6-all">
+                <div className="cGiantStat">
+                  <b className="mono">{totalClusters || 24}</b>
+                  <span>kelompok otomatis</span>
+                </div>
+                <p className="cRailNote">
+                  445 varietas dipetakan dari 64 angka GraphSAGE. Satu warna
+                  menandai satu kelompok pola kosakata.
+                </p>
+              </div>
+            ) : (
+              <div className="cBeatPanel" key="s6-focus">
+                <h2 className="cRailTitle cSwatchHead">
+                  <i
+                    className="cSwatch"
+                    style={{
+                      background: tint(primaryRows?.[minangIdx]?.cluster ?? 1),
+                    }}
+                  />
+                  Kelompok #{primaryRows?.[minangIdx]?.cluster ?? 1}
+                </h2>
+                <div className="cDataLine mono">
+                  <span>{clusterShow?.size ?? 0} varietas</span>
+                  <span>GraphSAGE · seed 0</span>
+                </div>
+
+                <div className="cHairline" />
+
+                <div className="cPeerIndex" data-cinema="s6-members">
+                  {featuredPeers.map((idx) => (
+                    <button
+                      key={nodes[idx].id}
+                      type="button"
+                      data-cinema={"s6-peer-" + nodes[idx].id}
+                      className={i === idx ? "active" : ""}
+                      onClick={manual(() => pick(idx))}
+                    >
+                      {nameOf(nodes[idx])}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="cHairline" />
+
+            <div className="cSegControl" role="group" aria-label="Tampilan kelompok">
+              <button
+                type="button"
+                className={clusterView === "all" ? "active" : ""}
+                onClick={manual(() => setClusterView("all"))}
+              >
+                Semua ({totalClusters || 24})
+              </button>
+              <button
+                type="button"
+                className={clusterView === "focus" ? "active" : ""}
+                onClick={manual(() => {
+                  setClusterView("focus");
+                  pick(minangIdx);
+                })}
+              >
+                Kelompok #1
+              </button>
             </div>
-            <h2>
-              <i
-                className="swatchDot"
-                style={{
-                  background: tint(primaryRows?.[minangIdx]?.cluster ?? 1),
-                }}
-              />
-              Kelompok #{primaryRows?.[minangIdx]?.cluster ?? 1}
-            </h2>
-            <p className="cinemaCardSub">
-              {clusterShow?.size ?? 0} ragam bahasa dikelompokkan bersama oleh
-              algoritma Ward atas vektor 64 angka.
-            </p>
-            <div className="cinemaPeerGrid">
-              {featuredPeers.map((idx) => (
-                <button
-                  key={nodes[idx].id}
-                  type="button"
-                  data-cinema={"s6-peer-" + nodes[idx].id}
-                  className={i === idx ? "active" : ""}
-                  onClick={manual(() => pick(idx))}
-                >
-                  {nameOf(nodes[idx])}
-                </button>
-              ))}
-            </div>
-            <div className="cinemaHonestyBadge" data-cinema="s6-badge">
-              <CheckCircle2 size={15} />
-              <span>
-                0 label pulau · 0 label rumpun — murni pola bunyi kosakata
-              </span>
+
+            <div className="cMonoFootnote mono" data-cinema="s6-badge">
+              0 LABEL PULAU · 0 LABEL RUMPUN
             </div>
           </div>
-        </div>
+        </aside>
       )}
 
       {/* ============ SCENE 7: PENCILAN ============ */}
       {chapterIndex === 6 && (
-        <div className="cinemaHud topRightCard">
-          <div className="cinemaGlassCard">
-            <div className="cinemaCardTag">
-              <ScanSearch size={14} /> DETEKSI POLA MENONJOL · LOF
+        <aside className="cRail" aria-label="Kandidat pencilan">
+          <div className="cRailInner">
+            <span className="cMetaTag mono">DETEKSI POLA · LOF</span>
+            <div className="cAnomHead" data-cinema="s7-rank">
+              <h2 className="cRailTitle">Mentawai</h2>
+              <span className="cRankTag mono">#1</span>
             </div>
-            <div className="anomRankRow" data-cinema="s7-rank">
-              <div>
-                <h2>Mentawai</h2>
-                <small>Peringkat #1 dari 445 · skor LOF {fmt(primaryRows?.[mentawaiIdx]?.lof, 4)}</small>
-              </div>
-              <span className="rankPill">#1</span>
+            <div className="cDataLine mono">
+              <span>Peringkat 1 / {nodes.length}</span>
+              <span>LOF {fmt(primaryRows?.[mentawaiIdx]?.lof, 4)}</span>
             </div>
 
-            <div className="cinemaEvidenceBox" data-cinema="s7-evidence">
-              <small>Contoh beda kata vs {mentawaiPeer != null ? nameOf(nodes[mentawaiPeer]) : "tetangga"}:</small>
-              <div className="evPairs">
+            <div className="cHairline" />
+
+            <div
+              className={"cDiffBlock" + (anomBeat === 1 ? " lit" : "")}
+              data-cinema="s7-evidence"
+            >
+              <span className="cSubLabel">
+                vs {mentawaiPeer != null ? nameOf(nodes[mentawaiPeer]) : "tetangga"}
+              </span>
+              <dl className="cDiffList">
                 {mentawaiDiffs.map(({ a, b, j }) => (
                   <div key={j}>
-                    <span>{terms[j]}</span>
-                    <b>
+                    <dt>{terms[j]}</dt>
+                    <dd className="mono">
                       {a[0].form} <i>/</i> {b[0].form}
-                    </b>
+                    </dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </div>
 
-            <div className="cinemaCoverageCard" data-cinema="s7-coverage">
-              <div className="covHead">
-                <AlertTriangle size={16} />
-                <strong>Kelengkapan data: {nodes[mentawaiIdx].coverage} / 40 kata (70,0%)</strong>
+            <div className="cHairline" />
+
+            <div
+              className={"cCovMeter" + (anomBeat === 2 ? " lit" : "")}
+              data-cinema="s7-coverage"
+            >
+              <div className="cCovHead">
+                <span>Kelengkapan kata</span>
+                <strong className="mono">
+                  {nodes[mentawaiIdx].coverage}/{m.counts.concepts} (
+                  {fmt(mentawaiCovPct, 0)}%)
+                </strong>
               </div>
-              <div className="covBar">
-                <i style={{ width: `${(100 * nodes[mentawaiIdx].coverage) / 40}%` }} />
-                <em style={{ left: `${meanCoverage}%` }} title="Rerata korpus 89,1%" />
+              <div className="cCovTrack">
+                <i style={{ width: `${mentawaiCovPct}%` }} />
+                <em
+                  style={{ left: `${meanCoverage}%` }}
+                  title={`Rerata korpus ${fmt(meanCoverage, 1)}%`}
+                />
               </div>
-              <small>
-                Di bawah rerata korpus ({fmt(meanCoverage, 1)}%). Peringkat
-                pencilan bukan berarti bahasanya salah — kelengkapan data wajib
-                selalu diperiksa.
+              <small className="cRailNote">
+                Di bawah rerata korpus ({fmt(meanCoverage, 1)}%). Bukan bahasa
+                salah — kelengkapan data wajib dicek.
               </small>
             </div>
           </div>
-        </div>
+        </aside>
       )}
 
-      {/* ============ SCENE 8: PERBANDINGAN JUJUR & FINALE ============ */}
+      {/* ============ SCENE 8: PERBANDINGAN & FINALE ============ */}
       {chapterIndex === 7 && (
-        <div className="cinemaCenterArena">
+        <div className="cEditorialArena">
           {!finale ? (
             <>
-              <div className="cinemaArenaHeader">
-                <div className="cinemaEyebrow">
-                  <BarChart3 size={14} /> BENCHMARK ILMIAH JUJUR · 10 METODE
-                </div>
+              <div className="cArenaTop">
+                <span className="cMetaTag mono">BENCHMARK JUJUR · 10 METODE</span>
                 <h2>
                   {benchMetric === "auc"
-                    ? "Siapa paling jago menebak garis?"
-                    : "Siapa paling konsisten membentuk kelompok?"}
+                    ? "Rekonstruksi garis jaringan"
+                    : "Konsistensi kelompok antar-seed"}
                 </h2>
-                <div className="cinemaConceptTabs">
+                <div className="cUnderlineTabs" role="tablist" aria-label="Pilih metrik benchmark">
                   <button
                     type="button"
+                    role="tab"
+                    aria-selected={benchMetric === "auc"}
                     data-cinema="s8-tab-auc"
                     className={benchMetric === "auc" ? "active" : ""}
-                    onClick={manual(() => setBenchMetric("auc"))}
+                    onClick={manual(() => {
+                      setBenchMetric("auc");
+                      setBenchFocus(null);
+                    })}
                   >
-                    Tebak garis (AUC)
+                    Tebak garis · AUC
                   </button>
                   <button
                     type="button"
+                    role="tab"
+                    aria-selected={benchMetric === "pair"}
                     data-cinema="s8-tab-pair"
                     className={benchMetric === "pair" ? "active" : ""}
-                    onClick={manual(() => setBenchMetric("pair"))}
+                    onClick={manual(() => {
+                      setBenchMetric("pair");
+                      setBenchFocus("grarep");
+                    })}
                   >
-                    Stabilitas kelompok (ARI)
+                    Stabilitas · ARI
                   </button>
                 </div>
               </div>
 
-              <div className="cinemaBenchCard cinemaGlassCard">
+              <div className="cBenchTable">
                 {benchRows.map((row, idx) => {
                   const pct = Math.min(100, row.v * 100);
                   const isSage = row.model === "GraphSAGE";
                   const isBest = idx === 0;
+                  const dimmed =
+                    (benchFocus === "sage-vs-feat" &&
+                      row.model !== "GraphSAGE" &&
+                      row.model !== "FeatureOnly") ||
+                    (benchFocus === "fixed" && row.model !== "FixedMean") ||
+                    (benchFocus === "grarep" && row.model !== "GraRep");
+                  const highlighted =
+                    (benchFocus === "sage-vs-feat" &&
+                      (row.model === "GraphSAGE" || row.model === "FeatureOnly")) ||
+                    (benchFocus === "fixed" && row.model === "FixedMean") ||
+                    (benchFocus === "grarep" && row.model === "GraRep");
                   return (
                     <div
                       key={row.model}
@@ -779,13 +1033,15 @@ export default function StoryCinema({ director }) {
                       className={
                         "cBenchRow" +
                         (isBest ? " best" : "") +
-                        (isSage ? " sage" : "")
+                        (isSage ? " sage" : "") +
+                        (highlighted ? " spotlight" : "") +
+                        (dimmed ? " muted" : "")
                       }
                     >
                       <span className="cBenchName">
                         {row.model}
-                        {isBest && <em>#1</em>}
-                        {isSage && !isBest && <em className="sageTag">GNN</em>}
+                        {isBest && <em className="mono">#1</em>}
+                        {isSage && !isBest && <em className="mono gnn">GNN</em>}
                       </span>
                       <div className="cBenchTrack">
                         <i style={{ width: pct + "%" }} />
@@ -797,49 +1053,47 @@ export default function StoryCinema({ director }) {
                     </div>
                   );
                 })}
-                <p className="cinemaMicroNote">
-                  {benchMetric === "auc"
-                    ? "GraphSAGE (0,9581) mengalahkan FeatureOnly tanpa tetangga (0,9490), namun FixedMean (0,9665) masih sedikit lebih tinggi pada rekonstruksi garis."
-                    : "Pada konsistensi pengelompokan antar-ulangan (ARI antar-seed), GraRep mencatat nilai tertinggi sebesar 0,9951."}
+                <p className="cBenchFootnote">
+                  {benchFocus === "sage-vs-feat"
+                    ? "Belajar lewat tetangga (+0,0091 AUC): GraphSAGE (0,9581) mengungguli FeatureOnly tanpa tetangga (0,9490)."
+                    : benchMetric === "auc"
+                      ? "FixedMean (0,9665) masih tipis di atas GraphSAGE (0,9581) pada rekonstruksi garis."
+                      : "Untuk stabilitas pengelompokan antar-ulangan (ARI), GraRep mencatat nilai tertinggi (0,9951)."}
                 </p>
               </div>
             </>
           ) : (
-            <div className="cinemaFinaleCard cinemaGlassCard" data-cinema="s8-finder">
-              <div className="cinemaEyebrow">
-                <Sparkles size={14} /> SEKARANG GILIRAN KAMU
-              </div>
+            <div className="cFinaleStage" data-cinema="s8-finder">
+              <span className="cMetaTag mono">EKSPLORASI MANDIRI</span>
               <h2>
-                Coba cari <em>bahasa daerahmu!</em>
+                Cari <em>bahasa daerahmu.</em>
               </h2>
-              <p className="cinemaCardSub">
-                Ketik nama bahasa (misalnya Jawa, Sunda, Bali, Bugis, Batak, atau
-                Aceh) untuk langsung menelusuri jaringannya secara interaktif.
-              </p>
-              <Finder
-                onPick={(idx) => {
-                  pick(idx);
-                  stopTour();
-                  location.hash = "graph";
-                }}
-              />
-              <div className="finaleActions">
+              <div className="cFinaleFinder">
+                <Finder
+                  onPick={(idx) => {
+                    pick(idx);
+                    stopTour();
+                    location.hash = "graph";
+                  }}
+                />
+              </div>
+              <div className="cFinaleActions">
                 <button
                   type="button"
-                  className="primary"
+                  className="cBtnPrimary"
                   onClick={() => {
                     stopTour();
                     location.hash = "graph";
                   }}
                 >
-                  Masuk ke Jaringan Bebas <ArrowRight size={17} />
+                  Jelajahi Jaringan <ArrowRight size={16} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
-                  className="outline"
-                  onClick={() => director.startTour(true)}
+                  className="cBtnGhost"
+                  onClick={() => startTour(true)}
                 >
-                  Putar ulang cerita
+                  <RotateCcw size={14} aria-hidden="true" /> Putar Ulang
                 </button>
               </div>
             </div>
@@ -848,4 +1102,6 @@ export default function StoryCinema({ director }) {
       )}
     </section>
   );
-}
+});
+
+export default StoryCinema;

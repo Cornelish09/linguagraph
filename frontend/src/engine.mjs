@@ -66,6 +66,7 @@ export function engine(host, canvas, level, data, lost) {
     frame = 0,
     dead = false,
     moving = false,
+    prevGeo = false,
     start = 0,
     then = 0,
     entered = 0,
@@ -90,6 +91,7 @@ export function engine(host, canvas, level, data, lost) {
   function copy() {
     coords.forEach((p, i) => Object.assign(prev[i], p));
     Object.assign(prevG, globe);
+    prevGeo = !!S?.geo;
     start = performance.now();
     moving = true;
   }
@@ -101,6 +103,21 @@ export function engine(host, canvas, level, data, lost) {
     const sceneChange = !S || S.key !== next.key;
     const selectionChange = S?.i !== next.i;
     const topology = S?.edges !== next.edges;
+    const focusChange = Boolean(S && S.focus !== next.focus);
+    const pairChange = Boolean(
+      next.cinema &&
+        (S?.cinemaPair?.[0] !== next.cinemaPair?.[0] ||
+          S?.cinemaPair?.[1] !== next.cinemaPair?.[1] ||
+          S?.cinemaPairMode !== next.cinemaPairMode),
+    );
+    const camGoalChange = Boolean(
+      next.cinema &&
+        next.camGoal &&
+        (!S?.camGoal ||
+          S.camGoal.yaw !== next.camGoal.yaw ||
+          S.camGoal.pitch !== next.camGoal.pitch ||
+          S.camGoal.zoom !== next.camGoal.zoom),
+    );
     if (!S) {
       entered = performance.now();
       auto = 0;
@@ -109,24 +126,49 @@ export function engine(host, canvas, level, data, lost) {
       sceneChange ||
       selectionChange ||
       topology ||
+      focusChange ||
+      pairChange ||
       S?.step !== next.step ||
       S?.plane !== next.plane ||
       S?.points !== next.points ||
       S?.show !== next.show
     ) {
-      const fixedLayout =
+      const cinemaStepOnly =
+        next.cinema &&
         S &&
         !sceneChange &&
-        !next.story &&
-        !next.focus &&
+        !selectionChange &&
+        !topology &&
+        !focusChange &&
         S.show === next.show &&
         S.points === next.points &&
-        S.plane === next.plane;
+        S.plane === next.plane &&
+        S.step !== next.step;
+      const cinemaGeoOnly =
+        next.cinema &&
+        S &&
+        !sceneChange &&
+        S.geo &&
+        next.geo &&
+        S.opening === next.opening;
+      const fixedLayout =
+        cinemaGeoOnly ||
+        (S &&
+          !sceneChange &&
+          !focusChange &&
+          !next.story &&
+          !next.focus &&
+          S.show === next.show &&
+          S.points === next.points &&
+          S.plane === next.plane) ||
+        (cinemaStepOnly && (S.step < 4) === (next.step < 4));
       if (!S) moving = false;
       else if (!fixedLayout) copy();
       if (sceneChange || selectionChange || S?.show !== next.show) {
         const point = coords[next.i];
-        if (
+        if (next.cinema) {
+          if (sceneChange && !next.camGoal) goal = initial();
+        } else if (
           sceneChange ||
           next.focus ||
           S?.show !== next.show ||
@@ -147,7 +189,14 @@ export function engine(host, canvas, level, data, lost) {
         hoverEdge = null;
         tooltip.hidden = true;
       }
-      if (sceneChange || topology || selectionChange || S?.step !== next.step)
+      if (
+        sceneChange ||
+        topology ||
+        selectionChange ||
+        pairChange ||
+        focusChange ||
+        S?.step !== next.step
+      )
         seedTime = performance.now();
       adj = new Set(
         next.edges
@@ -158,6 +207,9 @@ export function engine(host, canvas, level, data, lost) {
         next.points || next.show
           ? normalise(next.points || layout, next.show)
           : topo;
+    }
+    if (next.cinema && next.camGoal && (sceneChange || camGoalChange)) {
+      goal = { ...initial(), ...next.camGoal };
     }
     S = next;
     wake();
@@ -187,28 +239,41 @@ export function engine(host, canvas, level, data, lost) {
     const dt = Math.min(45, now - then);
     then = now;
     if (!still) auto += dt;
+    const camTau = S.cinema && !down ? 320 : 70;
     let settling = false;
     for (const k in goal) {
       if (Math.abs(cam[k] - goal[k]) > 0.0001) {
-        cam[k] = lerp(cam[k], goal[k], still ? 1 : 1 - Math.exp(-dt / 70));
+        cam[k] = lerp(cam[k], goal[k], still ? 1 : 1 - Math.exp(-dt / camTau));
         settling = true;
       } else cam[k] = goal[k];
     }
     if (!settling) zooming = false;
     const t =
-      still || !moving ? 1 : ease(clamp((now - start) / (story ? 920 : 580)));
+      still || !moving
+        ? 1
+        : ease(clamp((now - start) / (story ? 920 : S.cinema ? 960 : 580)));
     if (t >= 1) moving = false;
     const birth = still || !hero ? 1 : clamp((now - entered) / 1460);
     const opening = 1 - ease(birth);
     const mobile = story && w < 740;
     const small = Math.min(w, h);
     const drift =
-      story && !still && !down && !hovering()
-        ? Math.sin(auto * 0.00031) * 0.042
+      (story || (S.cinema && (S.opening || !S.geo))) &&
+      !still &&
+      !down &&
+      !hovering()
+        ? Math.sin(auto * (S.cinema ? 0.0002 : 0.00031)) *
+          (S.cinema ? (S.opening ? 0.018 : 0.03) : 0.042)
         : 0;
     const { yaw, pitch, dx, dy, zoom } = cam;
-    let cx = w * (story && !mobile ? 0.713 : 0.5),
-      cy = h * (mobile ? 0.326 : 0.51);
+    let cx =
+        w *
+        (story && !mobile
+          ? 0.713
+          : S.cinema && !S.opening && w >= 860
+            ? 0.39
+            : 0.5),
+      cy = h * (mobile ? 0.326 : S.cinema ? 0.48 : 0.51);
     const parallax =
       story && !still ? clamp(scrollY / h - S.chapter, -1, 1) : 0;
     cy -= parallax * h * 0.08;
@@ -235,7 +300,10 @@ export function engine(host, canvas, level, data, lost) {
     };
     // Frame the same geographic projection across the introductory spread.
     // The responsive layout stacks the map under the text on small screens.
-    const wideMap = S.opening && getComputedStyle(host).position === "absolute";
+    const wideMap =
+      S.opening &&
+      (getComputedStyle(host).position === "absolute" ||
+        (S.cinema && w >= 860));
     if (S.opening) {
       const wide = wideMap;
       target.r = Math.min(w * (wide ? 0.59 : 1), h * 1.61) * zoom;
@@ -281,8 +349,8 @@ export function engine(host, canvas, level, data, lost) {
     else if (focus && !story) cy = h * (S.lab ? 0.455 : 0.48);
     let size =
       Math.min(
-        w * (story && !mobile ? 0.31 : 0.49),
-        h * (mobile ? 0.215 : 0.455),
+        w * (story && !mobile ? 0.31 : S.cinema && w >= 860 ? 0.36 : 0.49),
+        h * (mobile ? 0.215 : S.cinema ? 0.41 : 0.455),
       ) * zoom;
     frameBox.cx = cx;
     frameBox.cy = cy;
@@ -394,7 +462,7 @@ export function engine(host, canvas, level, data, lost) {
         }
       }
       if (S.lab && S.step === 0 && j !== i) alpha *= 0.18;
-      if (t < 1) {
+      if (t < 1 && !(S.cinema && prevGeo && geo)) {
         const f = ease(clamp(t * 1.13 - (0.13 * (j % 23)) / 22));
         x = lerp(prev[j].x, x, f);
         y = lerp(prev[j].y, y, f) - Math.sin(f * PI) * 0.07 * small;
@@ -430,17 +498,19 @@ export function engine(host, canvas, level, data, lost) {
       const opacity =
         (S.opening && !hot
           ? 0.26 + 0.38 * e.weight
-          : hot && !hero
-            ? 0.99
-            : focus
-              ? 0.4
-              : geo
-                ? 0.13 + e.weight * 0.16
-                : network
-                  ? hover >= 0 || hoverEdge
-                    ? 0.08
-                    : 0.24 + 0.38 * e.weight
-                  : 0.17 + 0.39 * e.weight) *
+          : S.cinema && S.cinemaPair
+            ? 0.055
+            : hot && !hero
+              ? 0.99
+              : focus
+                ? 0.4
+                : geo
+                  ? 0.13 + e.weight * 0.16
+                  : network
+                    ? hover >= 0 || hoverEdge
+                      ? 0.08
+                      : 0.24 + 0.38 * e.weight
+                    : 0.17 + 0.39 * e.weight) *
         (focus && !central ? 0.85 : 1) *
         Math.min(a.a, b.a);
       const dx = b.x - a.x,
@@ -588,6 +658,64 @@ export function engine(host, canvas, level, data, lost) {
               Math.sin(age * PI),
             );
           }
+        }
+      }
+    }
+    // Cinema Hero Pair Arc: blazing cross-ocean bridge OR adjacent contrast beacons!
+    if (S.cinema && S.cinemaPair && S.cinemaPair.length === 2) {
+      const pa = coords[S.cinemaPair[0]],
+        pb = coords[S.cinemaPair[1]];
+      if (pa && pb && pa.a > 0.1 && pb.a > 0.1) {
+        const dx = pb.x - pa.x,
+          dy = pb.y - pa.y;
+        const len = Math.hypot(dx, dy);
+        const lift = Math.min(len * 0.24, small * 0.21);
+        const segs = Math.max(18, draw.steps || 24);
+        const life = still ? 1 : ease(clamp((now - seedTime) / 860));
+        const isBridge = S.cinemaPairMode === "bridge";
+        const arcInk = isBridge ? ice : [1, 0.72, 0.25];
+        const glowInk = isBridge ? bright : [0.95, 0.58, 0.18];
+        let x0 = pa.x,
+          y0 = pa.y;
+        for (let f = 1; f <= segs; f++) {
+          const v = (f / segs) * life;
+          const X = pa.x + dx * v,
+            Y = pa.y + dy * v - 4 * lift * v * (1 - v);
+          if (isBridge || f % 2 === 1) {
+            draw.line(x0, y0, X, Y, arcInk, 0.98);
+            if (len > 2 && !flat) {
+              const nx = dy / len,
+                ny = -dx / len;
+              for (const k of [-2, -1, 1, 2]) {
+                draw.line(
+                  x0 + nx * k,
+                  y0 + ny * k,
+                  X + nx * k,
+                  Y + ny * k,
+                  glowInk,
+                  (isBridge ? 0.36 : 0.22) / Math.abs(k),
+                );
+              }
+            }
+          }
+          x0 = X;
+          y0 = Y;
+        }
+        if (isBridge && !still && len > 20) {
+          for (let wv = 0; wv < 2; wv++) {
+            const f = ((auto * 0.00052 + wv * 0.5) % 1) * life;
+            const X = pa.x + dx * f,
+              Y = pa.y + dy * f - 4 * lift * f * (1 - f);
+            const fade = Math.sin((f / Math.max(0.01, life)) * PI);
+            draw.dot(X, Y, 30, white, 0.96 * fade);
+            draw.dot(X, Y, 48, bright, 0.42 * fade);
+          }
+        }
+        const pulseR = 16 + 2.5 * (0.5 + 0.5 * Math.sin(auto * 0.0014));
+        for (const ep of [pa, pb]) {
+          draw.ring(ep.x, ep.y, pulseR, arcInk, 0.72, 24);
+          draw.dot(ep.x, ep.y, 40, glowInk, 0.36);
+          draw.dot(ep.x, ep.y, 22, white, 0.96);
         }
       }
     }
@@ -812,12 +940,15 @@ export function engine(host, canvas, level, data, lost) {
               : blue;
       const isFocalSphere = focus && (chosen || adj.has(j));
       const drawNode = isFocalSphere ? draw.sphere : draw.dot;
+      const inPair = S.cinema && S.cinemaPair && S.cinemaPair.includes(j);
+      const pairDim = S.cinema && S.cinemaPair && !inPair ? 0.32 : 1;
       drawNode(
         p.x,
         p.y,
-        hover === j ? s * 1.35 : s,
-        ink,
+        inPair ? Math.max(s, 30) : hover === j ? s * 1.35 : s,
+        inPair ? white : ink,
         p.a *
+          pairDim *
           (network && !chosen && hover !== j && !adj.has(j)
             ? hover >= 0
               ? 0.37
@@ -825,21 +956,24 @@ export function engine(host, canvas, level, data, lost) {
             : 1),
       );
       if ((chosen && !focus) || marked || (hero && intro.includes(j)))
-        draw.dot(p.x, p.y, s * 1.38, ink, 0.39 * p.a);
+        draw.dot(p.x, p.y, s * 1.38, ink, 0.39 * p.a * pairDim);
     }
     draw.end();
     if (targetRing) {
       const p = coords[i];
-      targetRing.hidden = focus || p.a < 0.3;
-      targetRing.style.transform = "translate3d(" + p.x + "px," + p.y + "px,0)";
+      targetRing.hidden = focus || Boolean(S.cinema) || p.a < 0.3;
+      targetRing.style.transform =
+        "translate3d(" + Math.round(p.x) + "px," + Math.round(p.y) + "px,0)";
     }
     const list = hero
       ? intro
-      : S.pairCompare && S.show
-        ? [...S.show]
-        : focus && !(S.lab && S.step === 0)
-          ? [i, ...[...adj].slice(0, 8)]
-          : [i];
+      : S.cinema && S.cinemaPair
+        ? [...S.cinemaPair]
+        : S.pairCompare && S.show
+          ? [...S.show]
+          : focus && !(S.lab && S.step === 0)
+            ? [i, ...[...adj].slice(0, 8)]
+            : [i];
     if (network && w >= 580 && h >= 400 && !moving && reveal > 0.9) {
       // Label a few spatially separated nodes, prioritising high degree.
       for (const j of ranks) {
@@ -888,8 +1022,14 @@ export function engine(host, canvas, level, data, lost) {
           k > 0 &&
           !hero &&
           !S.pairCompare &&
+          !(S.cinema && S.cinemaPair) &&
           !(S.reading && adj.size <= 6)) ||
-        (k > 0 && !hero && !network && !S.pairCompare && adj.size > 9) ||
+        (k > 0 &&
+          !hero &&
+          !network &&
+          !S.pairCompare &&
+          !(S.cinema && S.cinemaPair) &&
+          adj.size > 9) ||
         S.noLabels ||
         (mobile && hero && k === 1);
       el.hidden = hide;
@@ -902,11 +1042,17 @@ export function engine(host, canvas, level, data, lost) {
           : k === 1
             ? "left"
             : "down"
-        : S.pairCompare
-          ? k === 0
-            ? "down"
-            : "up"
-          : p.x > w - 206 && p.x > w / 2
+        : S.cinema && S.cinemaPair
+          ? p.x > w * 0.55
+            ? "left"
+            : k === 0
+              ? "up"
+              : "down"
+          : S.pairCompare
+            ? k === 0
+              ? "down"
+              : "up"
+            : p.x > w - 206 && p.x > w / 2
             ? p.y > h - (S.network ? 166 : 80)
               ? "upperLeft"
               : "left"
@@ -929,7 +1075,9 @@ export function engine(host, canvas, level, data, lost) {
       }
       el.classList.toggle("landmark", !!network && k > 0);
       el.classList.toggle("mainTag", k === 0 && focus);
-      el.style.transform = "translate3d(" + p.x + "px," + p.y + "px,0)";
+      const lx = S.cinema ? Math.round(p.x) : p.x;
+      const ly = S.cinema ? Math.round(p.y) : p.y;
+      el.style.transform = "translate3d(" + lx + "px," + ly + "px,0)";
       el.style.opacity = clamp((birth - 0.54) * 3) * p.a;
     });
     if (
@@ -938,6 +1086,7 @@ export function engine(host, canvas, level, data, lost) {
       birth < 1 ||
       (!still &&
         (story ||
+          (S.cinema && (S.opening || !S.geo || S.cinemaPair)) ||
           pulse ||
           S.lab ||
           S.spotlight ||
@@ -1019,7 +1168,7 @@ export function engine(host, canvas, level, data, lost) {
         pitch:
           (nodes[i].lat - baseLat) * rad +
           (S.opening && !flat ? 45 * rad - Math.asin(0.71) : 0),
-        zoom: Math.max(cam.zoom, 2.25),
+        zoom: S.cinema ? Math.max(cam.zoom, 1.52) : Math.max(cam.zoom, 2.25),
       };
     } else {
       const p = coords[i],
@@ -1028,10 +1177,11 @@ export function engine(host, canvas, level, data, lost) {
       const z = Math.max(cam.zoom, 1.65);
       const relX = (p.x - cam.dx - frameBox.cx) / Math.max(0.01, cam.zoom);
       const relY = (p.y - cam.dy - frameBox.cy) / Math.max(0.01, cam.zoom);
+      const targetCx = S.cinema && w >= 860 ? frameBox.cx : w * 0.5;
       goal = {
         ...cam,
         zoom: z,
-        dx: w * 0.5 - (frameBox.cx + relX * z),
+        dx: targetCx - (frameBox.cx + relX * z),
         dy: h * 0.5 - (frameBox.cy + relY * z),
       };
     }
